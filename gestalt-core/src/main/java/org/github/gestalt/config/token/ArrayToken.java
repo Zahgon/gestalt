@@ -9,6 +9,7 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ArrayToken extends Token {
+
     private final int index;
 
     /**
@@ -26,23 +27,16 @@ public final class ArrayToken extends Token {
      * @return index
      */
     public int getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof ArrayToken)) {
-            return false;
-        }
-        ArrayToken that = (ArrayToken) o;
-        return index == that.index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

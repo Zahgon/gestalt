@@ -9,7 +9,9 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class TagToken extends Token {
+
     private final String tag;
+
     private final String value;
 
     /**
@@ -29,7 +31,7 @@ public final class TagToken extends Token {
      * @return tag name
      */
     public String getTag() {
-        return tag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,24 +40,16 @@ public final class TagToken extends Token {
      * @return Tag Value
      */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof TagToken)) {
-            return false;
-        }
-        TagToken tagToken = (TagToken) o;
-        return Objects.equals(tag, tagToken.tag) &&
-            Objects.equals(value, tagToken.value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(tag, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

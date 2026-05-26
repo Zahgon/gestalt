@@ -15,14 +15,11 @@ public class MD5SecretObfuscator implements SecretObfuscator {
     private final MessageDigest md = MessageDigest.getInstance("MD5");
 
     public MD5SecretObfuscator() throws NoSuchAlgorithmException {
-
     }
 
     @Override
     public String obfuscator(String value) {
-        byte[] messageDigest = md.digest(value.getBytes(Charset.defaultCharset()));
-
-        return convertToHex(messageDigest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String convertToHex(final byte[] messageDigest) {

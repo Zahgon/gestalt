@@ -3,7 +3,6 @@ package org.github.gestalt.config.loader;
 import org.github.gestalt.config.entity.GestaltModuleConfig;
 import org.github.gestalt.config.lexer.SentenceLexer;
 import org.github.gestalt.config.parser.ConfigParser;
-
 import java.util.List;
 
 /**
@@ -14,7 +13,9 @@ import java.util.List;
 public class PropertyLoaderModuleConfig implements GestaltModuleConfig {
 
     private final ConfigParser parser;
+
     private final SentenceLexer lexer;
+
     private final List<String> acceptsFormats;
 
     /**
@@ -31,7 +32,7 @@ public class PropertyLoaderModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "propertiesLoader";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +41,7 @@ public class PropertyLoaderModuleConfig implements GestaltModuleConfig {
      * @return Config Parse
      */
     public ConfigParser getConfigParse() {
-        return parser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +50,7 @@ public class PropertyLoaderModuleConfig implements GestaltModuleConfig {
      * @return the SentenceLexer
      */
     public SentenceLexer getLexer() {
-        return lexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,6 +59,6 @@ public class PropertyLoaderModuleConfig implements GestaltModuleConfig {
      * @return the list of formats that the property loader will accept
      */
     public List<String> getAcceptsFormats() {
-        return acceptsFormats;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

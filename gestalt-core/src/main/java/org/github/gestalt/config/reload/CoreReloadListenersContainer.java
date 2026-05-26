@@ -22,7 +22,7 @@ public class CoreReloadListenersContainer {
      * @param listener to register
      */
     public void registerListener(CoreReloadListener listener) {
-        listeners.add(new WeakReference<>(listener));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -31,8 +31,7 @@ public class CoreReloadListenersContainer {
      * @param listener to remove
      */
     public void removeListener(CoreReloadListener listener) {
-        cleanup();
-        listeners.removeIf((it) -> it.get() == null || it.get() == listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,20 +47,13 @@ public class CoreReloadListenersContainer {
      * @return the current listeners
      */
     public List<WeakReference<CoreReloadListener>> getListeners() {
-        cleanup();
-        return listeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * called when the core has reloaded.
      */
     public void reload() {
-        cleanup();
-        listeners.forEach((it) -> {
-            var weakRef = it.get();
-            if (weakRef != null) {
-                weakRef.reload();
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

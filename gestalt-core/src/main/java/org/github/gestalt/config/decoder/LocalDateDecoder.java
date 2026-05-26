@@ -6,7 +6,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -42,37 +41,26 @@ public final class LocalDateDecoder extends LeafDecoder<LocalDate> {
 
     @Override
     public void applyConfig(GestaltConfig config) {
-        if (config.getDateDecoderFormat() != null && this.formatter.equals(DateTimeFormatter.ISO_DATE_TIME)) {
-            this.formatter = config.getDateDecoderFormat();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "LocalDate";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return LocalDate.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<LocalDate> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<LocalDate> results;
-
-        String value = node.getValue().orElse("");
-        try {
-            results = GResultOf.result(LocalDate.parse(value, formatter));
-        } catch (DateTimeParseException e) {
-            results = GResultOf.errors(
-                new ValidationError.ErrorDecodingException(path, node, name(), e.getMessage(), decoderContext));
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

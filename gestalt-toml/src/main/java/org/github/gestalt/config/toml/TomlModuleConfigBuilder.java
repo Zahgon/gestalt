@@ -9,7 +9,9 @@ import org.github.gestalt.config.lexer.SentenceLexer;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class TomlModuleConfigBuilder {
+
     private ObjectMapper objectMapper;
+
     private SentenceLexer lexer;
 
     private TomlModuleConfigBuilder() {
@@ -21,7 +23,7 @@ public final class TomlModuleConfigBuilder {
      * @return the builder
      */
     public static TomlModuleConfigBuilder builder() {
-        return new TomlModuleConfigBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -31,8 +33,7 @@ public final class TomlModuleConfigBuilder {
      * @return the builder
      */
     public TomlModuleConfigBuilder setObjectMapper(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,8 +45,7 @@ public final class TomlModuleConfigBuilder {
      * @return the builder
      */
     public TomlModuleConfigBuilder setLexer(SentenceLexer lexer) {
-        this.lexer = lexer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,6 +54,6 @@ public final class TomlModuleConfigBuilder {
      * @return the Toml ModuleConfig
      */
     public TomlModuleConfig build() {
-        return new TomlModuleConfig(objectMapper, lexer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

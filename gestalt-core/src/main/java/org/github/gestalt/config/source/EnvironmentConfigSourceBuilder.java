@@ -27,7 +27,6 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * private constructor, use the builder method.
      */
     private EnvironmentConfigSourceBuilder() {
-
     }
 
     /**
@@ -36,7 +35,7 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return the builder
      */
     public static EnvironmentConfigSourceBuilder builder() {
-        return new EnvironmentConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +44,7 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return if we should fail on errors for the config source
      */
     public boolean isFailOnErrors() {
-        return failOnErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,8 +54,7 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return the builder
      */
     public EnvironmentConfigSourceBuilder setFailOnErrors(boolean failOnErrors) {
-        this.failOnErrors = failOnErrors;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,9 +63,8 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return the prefix we scan for.
      */
     public String getPrefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Set the prefix we scan for. This will only include the environment variables that match the prefix.
@@ -76,8 +73,7 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return the builder
      */
     public EnvironmentConfigSourceBuilder setPrefix(String prefix) {
-        this.prefix = prefix;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +82,7 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return if we should ignore the case when matching the prefix.
      */
     public boolean isIgnoreCaseOnPrefix() {
-        return ignoreCaseOnPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,8 +92,7 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return the builder
      */
     public EnvironmentConfigSourceBuilder setIgnoreCaseOnPrefix(boolean ignoreCaseOnPrefix) {
-        this.ignoreCaseOnPrefix = ignoreCaseOnPrefix;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +101,7 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return If we should remove the prefix in the environment variables.
      */
     public boolean isRemovePrefix() {
-        return removePrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,12 +111,11 @@ public final class EnvironmentConfigSourceBuilder extends SourceBuilder<Environm
      * @return the builder
      */
     public EnvironmentConfigSourceBuilder setRemovePrefix(boolean removePrefix) {
-        this.removePrefix = removePrefix;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new EnvironmentConfigSource(prefix, ignoreCaseOnPrefix, removePrefix, failOnErrors));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

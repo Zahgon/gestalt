@@ -15,28 +15,22 @@ public final class ConfigDecoder implements Decoder<ConfigContainer<?>> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "ConfigContainer";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return ConfigContainer.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
-    public GResultOf<ConfigContainer<?>> decode(String path, Tags tags, ConfigNode node, TypeCapture<?> type,
-                                                DecoderContext decoderContext) {
-        // decode the generic type of the optional. Then we will wrap the result into an Optional
-        GResultOf<?> configValue = decoderContext.getDecoderService()
-            .decodeNode(path, tags, node, type.getFirstParameterType(), decoderContext);
-
-        return configValue.mapWithError((result) -> new ConfigContainer(path, tags, decoderContext, result, type));
+    public GResultOf<ConfigContainer<?>> decode(String path, Tags tags, ConfigNode node, TypeCapture<?> type, DecoderContext decoderContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

@@ -9,7 +9,6 @@ import org.github.gestalt.config.parser.ConfigParser;
 import org.github.gestalt.config.token.Token;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.Pair;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -22,6 +21,7 @@ import java.util.stream.Collectors;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ConfigCompiler {
+
     private ConfigCompiler() {
     }
 
@@ -36,46 +36,7 @@ public final class ConfigCompiler {
      * @param configs      the configuration to parse.
      * @return the GResultOf of the config node with the results or errors.
      */
-    public static GResultOf<ConfigNode> analyze(boolean failOnErrors,
-                                                SentenceLexer lexer,
-                                                ConfigParser parser,
-                                                List<Pair<String, String>> configs) {
-        List<ValidationError> errorMessage = new ArrayList<>();
-
-        List<Pair<GResultOf<List<Token>>, String>> validatedTokens =
-            configs.stream()
-                .map(prop -> new Pair<>(lexer.scan(prop.getFirst()), prop.getSecond()))
-                .collect(Collectors.toList());
-
-        Map<ValidationLevel, List<ValidationError>> validationErrors = validatedTokens
-            .stream()
-            .filter(validatedToken -> validatedToken.getFirst().hasErrors())
-            .map(validatedToken -> validatedToken.getFirst().getErrors())
-            .flatMap(Collection::stream)
-            .collect(Collectors.groupingBy(ValidationError::level));
-
-        if (!validationErrors.isEmpty()) {
-            errorMessage = validationErrors.values()
-                .stream()
-                .flatMap(Collection::stream)
-                .collect(Collectors.toList());
-
-            if (failOnErrors && validationErrors.containsKey(ValidationLevel.ERROR)) {
-                return GResultOf.errors(errorMessage);
-            }
-        }
-
-        List<Pair<List<Token>, ConfigValue>> validTokens = validatedTokens
-            .stream()
-            .filter(validatedToken -> !validatedToken.getFirst().hasErrors() &&
-                validatedToken.getFirst().hasResults() &&
-                !validatedToken.getFirst().results().isEmpty())
-            .map(validatedToken ->
-                new Pair<>(validatedToken.getFirst().results(), new ConfigValue(validatedToken.getSecond())))
-            .collect(Collectors.toList());
-
-        GResultOf<ConfigNode> parserResults = parser.parse(lexer, validTokens, failOnErrors);
-        errorMessage.addAll(parserResults.getErrors());
-        return GResultOf.resultOf(parserResults.results(), errorMessage);
+    public static GResultOf<ConfigNode> analyze(boolean failOnErrors, SentenceLexer lexer, ConfigParser parser, List<Pair<String, String>> configs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

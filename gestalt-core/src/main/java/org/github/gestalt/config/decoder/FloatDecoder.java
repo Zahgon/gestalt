@@ -16,36 +16,21 @@ public final class FloatDecoder extends LeafDecoder<Float> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Float";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Float.class.isAssignableFrom(type.getRawType()) || float.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Float> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<Float> results;
-
-        String value = node.getValue().orElse("");
-        if (StringUtils.isReal(value)) {
-            try {
-                Float floatVal = Float.parseFloat(value);
-                results = GResultOf.result(floatVal);
-            } catch (NumberFormatException e) {
-                results = GResultOf.errors(
-                    new ValidationError.DecodingNumberFormatException(path, node, name(), decoderContext));
-            }
-        } else {
-            results = GResultOf.errors(new ValidationError.DecodingNumberParsing(path, node, name()));
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

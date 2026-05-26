@@ -1,6 +1,5 @@
 package org.github.gestalt.config.aws.s3;
 
-
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSource;
 import org.github.gestalt.config.source.ConfigSourcePackage;
@@ -11,7 +10,6 @@ import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 import software.amazon.awssdk.services.s3.model.S3Exception;
-
 import java.io.InputStream;
 import java.util.List;
 import java.util.Objects;
@@ -25,8 +23,11 @@ import java.util.UUID;
 public final class S3ConfigSource implements ConfigSource {
 
     private final S3Client s3;
+
     private final String keyName;
+
     private final String bucketName;
+
     private final UUID id = UUID.randomUUID();
 
     private final Tags tags;
@@ -58,15 +59,12 @@ public final class S3ConfigSource implements ConfigSource {
         if (s3 == null) {
             throw new GestaltException("S3 client can not be null");
         }
-
         if (bucketName == null) {
             throw new GestaltException("S3 bucketName can not be null");
         }
-
         if (keyName == null) {
             throw new GestaltException("S3 keyName can not be null");
         }
-
         this.s3 = s3;
         this.keyName = keyName;
         this.bucketName = bucketName;
@@ -75,40 +73,27 @@ public final class S3ConfigSource implements ConfigSource {
 
     @Override
     public boolean hasStream() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        try {
-            GetObjectRequest objectRequest = GetObjectRequest
-                .builder()
-                .key(keyName)
-                .bucket(bucketName)
-                .build();
-
-            ResponseBytes<GetObjectResponse> objectBytes = s3.getObjectAsBytes(objectRequest);
-            return objectBytes.asInputStream();
-
-        } catch (S3Exception e) {
-            throw new GestaltException("Exception loading S3 key: " + keyName + ", bucket: " + bucketName + ", with error: " +
-                e.awsErrorDetails().errorMessage(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-        throw new GestaltException("Unsupported operation loadList on an S3ConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format(keyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,33 +113,26 @@ public final class S3ConfigSource implements ConfigSource {
 
     @Override
     public String name() {
-        return "S3 Config Source key: " + keyName + ", bucket: " + bucketName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof S3ConfigSource)) {
-            return false;
-        }
-        S3ConfigSource that = (S3ConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

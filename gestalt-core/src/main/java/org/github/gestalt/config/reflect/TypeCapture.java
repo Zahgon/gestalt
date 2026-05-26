@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public class TypeCapture<T> {
+
     /**
      * Raw type for this TypeCapture.
      */
@@ -73,8 +74,8 @@ public class TypeCapture<T> {
      * @param <T>   type of capture
      * @return the TypeCapture
      */
-    public static <T> TypeCapture<T> of(Class<T> klass) {   // NOPMD
-        return new TypeCapture<>(klass);
+    public static <T> TypeCapture<T> of(Class<T> klass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,8 +86,8 @@ public class TypeCapture<T> {
      * @param <T>   type of capture
      * @return the TypeCapture
      */
-    public static <T> TypeCapture<T> of(Type klass) {       // NOPMD
-        return new TypeCapture<>(klass);
+    public static <T> TypeCapture<T> of(Type klass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +96,7 @@ public class TypeCapture<T> {
      * @return If this class has a generic parameter
      */
     public boolean hasParameter() {
-        return type instanceof ParameterizedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,12 +105,7 @@ public class TypeCapture<T> {
      * @return the TypeCapture of the first generic parameter or null if there is none.
      */
     public TypeCapture<?> getFirstParameterType() {
-        if (type instanceof ParameterizedType) {
-            ParameterizedType parameterized = (ParameterizedType) type;
-            return of(parameterized.getActualTypeArguments()[0]);
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,14 +114,7 @@ public class TypeCapture<T> {
      * @return the TypeCapture of the second generic parameter or null if there is none.
      */
     public TypeCapture<?> getSecondParameterType() {
-        if (type instanceof ParameterizedType) {
-            ParameterizedType parameterized = (ParameterizedType) type;
-            if (parameterized.getActualTypeArguments().length > 1) {
-                return of(parameterized.getActualTypeArguments()[1]);
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,14 +123,7 @@ public class TypeCapture<T> {
      * @return list of all generic parameter types.
      */
     public List<TypeCapture<?>> getParameterTypes() {
-        if (type instanceof ParameterizedType) {
-            ParameterizedType parameterized = (ParameterizedType) type;
-            return Arrays.stream(parameterized.getActualTypeArguments())
-                .map(TypeCapture::of)
-                .collect(Collectors.toList());
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,12 +133,7 @@ public class TypeCapture<T> {
      * @return component type
      */
     public Class<?> getComponentType() {
-        if (type instanceof Class<?>) {
-            Class<?> klass = (Class<?>) type;
-            return klass.getComponentType();
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,7 +142,7 @@ public class TypeCapture<T> {
      * @return the raw type of this class.
      */
     public Class<?> getRawType() {
-        return rawType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +151,7 @@ public class TypeCapture<T> {
      * @return name of the class
      */
     public String getName() {
-        return type.getTypeName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +161,7 @@ public class TypeCapture<T> {
      * @return If this class is assignable from a type.
      */
     public boolean isAssignableFrom(Type classType) {
-        return rawType.isAssignableFrom(buildRawType(classType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,7 +170,7 @@ public class TypeCapture<T> {
      * @return If this type is a array
      */
     public boolean isArray() {
-        return getRawType().isArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +179,7 @@ public class TypeCapture<T> {
      * @return If this type is an Enum
      */
     public boolean isEnum() {
-        return getRawType().isEnum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,7 +188,7 @@ public class TypeCapture<T> {
      * @return If this type is an interface
      */
     public boolean isInterface() {
-        return getRawType().isInterface();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,7 +197,7 @@ public class TypeCapture<T> {
      * @return annotations on this type
      */
     public Annotation[] getAnnotations() {
-        return getRawType().getAnnotations();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,7 +208,7 @@ public class TypeCapture<T> {
      * @return the annotation
      */
     public <A extends Annotation> A[] getAnnotationsByType(Class<A> annotationClass) {
-        return getRawType().getAnnotationsByType(annotationClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,12 +218,7 @@ public class TypeCapture<T> {
      * @return Super class for a type
      */
     protected Type getSuperclassTypeParameter(Class<?> subclass) {
-        Type superclass = subclass.getGenericSuperclass();
-        if (superclass instanceof Class) {
-            throw new RuntimeException("Missing type parameter.");
-        }
-        ParameterizedType parameterized = (ParameterizedType) superclass;
-        return parameterized.getActualTypeArguments()[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,55 +229,21 @@ public class TypeCapture<T> {
      * @return class of the raw type
      */
     protected Class<?> buildRawType(Type type) {
-        if (type instanceof Class<?>) {
-            // type is a normal class.
-            return (Class<?>) type;
-
-        } else if (type instanceof ParameterizedType) {
-            ParameterizedType parameterizedType = (ParameterizedType) type;
-
-            // I'm not exactly sure why getRawType() returns Type instead of Class.
-            // Neal isn't either but suspects some pathological case related
-            // to nested classes exists.
-            return (Class<?>) parameterizedType.getRawType();
-
-        } else if (type instanceof GenericArrayType) {
-            Type componentType = ((GenericArrayType) type).getGenericComponentType();
-            return Array.newInstance(buildRawType(componentType), 0).getClass();
-
-        } else if (type instanceof TypeVariable || type instanceof WildcardType) {
-            // we could use the variable's bounds, but that'll won't work if there are multiple.
-            // having a raw type that's more general than necessary is okay
-            return Object.class;
-
-        } else {
-            throw new IllegalArgumentException(
-                "Expected a Class, ParameterizedType, or GenericArrayType, but <" + type + "> is of type " + type.getClass().getName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof TypeCapture)) {
-            return false;
-        }
-        TypeCapture<?> that = (TypeCapture<?>) o;
-        return hashCode == that.hashCode && rawType.equals(that.rawType) && type.equals(that.type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(rawType, type, hashCode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "TypeCapture{" +
-            "rawType=" + rawType +
-            ", type=" + type +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

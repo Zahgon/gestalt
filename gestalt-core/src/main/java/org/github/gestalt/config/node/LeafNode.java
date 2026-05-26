@@ -4,7 +4,6 @@ import org.github.gestalt.config.lexer.PathLexer;
 import org.github.gestalt.config.lexer.SentenceLexer;
 import org.github.gestalt.config.metadata.MetaDataValue;
 import org.github.gestalt.config.secret.rules.SecretConcealer;
-
 import java.util.*;
 
 /**
@@ -13,6 +12,7 @@ import java.util.*;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public class LeafNode extends AbstractConfigNode {
+
     private final String value;
 
     /**
@@ -42,82 +42,55 @@ public class LeafNode extends AbstractConfigNode {
      * @return duplicated leaf node
      */
     public LeafNode duplicate(String value) {
-        return new LeafNode(value, metadata);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getValue() {
-        return Optional.ofNullable(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getValueInternal() {
-        return Optional.ofNullable(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasValue() {
-        return value != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NodeType getNodeType() {
-        return NodeType.LEAF;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, List<MetaDataValue<?>>> getRolledUpMetadata() {
-        if (metadata.isEmpty()) {
-            return metadata;
-        }
-
-        // for each entry in the map, try and roll it up. It will return the rolled up map.
-        // Then we continue for each entry passing the previously rolled up map into the next metadata.
-        Map<String, List<MetaDataValue<?>>> rolledUpMetadata = new HashMap<>();
-        for (Map.Entry<String, List<MetaDataValue<?>>> entries : metadata.entrySet()) {
-            for (MetaDataValue<?> metadata : entries.getValue()) {
-                rolledUpMetadata = metadata.rollup(rolledUpMetadata);
-            }
-        }
-
-        return rolledUpMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof LeafNode)) {
-            return false;
-        }
-        LeafNode leafNode = (LeafNode) o;
-        return Objects.equals(value, leafNode.value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        // should not be used.
-        return printer("", null, new PathLexer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String printer(String path, SecretConcealer secretConcealer, SentenceLexer lexer) {
-        String nodeValue = value;
-        if (secretConcealer != null) {
-            nodeValue = secretConcealer.concealSecret(path, nodeValue, metadata);
-        }
-        return "LeafNode{" +
-            "value='" + nodeValue + '\'' +
-            "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

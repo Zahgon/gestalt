@@ -3,7 +3,6 @@ package org.github.gestalt.config.source;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,10 +18,13 @@ import java.util.UUID;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class FileConfigSource implements ConfigSource {
+
     private static final System.Logger logger = System.getLogger(FileConfigSource.class.getName());
 
     private final Path path;
+
     private final UUID id = UUID.randomUUID();
+
     private final Tags tags;
 
     /**
@@ -90,36 +92,32 @@ public final class FileConfigSource implements ConfigSource {
      * @return path to the file
      */
     public Path getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasStream() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        try {
-            return Files.newInputStream(path);
-        } catch (IOException e) {
-            throw new GestaltException("Unable to load file from path " + path, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-        throw new GestaltException("Unsupported operation loadList on an FileConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format(this.path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,34 +138,26 @@ public final class FileConfigSource implements ConfigSource {
 
     @Override
     public String name() {
-        return "File source: " + path.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof FileConfigSource)) {
-            return false;
-        }
-        FileConfigSource that = (FileConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -16,36 +16,21 @@ public final class IntegerDecoder extends LeafDecoder<Integer> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Integer";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Integer.class.isAssignableFrom(type.getRawType()) || int.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Integer> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<Integer> results;
-
-        String value = node.getValue().orElse("");
-        if (StringUtils.isInteger(value)) {
-            try {
-                Integer intVal = Integer.parseInt(value);
-                results = GResultOf.result(intVal);
-            } catch (NumberFormatException e) {
-                results = GResultOf.errors(
-                    new ValidationError.DecodingNumberFormatException(path, node, name(), decoderContext));
-            }
-        } else {
-            results = GResultOf.errors(new ValidationError.DecodingNumberParsing(path, node, name()));
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

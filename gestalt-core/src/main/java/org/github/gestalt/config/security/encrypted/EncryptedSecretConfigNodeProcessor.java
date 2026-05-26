@@ -10,7 +10,6 @@ import org.github.gestalt.config.processor.config.ConfigNodeProcessorConfig;
 import org.github.gestalt.config.secret.rules.RegexSecretChecker;
 import org.github.gestalt.config.secret.rules.SecretChecker;
 import org.github.gestalt.config.utils.GResultOf;
-
 import javax.crypto.*;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
@@ -28,56 +27,16 @@ import java.util.Set;
 public class EncryptedSecretConfigNodeProcessor implements ConfigNodeProcessor {
 
     private static final System.Logger logger = System.getLogger(EncryptedSecretConfigNodeProcessor.class.getName());
+
     private SecretChecker encryptedSecret = new RegexSecretChecker(Set.of());
 
     @Override
     public void applyConfig(ConfigNodeProcessorConfig config) {
-        EncryptedSecretModule moduleConfig = config.getConfig().getModuleConfig(EncryptedSecretModule.class);
-
-        if (moduleConfig == null) {
-            logger.log(System.Logger.Level.DEBUG, "TemporarySecretModule has not been registered. " +
-                "if you wish to use the TemporarySecretConfigNodeProcessor " +
-                "then you must register an TemporarySecretModule config moduleConfig using the builder");
-        } else {
-            encryptedSecret = moduleConfig.getSecretChecker();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<ConfigNode> process(String path, ConfigNode currentNode) {
-        var valueOptional = currentNode.getValue();
-        if (!(currentNode instanceof LeafNode) || valueOptional.isEmpty()) {
-            return GResultOf.result(currentNode);
-        }
-
-        var metadata = currentNode.getMetadata();
-
-        // if this is not an encrypted secret node, return the original node.
-        if (!encryptedSecret.isSecret(path) && (!metadata.containsKey(IsEncryptedMetadata.ENCRYPTED) || //NOPMD
-            metadata.get(IsEncryptedMetadata.ENCRYPTED).stream().noneMatch(it -> (boolean) it.getMetadata()))) {
-            return GResultOf.result(currentNode);
-        }
-
-        Optional<String> optionalLeafNodeValue = ((LeafNode) currentNode).getValueInternal();
-
-        // if the leaf node doesn't have a value, we don't need to encrypt it.
-        if (optionalLeafNodeValue.isEmpty()) {
-            return GResultOf.result(currentNode);
-        }
-
-
-        // for each leaf we create a new encryption and decryption cipher.
-        // We use the encryption cipher to encrypt the data and pass the encrypted data along with the
-        // decryption cipher to the leaf.
-        try {
-            var secretKey = EncryptionUtils.generateKey(128);
-            var encryptedData = EncryptionUtils.encryptGcm(secretKey, optionalLeafNodeValue.orElse(""));
-
-            return GResultOf.result(new EncryptedLeafNode(encryptedData, secretKey, metadata));
-
-        } catch (NoSuchAlgorithmException | IllegalBlockSizeException | BadPaddingException | NoSuchPaddingException |
-                 InvalidAlgorithmParameterException | InvalidKeyException | ShortBufferException ex) {
-            return GResultOf.errors(new ValidationError.EncryptedNodeFailure(path, ex));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

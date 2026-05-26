@@ -8,6 +8,7 @@ import java.util.Map;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ObservationMarker {
+
     private final Map<String, ObservationRecord> observationRecords;
 
     /**
@@ -20,7 +21,6 @@ public final class ObservationMarker {
         this.observationRecords = observationRecord;
     }
 
-
     /**
      * Get a specific observation record for a recorder.
      *
@@ -28,6 +28,6 @@ public final class ObservationMarker {
      * @return ObservationRecord for a specific recorder.
      */
     public ObservationRecord getObservationRecord(String recorderId) {
-        return observationRecords.get(recorderId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

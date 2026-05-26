@@ -5,7 +5,6 @@ import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.lexer.SentenceLexer;
 import org.github.gestalt.config.token.Token;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -20,23 +19,12 @@ import java.util.stream.Collectors;
  */
 @ConfigPriority(600)
 public final class KebabCasePathMapper implements PathMapper {
+
     private final Pattern regex = Pattern.compile("(?<!(^|[A-Z]))(?=[A-Z])|(?<!^)(?=[A-Z][a-z])");
 
     @SuppressWarnings("StringSplitter")
     @Override
     public GResultOf<List<Token>> map(String path, String sentence, SentenceLexer lexer) {
-        if (sentence == null || sentence.isEmpty()) {
-            return GResultOf.errors(new ValidationError.MappingPathEmpty(path, "KebabCasePathMapper"));
-        }
-
-        String[] camelCaseWords = regex.split(sentence);
-        String kebebCase = Arrays.stream(camelCaseWords)
-            .map(it -> it.toLowerCase(Locale.ROOT))
-            .collect(Collectors.joining("-"));
-
-        GResultOf<List<Token>> lexedGResultOf = lexer.scan(kebebCase);
-
-        return lexedGResultOf.mapWithError(ArrayList::new,
-            new ValidationError.NoResultsMappingPath(path, sentence, "Kebab case path mapping"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

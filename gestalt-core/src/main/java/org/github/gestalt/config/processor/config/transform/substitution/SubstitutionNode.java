@@ -13,6 +13,7 @@ public class SubstitutionNode {
     }
 
     public static class TextNode extends SubstitutionNode {
+
         private final String text;
 
         public TextNode(String text) {
@@ -20,11 +21,12 @@ public class SubstitutionNode {
         }
 
         public String getText() {
-            return text;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class TransformNode extends SubstitutionNode {
+
         private final List<SubstitutionNode> subNodes;
 
         public TransformNode(List<SubstitutionNode> subNodes) {
@@ -32,7 +34,7 @@ public class SubstitutionNode {
         }
 
         public List<SubstitutionNode> getSubNodes() {
-            return subNodes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -8,6 +8,7 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ConfigValue {
+
     private final String value;
 
     /**
@@ -25,6 +26,6 @@ public final class ConfigValue {
      * @return config value
      */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

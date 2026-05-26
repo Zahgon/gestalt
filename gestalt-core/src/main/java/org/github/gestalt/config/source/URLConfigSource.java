@@ -3,7 +3,6 @@ package org.github.gestalt.config.source;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.MalformedURLException;
@@ -19,8 +18,11 @@ import java.util.UUID;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class URLConfigSource implements ConfigSource {
+
     private final String sourceURL;
+
     private final URL source;
+
     private final UUID id = UUID.randomUUID();
 
     private final Tags tags;
@@ -49,7 +51,6 @@ public final class URLConfigSource implements ConfigSource {
         if (this.sourceURL == null) {
             throw new GestaltException("The url string provided was null");
         }
-
         try {
             source = URI.create(this.sourceURL).toURL();
         } catch (MalformedURLException | IllegalArgumentException e) {
@@ -60,37 +61,32 @@ public final class URLConfigSource implements ConfigSource {
 
     @Override
     public boolean hasStream() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        try {
-            return source.openStream();
-        } catch (IOException e) {
-            throw new GestaltException("Exception opening stream to " + sourceURL, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-        throw new GestaltException("Unsupported operation loadList on an URLConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public String name() {
-        return "URL format: " + sourceURL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format(this.sourceURL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,30 +105,22 @@ public final class URLConfigSource implements ConfigSource {
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof URLConfigSource)) {
-            return false;
-        }
-        URLConfigSource that = (URLConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -8,7 +8,6 @@ import jakarta.validation.Validator;
  * You can either provide the HibernateModuleConfig and the builder will create the client,
  * or you can provide a Vault client yourself.
  *
- *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class HibernateModuleBuilder {
@@ -16,11 +15,10 @@ public final class HibernateModuleBuilder {
     private Validator validator;
 
     private HibernateModuleBuilder() {
-
     }
 
     public static HibernateModuleBuilder builder() {
-        return new HibernateModuleBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -29,7 +27,7 @@ public final class HibernateModuleBuilder {
      * @return the jakarta validator
      */
     public Validator getValidator() {
-        return validator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -39,8 +37,7 @@ public final class HibernateModuleBuilder {
      * @return builder
      */
     public HibernateModuleBuilder setValidator(Validator validator) {
-        this.validator = validator;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,6 +46,6 @@ public final class HibernateModuleBuilder {
      * @return HibernateModuleConfig
      */
     public HibernateModuleConfig build() {
-        return new HibernateModuleConfig(validator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

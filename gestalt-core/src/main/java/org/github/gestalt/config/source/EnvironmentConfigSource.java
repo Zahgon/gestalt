@@ -5,7 +5,6 @@ import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
 import org.github.gestalt.config.utils.StringUtils;
 import org.github.gestalt.config.utils.SystemWrapper;
-
 import java.io.InputStream;
 import java.util.List;
 import java.util.Objects;
@@ -26,6 +25,7 @@ public final class EnvironmentConfigSource implements ConfigSource {
      * Format for the EnvironmentConfigSource.
      */
     public static final String ENV_VARS = "envVars";
+
     private final UUID id = UUID.randomUUID();
 
     private final boolean failOnErrors;
@@ -131,22 +131,22 @@ public final class EnvironmentConfigSource implements ConfigSource {
 
     @Override
     public boolean failOnErrors() {
-        return failOnErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasStream() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        throw new GestaltException("Unsupported operation load stream on an EnvironmentConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,61 +156,36 @@ public final class EnvironmentConfigSource implements ConfigSource {
      */
     @Override
     public List<Pair<String, String>> loadList() {
-        return SystemWrapper.getEnvVars().entrySet()
-            .stream()
-            .filter(envVar -> StringUtils.startsWith(envVar.getKey(), prefix, ignoreCaseOnPrefix))
-            .map(envVar -> {
-                String key = envVar.getKey();
-                if (removePrefix) {
-                    key = key.substring(prefix.length());
-
-                    //if the next character is a _ or . remove that as well
-
-                    if (startsWith.matcher(key).find()) {
-                        key = key.substring(1);
-                    }
-                }
-
-                return new Pair<>(key, envVar.getValue());
-
-            })
-            .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return ENV_VARS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return ENV_VARS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof EnvironmentConfigSource)) {
-            return false;
-        }
-        EnvironmentConfigSource that = (EnvironmentConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

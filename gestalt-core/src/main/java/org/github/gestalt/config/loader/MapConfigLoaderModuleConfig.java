@@ -12,6 +12,7 @@ import org.github.gestalt.config.parser.ConfigParser;
 public class MapConfigLoaderModuleConfig implements GestaltModuleConfig {
 
     private final ConfigParser parser;
+
     private final SentenceLexer lexer;
 
     /**
@@ -27,7 +28,7 @@ public class MapConfigLoaderModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "mapLoader";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +37,7 @@ public class MapConfigLoaderModuleConfig implements GestaltModuleConfig {
      * @return Config Parse
      */
     public ConfigParser getConfigParse() {
-        return parser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,6 +46,6 @@ public class MapConfigLoaderModuleConfig implements GestaltModuleConfig {
      * @return the SentenceLexer
      */
     public SentenceLexer getLexer() {
-        return lexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

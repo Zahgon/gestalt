@@ -18,7 +18,6 @@ public final class ClassPathConfigSourceBuilder extends SourceBuilder<ClassPathC
      * private constructor, use the builder method.
      */
     private ClassPathConfigSourceBuilder() {
-
     }
 
     /**
@@ -27,7 +26,7 @@ public final class ClassPathConfigSourceBuilder extends SourceBuilder<ClassPathC
      * @return the builder
      */
     public static ClassPathConfigSourceBuilder builder() {
-        return new ClassPathConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +35,7 @@ public final class ClassPathConfigSourceBuilder extends SourceBuilder<ClassPathC
      * @return the resource path as a string
      */
     public String getResource() {
-        return resource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,12 +45,11 @@ public final class ClassPathConfigSourceBuilder extends SourceBuilder<ClassPathC
      * @return the builder
      */
     public ClassPathConfigSourceBuilder setResource(String resource) {
-        this.resource = resource;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new ClassPathConfigSource(resource));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

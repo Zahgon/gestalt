@@ -2,7 +2,6 @@ package org.github.gestalt.config.secret.rules;
 
 import org.github.gestalt.config.metadata.IsSecretMetadata;
 import org.github.gestalt.config.metadata.MetaDataValue;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -13,6 +12,7 @@ import java.util.Set;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public class SecretConcealerManager implements SecretConcealer {
+
     private final SecretObfuscator obfuscator;
 
     private final SecretChecker secretChecker;
@@ -28,11 +28,11 @@ public class SecretConcealerManager implements SecretConcealer {
     }
 
     public SecretObfuscator getMask() {
-        return obfuscator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSecretRule(String rule) {
-        secretChecker.addSecret(rule);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,13 +44,6 @@ public class SecretConcealerManager implements SecretConcealer {
      */
     @Override
     public String concealSecret(String path, String value, Map<String, List<MetaDataValue<?>>> metadata) {
-        if (secretChecker.isSecret(path) ||
-            (metadata.containsKey(IsSecretMetadata.SECRET) &&  //NOPMD
-                metadata.get(IsSecretMetadata.SECRET).stream().anyMatch(it -> (boolean) it.getMetadata()))) {
-
-            return obfuscator.obfuscator(value);
-        } else {
-            return value;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

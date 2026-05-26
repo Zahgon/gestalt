@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 public class IsNoCacheMetadata extends MetaDataValue<Boolean> {
+
     public static String NO_CACHE = "noCache";
 
     public IsNoCacheMetadata(Boolean value) {
@@ -13,23 +14,11 @@ public class IsNoCacheMetadata extends MetaDataValue<Boolean> {
 
     @Override
     public String keyValue() {
-        return NO_CACHE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, List<MetaDataValue<?>>> rollup(Map<String, List<MetaDataValue<?>>> metadata) {
-
-        // if the metadata doesnt already have the noCacheMetadata or the current noCacheMetadata is false
-        // then we can update the metadata, by copying and updating with a new value.
-        // We want to rollup the true up, but override a false.
-        if (value && (!metadata.containsKey(NO_CACHE) || metadata.get(NO_CACHE).stream()
-            .noneMatch(it -> (boolean) it.getMetadata()))) {
-            Map<String, List<MetaDataValue<?>>> newMetadata = new HashMap<>(metadata);
-            newMetadata.put(NO_CACHE, List.of(new IsNoCacheMetadata(true)));
-            return newMetadata;
-        }
-
-        // otherwise return the original metadata.
-        return metadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

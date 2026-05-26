@@ -7,7 +7,6 @@ import org.github.gestalt.config.source.ConfigSource;
 import org.github.gestalt.config.source.EnvironmentConfigSource;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.InputStream;
 import java.util.List;
 import java.util.Objects;
@@ -24,8 +23,11 @@ import java.util.stream.Collectors;
 public class DotenvConfigSource implements ConfigSource {
 
     private final Dotenv dotenv;
+
     private final Dotenv.Filter filter;
+
     private final String format;
+
     private final UUID id = UUID.randomUUID();
 
     /**
@@ -67,69 +69,53 @@ public class DotenvConfigSource implements ConfigSource {
         this.format = format;
     }
 
-
     @Override
     public String name() {
-        return "dotEnv";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasStream() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() {
-        throw new UnsupportedOperationException("DotEnvConfigSource does not support loadStream");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-
-        Set<DotenvEntry> dotEnvEntries;
-        if (filter != null) {
-            dotEnvEntries = dotenv.entries(filter);
-        } else {
-            dotEnvEntries = dotenv.entries();
-        }
-
-        return dotEnvEntries.stream().map(it -> new Pair<>(it.getKey(), it.getValue())).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() { //NOPMD
-        return null;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof DotenvConfigSource)) {
-            return false;
-        }
-        DotenvConfigSource that = (DotenvConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

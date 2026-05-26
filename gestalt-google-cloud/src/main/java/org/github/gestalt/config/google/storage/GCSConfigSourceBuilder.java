@@ -16,15 +16,15 @@ import org.github.gestalt.config.source.ConfigSourcePackage;
 public final class GCSConfigSourceBuilder extends SourceBuilder<GCSConfigSourceBuilder, GCSConfigSource> {
 
     private Storage storage = StorageOptions.getDefaultInstance().getService();
-    private String objectName;
-    private String bucketName;
 
+    private String objectName;
+
+    private String bucketName;
 
     /**
      * private constructor, use the builder method.
      */
     private GCSConfigSourceBuilder() {
-
     }
 
     /**
@@ -33,7 +33,7 @@ public final class GCSConfigSourceBuilder extends SourceBuilder<GCSConfigSourceB
      * @return the builder
      */
     public static GCSConfigSourceBuilder builder() {
-        return new GCSConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +42,7 @@ public final class GCSConfigSourceBuilder extends SourceBuilder<GCSConfigSourceB
      * @return the GCS Storage client
      */
     public Storage getStorage() {
-        return storage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,8 +52,7 @@ public final class GCSConfigSourceBuilder extends SourceBuilder<GCSConfigSourceB
      * @return the builder
      */
     public GCSConfigSourceBuilder setStorage(Storage storage) {
-        this.storage = storage;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +61,7 @@ public final class GCSConfigSourceBuilder extends SourceBuilder<GCSConfigSourceB
      * @return the GCS Object Name
      */
     public String getObjectName() {
-        return objectName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,8 +71,7 @@ public final class GCSConfigSourceBuilder extends SourceBuilder<GCSConfigSourceB
      * @return the builder
      */
     public GCSConfigSourceBuilder setObjectName(String objectName) {
-        this.objectName = objectName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +80,7 @@ public final class GCSConfigSourceBuilder extends SourceBuilder<GCSConfigSourceB
      * @return the GCS Bucket Name
      */
     public String getBucketName() {
-        return bucketName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,12 +90,11 @@ public final class GCSConfigSourceBuilder extends SourceBuilder<GCSConfigSourceB
      * @return the builder
      */
     public GCSConfigSourceBuilder setBucketName(String bucketName) {
-        this.bucketName = bucketName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new GCSConfigSource(storage, bucketName, objectName, tags));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

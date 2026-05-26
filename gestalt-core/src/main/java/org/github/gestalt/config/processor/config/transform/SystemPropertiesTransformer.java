@@ -13,19 +13,14 @@ import org.github.gestalt.config.utils.SystemWrapper;
  */
 @ConfigPriority(200)
 public final class SystemPropertiesTransformer implements Transformer {
+
     @Override
     public String name() {
-        return "sys";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<String> process(String path, String key, String rawValue) {
-        if (key == null) {
-            return GResultOf.errors(new ValidationError.InvalidStringSubstitutionPostProcess(path, rawValue, name()));
-        } else if (!SystemWrapper.getProperties().containsKey(key)) {
-            return GResultOf.errors(new ValidationError.NoSystemPropertyFoundPostProcess(path, key));
-        } else {
-            return GResultOf.result(SystemWrapper.getProperties().get(key).toString());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

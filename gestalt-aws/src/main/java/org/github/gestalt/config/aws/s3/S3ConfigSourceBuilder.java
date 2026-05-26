@@ -1,6 +1,5 @@
 package org.github.gestalt.config.aws.s3;
 
-
 import org.github.gestalt.config.builder.SourceBuilder;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSourcePackage;
@@ -16,14 +15,15 @@ import software.amazon.awssdk.services.s3.S3Client;
 public final class S3ConfigSourceBuilder extends SourceBuilder<S3ConfigSourceBuilder, S3ConfigSource> {
 
     private S3Client s3;
+
     private String keyName;
+
     private String bucketName;
 
     /**
      * private constructor, use the builder method.
      */
     private S3ConfigSourceBuilder() {
-
     }
 
     /**
@@ -32,7 +32,7 @@ public final class S3ConfigSourceBuilder extends SourceBuilder<S3ConfigSourceBui
      * @return the builder
      */
     public static S3ConfigSourceBuilder builder() {
-        return new S3ConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,7 +41,7 @@ public final class S3ConfigSourceBuilder extends SourceBuilder<S3ConfigSourceBui
      * @return the S3 client
      */
     public S3Client getS3() {
-        return s3;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,8 +51,7 @@ public final class S3ConfigSourceBuilder extends SourceBuilder<S3ConfigSourceBui
      * @return builder
      */
     public S3ConfigSourceBuilder setS3(S3Client s3) {
-        this.s3 = s3;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +60,7 @@ public final class S3ConfigSourceBuilder extends SourceBuilder<S3ConfigSourceBui
      * @return the s3 key name
      */
     public String getKeyName() {
-        return keyName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,8 +70,7 @@ public final class S3ConfigSourceBuilder extends SourceBuilder<S3ConfigSourceBui
      * @return builder
      */
     public S3ConfigSourceBuilder setKeyName(String keyName) {
-        this.keyName = keyName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +79,7 @@ public final class S3ConfigSourceBuilder extends SourceBuilder<S3ConfigSourceBui
      * @return the s3 bucket name
      */
     public String getBucketName() {
-        return bucketName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,12 +89,11 @@ public final class S3ConfigSourceBuilder extends SourceBuilder<S3ConfigSourceBui
      * @return builder
      */
     public S3ConfigSourceBuilder setBucketName(String bucketName) {
-        this.bucketName = bucketName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new S3ConfigSource(s3, bucketName, keyName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

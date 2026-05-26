@@ -12,7 +12,6 @@ import java.util.Properties;
 public final class SystemWrapper {
 
     private SystemWrapper() {
-
     }
 
     /**
@@ -22,7 +21,7 @@ public final class SystemWrapper {
      * @return the System.getenv()
      */
     public static Map<String, String> getEnvVars() {
-        return System.getenv();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -32,7 +31,7 @@ public final class SystemWrapper {
      * @return the System.getenv()
      */
     public static String getEnvVars(String variable) {
-        return System.getenv(variable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,6 +40,6 @@ public final class SystemWrapper {
      * @return the system Properties
      */
     public static Properties getProperties() {
-        return System.getProperties();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -4,7 +4,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
@@ -17,22 +16,21 @@ public final class PathDecoder extends LeafDecoder<Path> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Path";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Path.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Path> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        Path file = Paths.get(node.getValue().orElse(""));
-        return GResultOf.result(file);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

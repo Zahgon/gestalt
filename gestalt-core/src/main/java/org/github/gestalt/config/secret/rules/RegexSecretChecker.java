@@ -5,6 +5,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class RegexSecretChecker implements SecretChecker {
+
     private final Set<Pattern> secretRegex;
 
     public RegexSecretChecker(String secretRegex) {
@@ -17,11 +18,11 @@ public class RegexSecretChecker implements SecretChecker {
 
     @Override
     public boolean isSecret(String value) {
-        return secretRegex.stream().anyMatch(rule -> rule.matcher(value).find());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addSecret(String rule) {
-        secretRegex.add(Pattern.compile(rule));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

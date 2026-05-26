@@ -2,7 +2,6 @@ package org.github.gestalt.config.reload;
 
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSourcePackage;
-
 import java.time.Duration;
 import java.util.Objects;
 import java.util.Timer;
@@ -14,9 +13,11 @@ import java.util.TimerTask;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class TimedConfigReloadStrategy extends ConfigReloadStrategy {
+
     private static final System.Logger logger = System.getLogger(TimedConfigReloadStrategy.class.getName());
 
     private final Timer timer = new Timer(true);
+
     private final Duration reloadDelay;
 
     /**
@@ -48,14 +49,10 @@ public final class TimedConfigReloadStrategy extends ConfigReloadStrategy {
 
     private void startTimer() {
         timer.scheduleAtFixedRate(new TimerTask() {
+
             @Override
             public void run() {
-                try {
-                    reload();
-                } catch (GestaltException e) {
-                    logger.log(System.Logger.Level.ERROR,
-                        "Exception reloading source " + source.getConfigSource().name() + ", exception " + e, e);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }, reloadDelay.toMillis(), reloadDelay.toMillis());
     }

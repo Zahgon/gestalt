@@ -36,5 +36,6 @@ public interface Transformer {
      * @param config GestaltConfig to update the Post Processor
      */
     default void applyConfig(ConfigNodeProcessorConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

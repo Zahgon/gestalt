@@ -10,13 +10,11 @@ import org.github.gestalt.config.processor.config.transform.substitution.Substit
 import org.github.gestalt.config.processor.config.transform.substitution.SubstitutionTreeBuilder;
 import org.github.gestalt.config.secret.rules.SecretConcealer;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.*;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-
 import static org.github.gestalt.config.utils.CollectionUtils.buildOrderedConfigPriorities;
 
 /**
@@ -35,19 +33,23 @@ import static org.github.gestalt.config.utils.CollectionUtils.buildOrderedConfig
  */
 public final class StringSubstitutionProcessor {
 
-    public static final String DEFAULT_SUBSTITUTION_REGEX =
-        "^((?<transform>\\w+):(?!=))?(?<key>.+?)(:=(?<default>.*))?$";
+    public static final String DEFAULT_SUBSTITUTION_REGEX = "^((?<transform>\\w+):(?!=))?(?<key>.+?)(:=(?<default>.*))?$";
+
     private final Map<String, Transformer> transformers;
+
     private final List<Transformer> orderedDefaultTransformers;
+
     private final Pattern pattern;
+
     private final SubstitutionTreeBuilder substitutionTreeBuilder;
+
     private final SentenceLexer lexer;
+
     private final int maxRecursionDepth;
+
     private SecretConcealer secretConcealer;
 
-
     public StringSubstitutionProcessor(ConfigNodeProcessorConfig config, String openingToken, String closingToken) {
-
         transformers = new HashMap<>();
         List<Transformer> transformersList = new ArrayList<>();
         ServiceLoader<Transformer> loader = ServiceLoader.load(Transformer.class);
@@ -55,13 +57,9 @@ public final class StringSubstitutionProcessor {
             transformers.put(it.name(), it);
             transformersList.add(it);
         });
-
         this.orderedDefaultTransformers = buildOrderedConfigPriorities(transformersList, false);
-
         this.transformers.values().forEach(it -> it.applyConfig(config));
-
         this.substitutionTreeBuilder = new SubstitutionTreeBuilder(openingToken, closingToken);
-
         this.maxRecursionDepth = config.getConfig().getMaxSubstitutionNestedDepth();
         this.pattern = Pattern.compile(config.getConfig().getSubstitutionRegex());
         this.secretConcealer = config.getSecretConcealer();
@@ -81,48 +79,20 @@ public final class StringSubstitutionProcessor {
             this.transformers = transformers.stream().collect(Collectors.toMap(Transformer::name, Function.identity()));
             this.orderedDefaultTransformers = buildOrderedConfigPriorities(transformers, false);
         }
-
         this.substitutionTreeBuilder = new SubstitutionTreeBuilder("${", "}");
         this.pattern = Pattern.compile(DEFAULT_SUBSTITUTION_REGEX);
         this.lexer = new PathLexer();
         this.maxRecursionDepth = 5;
     }
 
-
     public GResultOf<ConfigNode> process(String path, ConfigNode currentNode) {
-        if (transformers.isEmpty() || !(currentNode instanceof LeafNode)) {
-            return GResultOf.result(currentNode);
-        }
-
-        var valueOptional = ((LeafNode) currentNode).getValueInternal();
-        if (valueOptional.isEmpty()) {
-            return GResultOf.result(currentNode);
-        }
-
-        String leafValue = valueOptional.get();
-
-        GResultOf<List<SubstitutionNode>> substitutionNodes = substitutionTreeBuilder.build(path, leafValue);
-        if (substitutionNodes.hasResults()) {
-            var results = buildSubstitutedStringList(path, currentNode, substitutionNodes.results(), 0);
-
-            // Add in any errors or warnings from the substitution tree building so we can bubble them up.
-            List<ValidationError> errors = new ArrayList<>(substitutionNodes.getErrors());
-            errors.addAll(results.getErrors());
-            var combinedResultsWithError = GResultOf.resultOf(results.results(), errors);
-
-            return combinedResultsWithError.mapWithError(it -> ((LeafNode) currentNode).duplicate(it));
-
-        } else {
-            return GResultOf.errors(substitutionNodes.getErrors());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GResultOf<String> buildSubstitutedStringList(String path, ConfigNode originalNode, List<SubstitutionNode> nodes, int depth) {
         if (depth > maxRecursionDepth) {
-            return GResultOf.errors(
-                new ValidationError.ExceededMaximumNestedSubstitutionDepth(path, depth, originalNode, secretConcealer, lexer));
+            return GResultOf.errors(new ValidationError.ExceededMaximumNestedSubstitutionDepth(path, depth, originalNode, secretConcealer, lexer));
         }
-
         StringBuilder result = new StringBuilder();
         List<ValidationError> errors = new ArrayList<>();
         for (SubstitutionNode resolveNode : nodes) {
@@ -130,20 +100,16 @@ public final class StringSubstitutionProcessor {
                 result.append(((SubstitutionNode.TextNode) resolveNode).getText());
             } else if (resolveNode instanceof SubstitutionNode.TransformNode) {
                 List<SubstitutionNode> nodes1 = ((SubstitutionNode.TransformNode) resolveNode).getSubNodes();
-
                 GResultOf<String> recursiveResults = buildSubstitutedStringList(path, originalNode, nodes1, depth + 1);
                 errors.addAll(recursiveResults.getErrors());
                 if (recursiveResults.hasResults()) {
                     GResultOf<String> transformedString = transformString(path, recursiveResults.results());
                     errors.addAll(transformedString.getErrors());
                     if (transformedString.hasResults()) {
-                        GResultOf<List<SubstitutionNode>> substitutionNodes =
-                            substitutionTreeBuilder.build(path, transformedString.results());
-
+                        GResultOf<List<SubstitutionNode>> substitutionNodes = substitutionTreeBuilder.build(path, transformedString.results());
                         errors.addAll(substitutionNodes.getErrors());
                         if (substitutionNodes.hasResults()) {
-                            GResultOf<String> nestedSub =
-                                buildSubstitutedStringList(path, originalNode, substitutionNodes.results(), depth + 1);
+                            GResultOf<String> nestedSub = buildSubstitutedStringList(path, originalNode, substitutionNodes.results(), depth + 1);
                             errors.addAll(nestedSub.getErrors());
                             if (nestedSub.hasResults()) {
                                 result.append(nestedSub.results());
@@ -155,7 +121,6 @@ public final class StringSubstitutionProcessor {
                 errors.add(new ValidationError.NotAValidSubstitutionNode(path, resolveNode));
             }
         }
-
         return GResultOf.resultOf(result.toString(), errors);
     }
 
@@ -163,12 +128,10 @@ public final class StringSubstitutionProcessor {
         Matcher matcher = pattern.matcher(input);
         StringBuilder newLeafValue = new StringBuilder();
         boolean foundMatch = false;
-
         while (matcher.find()) {
             String transformName = matcher.group("transform");
             String key = matcher.group("key");
             String defaultValue = matcher.group("default");
-
             // if we have a named transform look it up in the map.
             if (transformName != null) {
                 if (transformers.containsKey(transformName)) {
@@ -204,7 +167,6 @@ public final class StringSubstitutionProcessor {
                         break;
                     }
                 }
-
                 if (!foundTransformer) {
                     // if we have no results from the transform but a default value, use the default
                     if (defaultValue != null) {
@@ -216,7 +178,6 @@ public final class StringSubstitutionProcessor {
                 }
             }
         }
-
         if (foundMatch) {
             return GResultOf.result(newLeafValue.toString());
         } else {

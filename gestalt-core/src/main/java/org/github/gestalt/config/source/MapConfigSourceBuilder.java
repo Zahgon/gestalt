@@ -2,7 +2,6 @@ package org.github.gestalt.config.source;
 
 import org.github.gestalt.config.builder.SourceBuilder;
 import org.github.gestalt.config.exceptions.GestaltException;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -18,6 +17,7 @@ import java.util.Map;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class MapConfigSourceBuilder extends SourceBuilder<MapConfigSourceBuilder, MapConfigSource> {
+
     private Map<String, String> customConfig;
 
     /**
@@ -33,7 +33,7 @@ public final class MapConfigSourceBuilder extends SourceBuilder<MapConfigSourceB
      * @return the builder
      */
     public static MapConfigSourceBuilder builder() {
-        return new MapConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +42,7 @@ public final class MapConfigSourceBuilder extends SourceBuilder<MapConfigSourceB
      * @return the map that backs the config source.
      */
     public Map<String, String> getCustomConfig() {
-        return customConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,8 +52,7 @@ public final class MapConfigSourceBuilder extends SourceBuilder<MapConfigSourceB
      * @return the builder
      */
     public MapConfigSourceBuilder setCustomConfig(Map<String, String> customConfig) {
-        this.customConfig = customConfig;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,13 +63,11 @@ public final class MapConfigSourceBuilder extends SourceBuilder<MapConfigSourceB
      * @return the builder
      */
     public MapConfigSourceBuilder addCustomConfig(String path, String value) {
-        customConfig.put(path, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new MapConfigSource(customConfig));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

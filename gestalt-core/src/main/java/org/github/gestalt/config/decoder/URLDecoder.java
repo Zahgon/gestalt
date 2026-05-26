@@ -5,7 +5,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.net.MalformedURLException;
 import java.net.URL;
 
@@ -18,27 +17,21 @@ public final class URLDecoder extends LeafDecoder<URL> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "URL";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return URL.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<URL> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        var value = node.getValue().orElse("");
-        try {
-            return GResultOf.result(new URL(value));
-        } catch (MalformedURLException e) {
-            return GResultOf.errors(
-                new ValidationError.ErrorDecodingException(path, node, name(), e.getLocalizedMessage(), decoderContext));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

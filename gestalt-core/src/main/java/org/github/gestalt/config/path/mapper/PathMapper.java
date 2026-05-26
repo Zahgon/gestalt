@@ -4,7 +4,6 @@ import org.github.gestalt.config.entity.GestaltConfig;
 import org.github.gestalt.config.lexer.SentenceLexer;
 import org.github.gestalt.config.token.Token;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.List;
 
 /**
@@ -13,6 +12,7 @@ import java.util.List;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public interface PathMapper {
+
     /**
      * Apply the GestaltConfig to the PathMapper. Needed when building via the ServiceLoader
      * It is a default method as most Path Mapper don't need to apply configs.
@@ -20,6 +20,7 @@ public interface PathMapper {
      * @param config GestaltConfig to update the PathMapper
      */
     default void applyConfig(GestaltConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

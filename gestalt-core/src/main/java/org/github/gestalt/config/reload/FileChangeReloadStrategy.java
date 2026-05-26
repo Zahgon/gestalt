@@ -4,7 +4,6 @@ import org.github.gestalt.config.exceptions.GestaltConfigurationException;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSourcePackage;
 import org.github.gestalt.config.source.FileConfigSource;
-
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.ArrayList;
@@ -22,10 +21,15 @@ import java.util.concurrent.Executors;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class FileChangeReloadStrategy extends ConfigReloadStrategy {
+
     private static final System.Logger logger = System.getLogger(FileChangeReloadStrategy.class.getName());
+
     private final ExecutorService executor;
+
     private Path path;
+
     private WatchService watcher;
+
     private volatile boolean isWatching = false;
 
     /**
@@ -60,7 +64,6 @@ public final class FileChangeReloadStrategy extends ConfigReloadStrategy {
         this(source, Executors.newSingleThreadExecutor());
     }
 
-
     /**
      * constructor.
      *
@@ -82,11 +85,7 @@ public final class FileChangeReloadStrategy extends ConfigReloadStrategy {
 
     @Override
     public void setSource(ConfigSourcePackage source) throws GestaltConfigurationException {
-        if (!(source.getConfigSource() instanceof FileConfigSource)) {
-            throw new GestaltConfigurationException("Unable to add a File Change reload strategy to a non file source " + source);
-        }
-        this.source = source;
-        setupWatcherTask();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setupWatcherTask() throws GestaltConfigurationException {
@@ -96,10 +95,8 @@ public final class FileChangeReloadStrategy extends ConfigReloadStrategy {
                 if (watcher != null) {
                     watcher.close();
                 }
-
                 watcher = FileSystems.getDefault().newWatchService();
-                path.toAbsolutePath().getParent()
-                    .register(watcher, StandardWatchEventKinds.ENTRY_CREATE, StandardWatchEventKinds.ENTRY_MODIFY);
+                path.toAbsolutePath().getParent().register(watcher, StandardWatchEventKinds.ENTRY_CREATE, StandardWatchEventKinds.ENTRY_MODIFY);
             } catch (IOException e) {
                 throw new GestaltConfigurationException("unable to create a watch service on file " + path);
             }
@@ -108,19 +105,12 @@ public final class FileChangeReloadStrategy extends ConfigReloadStrategy {
 
     @Override
     public void registerListener(ConfigReloadListener listener) {
-        super.registerListener(listener);
-        if (!isWatching) {
-            isWatching = true;
-            executor.execute(this::fileWatchTask);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(ConfigReloadListener listener) {
-        super.removeListener(listener);
-        if (listeners.isEmpty() && isWatching) {
-            isWatching = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // inspiration taken from:
@@ -142,9 +132,7 @@ public final class FileChangeReloadStrategy extends ConfigReloadStrategy {
                         if (event.kind() == StandardWatchEventKinds.OVERFLOW) {
                             break;
                         }
-
                         Path fileName = (Path) event.context();
-
                         // if any entry in the chain of symbolic links leading to the actual file, including the actual
                         // file itself, has been created/modified, reload
                         List<Path> linkChain = new ArrayList<>();
@@ -155,25 +143,21 @@ public final class FileChangeReloadStrategy extends ConfigReloadStrategy {
                             currentPath = currentPath.getParent().resolve(nextSymLink);
                             linkChain.add(currentPath);
                         }
-
                         Path parentFile = path.getParent().resolve(fileName);
                         if (linkChain.contains(parentFile)) {
                             reload();
                         }
                     }
-
                     boolean valid = key.reset();
                     if (!valid) {
                         break;
                     }
                 } catch (IOException | GestaltException e) {
-                    logger.log(System.Logger.Level.ERROR,
-                        "Ignoring exception while watching for file " + path + ", message: " + e.getMessage(), e);
+                    logger.log(System.Logger.Level.ERROR, "Ignoring exception while watching for file " + path + ", message: " + e.getMessage(), e);
                 }
             }
         } catch (InterruptedException e) {
-            logger.log(System.Logger.Level.ERROR,
-                "Received a InterruptedException while watching file " + path.toString() + ", message: " + e.getMessage(), e);
+            logger.log(System.Logger.Level.ERROR, "Received a InterruptedException while watching file " + path.toString() + ", message: " + e.getMessage(), e);
         }
     }
 }

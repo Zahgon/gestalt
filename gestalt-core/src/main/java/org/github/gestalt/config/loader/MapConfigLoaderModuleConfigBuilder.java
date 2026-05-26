@@ -9,14 +9,16 @@ import org.github.gestalt.config.parser.ConfigParser;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class MapConfigLoaderModuleConfigBuilder {
+
     private ConfigParser parser;
+
     private SentenceLexer lexer;
 
     private MapConfigLoaderModuleConfigBuilder() {
     }
 
     public static MapConfigLoaderModuleConfigBuilder builder() {
-        return new MapConfigLoaderModuleConfigBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -27,8 +29,7 @@ public final class MapConfigLoaderModuleConfigBuilder {
      * @return Config Parse
      */
     public MapConfigLoaderModuleConfigBuilder setConfigParser(ConfigParser parser) {
-        this.parser = parser;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,11 +39,10 @@ public final class MapConfigLoaderModuleConfigBuilder {
      * @return the SentenceLexer
      */
     public MapConfigLoaderModuleConfigBuilder setLexer(SentenceLexer lexer) {
-        this.lexer = lexer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MapConfigLoaderModuleConfig build() {
-        return new MapConfigLoaderModuleConfig(parser, lexer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

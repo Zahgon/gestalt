@@ -19,6 +19,7 @@ public interface ResultProcessor {
      * @param config Gestalt configuration
      */
     default void applyConfig(GestaltConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,6 +37,5 @@ public interface ResultProcessor {
      * @return The validation results with either errors or a successful  obj.
      * @throws GestaltException for any exceptions while processing the results, such as if there are errors in the result.
      */
-    <T> GResultOf<T> processResults(GResultOf<T> results, String path, boolean isOptional, T defaultVal, TypeCapture<T> klass, Tags tags)
-        throws GestaltException;
+    <T> GResultOf<T> processResults(GResultOf<T> results, String path, boolean isOptional, T defaultVal, TypeCapture<T> klass, Tags tags) throws GestaltException;
 }

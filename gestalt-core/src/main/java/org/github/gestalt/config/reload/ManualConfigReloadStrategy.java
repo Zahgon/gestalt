@@ -35,6 +35,6 @@ public final class ManualConfigReloadStrategy extends ConfigReloadStrategy {
      */
     @Override
     public void reload() throws GestaltException {
-        super.reload();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,6 +13,7 @@ import org.github.gestalt.config.entity.GestaltModuleConfig;
 public final class GitModuleConfig implements GestaltModuleConfig {
 
     private CredentialsProvider credentials;
+
     private SshSessionFactory sshSessionFactory;
 
     public GitModuleConfig() {
@@ -25,30 +26,30 @@ public final class GitModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "git";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasSshSessionFactory() {
-        return sshSessionFactory != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SshSessionFactory getSshSessionFactory() {
-        return sshSessionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSshSessionFactory(SshSessionFactory sshSessionFactory) {
-        this.sshSessionFactory = sshSessionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasCredentialsProvider() {
-        return credentials != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CredentialsProvider getCredentials() {
-        return credentials;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCredentials(CredentialsProvider credentials) {
-        this.credentials = credentials;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

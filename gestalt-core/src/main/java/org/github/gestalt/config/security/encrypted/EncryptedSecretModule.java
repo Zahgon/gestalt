@@ -2,7 +2,6 @@ package org.github.gestalt.config.security.encrypted;
 
 import org.github.gestalt.config.entity.GestaltModuleConfig;
 import org.github.gestalt.config.secret.rules.SecretChecker;
-
 import java.util.Set;
 
 /**
@@ -23,14 +22,14 @@ public class EncryptedSecretModule implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "TemporarySecretModule";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SecretChecker getSecretChecker() {
-        return encryptedSecret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addEncryptedSecret(Set<String> encryptedSecrets) {
-        encryptedSecrets.stream().forEach(encryptedSecret::addSecret);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

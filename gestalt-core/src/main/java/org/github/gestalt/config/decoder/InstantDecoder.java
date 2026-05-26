@@ -5,7 +5,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
 
@@ -18,31 +17,21 @@ public final class InstantDecoder extends LeafDecoder<Instant> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Instant";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Instant.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Instant> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<Instant> results;
-
-        String value = node.getValue().orElse("");
-        try {
-            Instant instant = Instant.parse(value);
-            results = GResultOf.result(instant);
-        } catch (DateTimeParseException e) {
-            results = GResultOf.errors(
-                new ValidationError.ErrorDecodingException(path, node, name(), e.getMessage(), decoderContext));
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

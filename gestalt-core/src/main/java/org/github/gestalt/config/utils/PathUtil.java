@@ -5,7 +5,6 @@ import org.github.gestalt.config.token.ArrayToken;
 import org.github.gestalt.config.token.ObjectToken;
 import org.github.gestalt.config.token.TagToken;
 import org.github.gestalt.config.token.Token;
-
 import java.util.List;
 
 /**
@@ -14,10 +13,9 @@ import java.util.List;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class PathUtil {
+
     private PathUtil() {
-
     }
-
 
     /**
      * Returns the path for a list of tokens.
@@ -27,25 +25,7 @@ public final class PathUtil {
      * @return the path built from the tokens
      */
     public static String toPath(SentenceLexer lexer, List<Token> tokens) {
-        StringBuilder pathBuilder = new StringBuilder();
-        tokens.forEach(token -> {
-            if (token instanceof ObjectToken) {
-                if (pathBuilder.length() != 0) {
-                    pathBuilder.append(lexer.getNormalizedDeliminator());
-                }
-                pathBuilder.append(((ObjectToken) token).getName());
-            } else if (token instanceof ArrayToken) {
-                pathBuilder.append(lexer.getNormalizedArrayOpenTag())
-                    .append(((ArrayToken) token).getIndex())
-                    .append(lexer.getNormalizedArrayCloseTag());
-            } else if (token instanceof TagToken) {
-                pathBuilder.append(((TagToken) token).getTag())
-                    .append(lexer.getNormalizedMapTag())
-                    .append(((TagToken) token).getValue());
-            }
-        });
-
-        return pathBuilder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +37,7 @@ public final class PathUtil {
      * @return path for key
      */
     public static String pathForKey(SentenceLexer lexer, String path, String key) {
-        return path == null || path.isEmpty() ? key : path + lexer.getNormalizedDeliminator() + key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,9 +49,7 @@ public final class PathUtil {
      * @return combined path.
      */
     public static String pathForKey(SentenceLexer lexer, String path, List<String> pathParts) {
-        return pathParts
-            .stream()
-            .reduce(path, (collectPath, key) -> pathForKey(lexer, collectPath, key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +61,7 @@ public final class PathUtil {
      * @return path for index
      */
     public static String pathForIndex(SentenceLexer lexer, String path, int index) {
-        return path == null || path.isEmpty() ? forIndex(lexer, index) : path + forIndex(lexer, index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +72,6 @@ public final class PathUtil {
      * @return path for index
      */
     public static String forIndex(SentenceLexer lexer, int index) {
-        return lexer.getNormalizedArrayOpenTag() + index + lexer.getNormalizedArrayCloseTag();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

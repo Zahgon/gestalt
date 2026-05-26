@@ -2,7 +2,6 @@ package org.github.gestalt.dotenv.config;
 
 import io.github.cdimascio.dotenv.Dotenv;
 import org.github.gestalt.config.entity.GestaltModuleConfig;
-
 import java.util.Objects;
 
 /**
@@ -11,6 +10,7 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2026.
  */
 public class DotenvModuleConfig implements GestaltModuleConfig {
+
     private final Dotenv dotenv;
 
     /**
@@ -25,7 +25,7 @@ public class DotenvModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "dotEnv";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,6 +34,6 @@ public class DotenvModuleConfig implements GestaltModuleConfig {
      * @return the Dotenv instance.
      */
     public Dotenv getDotenv() {
-        return dotenv;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

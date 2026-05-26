@@ -18,7 +18,6 @@ public final class URLConfigSourceBuilder extends SourceBuilder<URLConfigSourceB
      * private constructor, use the builder method.
      */
     private URLConfigSourceBuilder() {
-
     }
 
     /**
@@ -27,7 +26,7 @@ public final class URLConfigSourceBuilder extends SourceBuilder<URLConfigSourceB
      * @return the builder
      */
     public static URLConfigSourceBuilder builder() {
-        return new URLConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +35,7 @@ public final class URLConfigSourceBuilder extends SourceBuilder<URLConfigSourceB
      * @return the URL to find the config source at.
      */
     public String getSourceURL() {
-        return sourceURL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,12 +45,11 @@ public final class URLConfigSourceBuilder extends SourceBuilder<URLConfigSourceB
      * @return the builder
      */
     public URLConfigSourceBuilder setSourceURL(String sourceURL) {
-        this.sourceURL = sourceURL;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new URLConfigSource(sourceURL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

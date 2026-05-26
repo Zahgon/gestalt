@@ -26,29 +26,16 @@ public final class DotenvPropertiesTransformer implements Transformer {
 
     @Override
     public String name() {
-        return "dotEnv";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void applyConfig(ConfigNodeProcessorConfig config) {
-        DotenvModuleConfig moduleConfig = config.getConfig().getModuleConfig(DotenvModuleConfig.class);
-
-        // get the project id from the module config, or use the default
-        if (moduleConfig != null) {
-            dotenv = moduleConfig.getDotenv();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<String> process(String path, String key, String rawValue) {
-        if (key == null) {
-            return GResultOf.errors(new ValidationError.InvalidStringSubstitutionPostProcess(path, rawValue, name()));
-        } else if (dotenv == null) {
-            return GResultOf.errors(new DotenvErrors.DotenvNotConfiguredPostProcess(path, key));
-        } else if (dotenv.get(key) == null) {
-            return GResultOf.errors(new DotenvErrors.NoDotenvPropertyFoundPostProcess(path, key));
-        } else {
-            return GResultOf.result(dotenv.get(key));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

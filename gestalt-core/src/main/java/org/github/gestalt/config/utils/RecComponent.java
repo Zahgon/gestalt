@@ -1,6 +1,5 @@
 package org.github.gestalt.config.utils;
 
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
@@ -16,11 +15,17 @@ import java.lang.reflect.Type;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class RecComponent {
+
     private final String name;
+
     private final Type type;
+
     private final Class<?> klass;
+
     private final int index;
+
     private final Annotation[] annotations;
+
     private final Method accessor;
 
     /**
@@ -48,7 +53,7 @@ public final class RecComponent {
      * @return name of the Record component
      */
     public String name() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +62,7 @@ public final class RecComponent {
      * @return type of the Record component
      */
     public Type typeGeneric() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +71,7 @@ public final class RecComponent {
      * @return index of the Record component
      */
     public int index() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +80,7 @@ public final class RecComponent {
      * @return class of the Record component
      */
     public Class<?> type() {
-        return klass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +89,7 @@ public final class RecComponent {
      * @return Returns annotations that are directly present on this element.
      */
     public Annotation[] getDeclaredAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,6 +98,6 @@ public final class RecComponent {
      * @return Returns a Method that represents the accessor for this record component.
      */
     public Method getAccessor() {
-        return accessor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

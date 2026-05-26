@@ -35,6 +35,7 @@ public interface Decoder<T> {
      * @param config GestaltConfig to update the ConfigLoader
      */
     default void applyConfig(GestaltConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

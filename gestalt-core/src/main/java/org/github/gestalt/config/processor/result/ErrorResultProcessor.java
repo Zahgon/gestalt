@@ -8,7 +8,6 @@ import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.ErrorsUtil;
 import org.github.gestalt.config.utils.GResultOf;
-
 import static java.lang.System.Logger.Level.DEBUG;
 import static org.github.gestalt.config.utils.ErrorsUtil.checkErrorsShouldFail;
 
@@ -22,33 +21,11 @@ public class ErrorResultProcessor implements ResultProcessor {
 
     @Override
     public void applyConfig(GestaltConfig config) {
-        this.gestaltConfig = config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
-    public <T> GResultOf<T> processResults(GResultOf<T> results, String path, boolean isOptional, T defaultVal,
-                                           TypeCapture<T> klass, Tags tags) throws GestaltException {
-        if (checkErrorsShouldFail(results, gestaltConfig)) {
-            if (!isOptional) {
-                throw new GestaltException("Failed getting config path: " + path + ", for class: " + klass.getName(),
-                    results.getErrors());
-            } else {
-                if (logger.isLoggable(gestaltConfig.getLogLevelForMissingValuesWhenDefaultOrOptional())) {
-                    String errorMsg = ErrorsUtil.buildErrorMessage("Failed getting config path: " + path +
-                        ", for class: " + klass.getName() + " returning empty Optional", results.getErrors());
-                    logger.log(gestaltConfig.getLogLevelForMissingValuesWhenDefaultOrOptional(), errorMsg);
-                }
-                return GResultOf.result(null);
-            }
-        } else if (results.hasErrors() && logger.isLoggable(DEBUG)) {
-            String errorMsg = ErrorsUtil.buildErrorMessage("Errors getting config path: " + path +
-                ", for class: " + klass.getName(), results.getErrors());
-            logger.log(DEBUG, errorMsg);
-        }
-
-        // We have either logged or thrown exceptions for the errors, so strip them from the results.
-        return GResultOf.resultOf(results.results(), results.getErrors(), results.isDefault(), results.getMetadata());
+    public <T> GResultOf<T> processResults(GResultOf<T> results, String path, boolean isOptional, T defaultVal, TypeCapture<T> klass, Tags tags) throws GestaltException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

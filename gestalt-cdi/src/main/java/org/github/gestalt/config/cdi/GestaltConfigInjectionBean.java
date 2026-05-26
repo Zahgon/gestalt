@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.github.gestalt.config.cdi;
 
 import jakarta.enterprise.context.Dependent;
@@ -27,7 +26,6 @@ import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -51,6 +49,7 @@ public final class GestaltConfigInjectionBean<T> implements Bean<T>, Passivation
     }
 
     private final BeanManager bm;
+
     private final Class<?> clazz;
 
     /**
@@ -65,124 +64,74 @@ public final class GestaltConfigInjectionBean<T> implements Bean<T>, Passivation
 
     @Override
     public Set<InjectionPoint> getInjectionPoints() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getBeanClass() {
-        return GestaltConfigInjectionBean.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public T create(CreationalContext<T> context) {
-        InjectionPoint ip = (InjectionPoint) bm.getInjectableReference(new MetadataInjectionPoint(), context);
-        Annotated annotated = ip.getAnnotated();
-        InjectConfig configProperty = annotated.getAnnotation(InjectConfig.class);
-        String key = GestaltConfigProducerUtil.getConfigKey(ip, configProperty);
-        String defaultValue = configProperty.defaultValue();
-
-        Gestalt gestalt = getConfig();
-
-        try {
-            if (annotated.getBaseType() instanceof ParameterizedType) {
-                ParameterizedType paramType = (ParameterizedType) annotated.getBaseType();
-                Type rawType = paramType.getRawType();
-
-                // handle Provider<T> and Instance<T>
-                if (rawType instanceof Class &&
-                    (((Class<?>) rawType).isAssignableFrom(Provider.class) ||
-                        ((Class<?>) rawType).isAssignableFrom(Instance.class)) &&
-                    paramType.getActualTypeArguments().length == 1) {
-                    Class<?> paramTypeClass = (Class<?>) paramType.getActualTypeArguments()[0];
-                    return (T) gestalt.getConfig(key, paramTypeClass);
-                }
-            } else {
-                Class<?> annotatedTypeClass = (Class<?>) annotated.getBaseType();
-                if (defaultValue == null || defaultValue.isEmpty()) {
-                    return (T) gestalt.getConfig(key, annotatedTypeClass);
-                } else {
-                    Optional<T> optionalValue = (Optional<T>) gestalt.getConfigOptional(key, annotatedTypeClass);
-
-                    if (optionalValue.isPresent()) {
-                        return optionalValue.get();
-                    }
-                    GResultOf<T> result = (GResultOf<T>) gestalt.getDecoderService()
-                        .decodeNode(key, Tags.of(), defaultValue, TypeCapture.of(annotatedTypeClass), gestalt.getDecoderContext());
-
-                    if (result.hasResults()) {
-                        return result.results();
-                    } else {
-                        throw new GestaltConfigException("Unable to find value for " + key +
-                            ", failed to get default value " + defaultValue, key);
-                    }
-
-                }
-            }
-        } catch (GestaltException e) {
-            throw new GestaltConfigException("Unable to get configuration for ", key, e);
-        }
-
-        throw new GestaltConfigException("Unknown configuration ", key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Gestalt getConfig() {
-        if (config == null) {
-            config = GestaltConfigProvider.getGestaltConfig();
-        }
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy(T instance, CreationalContext<T> context) {
-        // not implmented
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Type> getTypes() {
-        return Collections.singleton(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Annotation> getQualifiers() {
-        return QUALIFIERS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Annotation> getScope() {
-        return Dependent.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return "ConfigInjectionBean_" + clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Class<? extends Annotation>> getStereotypes() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAlternative() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return "ConfigInjectionBean_" + clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class InjectConfigLiteral extends AnnotationLiteral<InjectConfig> implements InjectConfig {
 
         @Override
         public String path() {
-            return "";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String defaultValue() {
-            return "";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

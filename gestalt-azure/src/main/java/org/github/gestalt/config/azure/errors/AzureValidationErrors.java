@@ -10,10 +10,13 @@ import org.github.gestalt.config.entity.ValidationLevel;
  */
 public final class AzureValidationErrors {
 
-    private AzureValidationErrors() { }
+    private AzureValidationErrors() {
+    }
 
     public static class AzureModuleConfigNotSet extends ValidationError {
+
         private final String path;
+
         private final String rawSubstitution;
 
         public AzureModuleConfigNotSet(String path, String rawSubstitution) {
@@ -24,16 +27,16 @@ public final class AzureValidationErrors {
 
         @Override
         public String description() {
-            return "AzureModuleConfig has not been registered. Register by creating a AzureModuleBuilder " +
-                "then registering the AzureModuleBuilder.build() results with the Gestalt Builder.addModuleConfig(). " +
-                "If you wish to use the Azure module with string substitution " +
-                "${" + rawSubstitution + "} on the path: " + path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class ExceptionProcessingAzureSecret extends ValidationError {
+
         private final String path;
+
         private final String secret;
+
         private final String transformer;
 
         private final Exception ex;
@@ -48,10 +51,7 @@ public final class AzureValidationErrors {
 
         @Override
         public String description() {
-            return "Exception thrown while loading Azure secret: " + secret + ", on path: " + path + " in transformer: " + transformer +
-                ", with message: " + ex.getMessage();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-
-

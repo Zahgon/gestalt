@@ -12,15 +12,18 @@ import org.github.gestalt.config.entity.GestaltModuleConfig;
 public final class MicrometerModuleConfig implements GestaltModuleConfig {
 
     private final MeterRegistry meterRegistry;
+
     private final boolean includePath;
+
     private final boolean includeClass;
+
     private final boolean includeOptional;
+
     private final boolean includeTags;
+
     private final String prefix;
 
-    public MicrometerModuleConfig(MeterRegistry meterRegistry, Boolean includePath,
-                                  Boolean includeClass, Boolean includeOptional, boolean includeTags,
-                                  String prefix) {
+    public MicrometerModuleConfig(MeterRegistry meterRegistry, Boolean includePath, Boolean includeClass, Boolean includeOptional, boolean includeTags, String prefix) {
         this.meterRegistry = meterRegistry;
         this.includePath = includePath;
         this.includeClass = includeClass;
@@ -31,7 +34,7 @@ public final class MicrometerModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "micrometer";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +43,7 @@ public final class MicrometerModuleConfig implements GestaltModuleConfig {
      * @return the custom micrometer meter registry.
      */
     public MeterRegistry getMeterRegistry() {
-        return meterRegistry;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +53,7 @@ public final class MicrometerModuleConfig implements GestaltModuleConfig {
      * @return if we should be including the path as a micrometer tag.
      */
     public boolean isIncludePath() {
-        return includePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +63,7 @@ public final class MicrometerModuleConfig implements GestaltModuleConfig {
      * @return if we should be including the class as a micrometer tag.
      */
     public boolean isIncludeClass() {
-        return includeClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +73,7 @@ public final class MicrometerModuleConfig implements GestaltModuleConfig {
      * @return if we should be including if the configuration was optional
      */
     public boolean isIncludeOptional() {
-        return includeOptional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +82,7 @@ public final class MicrometerModuleConfig implements GestaltModuleConfig {
      * @return if we should be including any tags provided when getting a config as a micrometer tag.
      */
     public boolean isIncludeTags() {
-        return includeTags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +91,6 @@ public final class MicrometerModuleConfig implements GestaltModuleConfig {
      * @return The prefix added to the micrometer metrics
      */
     public String getPrefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

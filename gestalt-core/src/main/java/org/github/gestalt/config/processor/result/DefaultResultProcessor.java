@@ -10,15 +10,7 @@ import org.github.gestalt.config.utils.GResultOf;
 public class DefaultResultProcessor implements ResultProcessor {
 
     @Override
-    public <T> GResultOf<T> processResults(GResultOf<T> results, String path, boolean isOptional,
-                                           T defaultVal, TypeCapture<T> klass, Tags tags) throws GestaltException {
-
-        // If this is an optional config, and it doesn't have a result, return the optional value.
-        if (isOptional && !results.hasResults()) {
-            return GResultOf.result(defaultVal, true);
-        }
-
-        // otherwise return the original result.
-        return results;
+    public <T> GResultOf<T> processResults(GResultOf<T> results, String path, boolean isOptional, T defaultVal, TypeCapture<T> klass, Tags tags) throws GestaltException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

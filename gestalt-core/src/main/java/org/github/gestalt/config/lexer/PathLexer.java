@@ -6,7 +6,6 @@ import org.github.gestalt.config.token.ObjectToken;
 import org.github.gestalt.config.token.Token;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.StringUtils;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -27,14 +26,23 @@ public final class PathLexer extends SentenceLexer {
      * Should allow most characters, even the delimiter. Although the string will be split with the delimiter so will not be seen
      */
     public static final String DEFAULT_EVALUATOR = "^((?<name>[\\w .,+=\\-;:\"'`~!@#$%^&*()\\<>]+)(?<array>\\[(?<index>\\d*)])?)$";
+
     public static final String DELIMITER_DEFAULT = ".";
+
     private final Pattern pathPattern;
+
     private final String normalizedDelimiter;
+
     private final String normalizedArrayOpenTag;
+
     private final String normalizedArrayCloseTag;
+
     private final String normalizedMapTag;
+
     private final String delimiter;
+
     private final Pattern delimiterRegex;
+
     private final SentenceNormalizer sentenceNormalizer;
 
     /**
@@ -95,8 +103,7 @@ public final class PathLexer extends SentenceLexer {
         this(normalizedDelimiter, delimiter, pathPatternRegex, sentenceNormalizer, "[", "]", "=");
     }
 
-    public PathLexer(String normalizedDelimiter, String delimiter, String pathPatternRegex, SentenceNormalizer sentenceNormalizer,
-                     String normalizedArrayOpenTag, String normalizedArrayCloseTag, String normalizedMapTag) {
+    public PathLexer(String normalizedDelimiter, String delimiter, String pathPatternRegex, SentenceNormalizer sentenceNormalizer, String normalizedArrayOpenTag, String normalizedArrayCloseTag, String normalizedMapTag) {
         this.pathPattern = Pattern.compile(pathPatternRegex, Pattern.CASE_INSENSITIVE + Pattern.UNICODE_CHARACTER_CLASS);
         this.normalizedDelimiter = normalizedDelimiter;
         this.delimiter = delimiter;
@@ -113,81 +120,42 @@ public final class PathLexer extends SentenceLexer {
 
     @Override
     public String getNormalizedDeliminator() {
-        return normalizedDelimiter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNormalizedArrayOpenTag() {
-        return normalizedArrayOpenTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNormalizedArrayCloseTag() {
-        return normalizedArrayCloseTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNormalizedMapTag() {
-        return normalizedMapTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDeliminator() {
-        return delimiter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> tokenizer(String sentence) {
-        return sentence != null && !sentence.isEmpty() ? List.of(delimiterRegex.split(sentence)) : Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     protected GResultOf<List<Token>> evaluator(String word, String sentence) {
-        if (sentence == null || sentence.isEmpty()) {
-            return GResultOf.errors(new ValidationError.EmptyPath());
-        } else if (word == null || word.isEmpty()) {
-            return GResultOf.errors(new ValidationError.EmptyElement(sentence));
-        }
-
-        Matcher matcher = pathPattern.matcher(word);
-        if (!matcher.find()) {
-            return GResultOf.errors(new ValidationError.FailedToTokenizeElement(word, sentence));
-        }
-
-        String name = matcher.group("name");
-        if (name == null || name.isEmpty()) {
-            return GResultOf.errors(new ValidationError.UnableToParseName(sentence));
-        }
-
-        String array = matcher.group("array");
-        String arrayIndex = matcher.group("index");
-
-        @SuppressWarnings("rawtypes") GResultOf results;
-        if (array != null && arrayIndex != null && !arrayIndex.isEmpty()) {
-            if (StringUtils.isInteger(arrayIndex)) {
-                int index = Integer.parseInt(arrayIndex);
-                if (index >= 0) {
-                    results = GResultOf.result(List.of(new ObjectToken(name), new ArrayToken(index)));
-                } else {
-                    results = GResultOf.errors(new ValidationError.InvalidArrayNegativeIndexToken(word, index, sentence));
-                }
-            } else {
-                results = GResultOf.errors(new ValidationError.InvalidArrayToken(word, arrayIndex, sentence));
-            }
-        } else if (array != null) {
-            results = GResultOf.errors(new ValidationError.InvalidArrayIndexToken(word, sentence));
-        } else {
-            ObjectToken object = new ObjectToken(name);
-            List<ObjectToken> list = Collections.singletonList(object);
-            results = GResultOf.result(list);
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String normalizeSentence(String sentence) {
-        return sentenceNormalizer.normalizeSentence(sentence);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

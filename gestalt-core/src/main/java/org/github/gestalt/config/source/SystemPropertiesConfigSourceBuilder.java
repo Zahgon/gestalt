@@ -10,8 +10,7 @@ import org.github.gestalt.config.exceptions.GestaltException;
  *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
-public final class SystemPropertiesConfigSourceBuilder
-    extends SourceBuilder<SystemPropertiesConfigSourceBuilder, SystemPropertiesConfigSource> {
+public final class SystemPropertiesConfigSourceBuilder extends SourceBuilder<SystemPropertiesConfigSourceBuilder, SystemPropertiesConfigSource> {
 
     private boolean failOnErrors = false;
 
@@ -19,7 +18,6 @@ public final class SystemPropertiesConfigSourceBuilder
      * private constructor, use the builder method.
      */
     private SystemPropertiesConfigSourceBuilder() {
-
     }
 
     /**
@@ -28,7 +26,7 @@ public final class SystemPropertiesConfigSourceBuilder
      * @return the builder
      */
     public static SystemPropertiesConfigSourceBuilder builder() {
-        return new SystemPropertiesConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +35,7 @@ public final class SystemPropertiesConfigSourceBuilder
      * @return if we should fail on errors for the config source
      */
     public boolean failOnErrors() {
-        return failOnErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,12 +45,11 @@ public final class SystemPropertiesConfigSourceBuilder
      * @return the builder
      */
     public SystemPropertiesConfigSourceBuilder setFailOnErrors(boolean failOnErrors) {
-        this.failOnErrors = failOnErrors;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new SystemPropertiesConfigSource(failOnErrors));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

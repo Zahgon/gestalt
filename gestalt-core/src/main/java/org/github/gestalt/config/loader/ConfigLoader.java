@@ -5,7 +5,6 @@ import org.github.gestalt.config.entity.GestaltConfig;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSourcePackage;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.List;
 
 /**
@@ -19,6 +18,7 @@ import java.util.List;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public interface ConfigLoader {
+
     /**
      * Name of the config loader.
      *
@@ -41,6 +41,7 @@ public interface ConfigLoader {
      * @param config GestaltConfig to update the ConfigLoader
      */
     default void applyConfig(GestaltConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

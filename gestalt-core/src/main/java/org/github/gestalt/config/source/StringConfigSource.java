@@ -3,7 +3,6 @@ package org.github.gestalt.config.source;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -31,9 +30,13 @@ import java.util.UUID;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class StringConfigSource implements ConfigSource {
+
     private final String config;
+
     private final String format;
+
     private final UUID id = UUID.randomUUID();
+
     private final Tags tags;
 
     /**
@@ -46,7 +49,6 @@ public final class StringConfigSource implements ConfigSource {
     public StringConfigSource(String config, String format) throws GestaltException {
         this(config, format, Tags.of());
     }
-
 
     /**
      * Create a Configuration from a provided string. Must alos provide the format.
@@ -63,7 +65,6 @@ public final class StringConfigSource implements ConfigSource {
         if (config == null) {
             throw new GestaltException("The string provided was null");
         }
-
         this.format = format;
         if (format == null) {
             throw new GestaltException("The string format provided was null");
@@ -73,59 +74,51 @@ public final class StringConfigSource implements ConfigSource {
 
     @Override
     public boolean hasStream() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() {
-        return new ByteArrayInputStream(config.getBytes(StandardCharsets.UTF_8));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-        throw new GestaltException("Unsupported operation loadList on an StringConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public String name() {
-        return "String format: " + format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof StringConfigSource)) {
-            return false;
-        }
-        StringConfigSource that = (StringConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

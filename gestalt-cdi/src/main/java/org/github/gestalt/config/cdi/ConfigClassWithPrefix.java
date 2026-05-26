@@ -3,7 +3,9 @@ package org.github.gestalt.config.cdi;
 import java.util.Objects;
 
 public final class ConfigClassWithPrefix {
+
     private final Class<?> klass;
+
     private final String prefix;
 
     public ConfigClassWithPrefix(Class<?> klass, String prefix) {
@@ -12,32 +14,24 @@ public final class ConfigClassWithPrefix {
     }
 
     public static ConfigClassWithPrefix configClassWithPrefix(Class<?> klass, String prefix) {
-        return new ConfigClassWithPrefix(klass, prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getKlass() {
-        return this.klass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPrefix() {
-        return this.prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (!(o instanceof ConfigClassWithPrefix)) {
-            return false;
-        }
-        ConfigClassWithPrefix that = (ConfigClassWithPrefix) o;
-        return Objects.equals(klass, that.klass) && Objects.equals(prefix, that.prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.klass, this.prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

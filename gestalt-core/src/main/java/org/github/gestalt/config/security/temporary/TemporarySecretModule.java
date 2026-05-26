@@ -3,7 +3,6 @@ package org.github.gestalt.config.security.temporary;
 import org.github.gestalt.config.entity.GestaltModuleConfig;
 import org.github.gestalt.config.secret.rules.SecretChecker;
 import org.github.gestalt.config.utils.Pair;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,14 +24,14 @@ public class TemporarySecretModule implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "TemporarySecretModule";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Pair<SecretChecker, Integer>> getSecretCounts() {
-        return secretCounts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSecretCounts(List<Pair<SecretChecker, Integer>> addSecretCounts) {
-        secretCounts.addAll(addSecretCounts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

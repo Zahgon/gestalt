@@ -3,7 +3,6 @@ package org.github.gestalt.config.source;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.InputStream;
 import java.util.List;
 import java.util.Objects;
@@ -29,8 +28,11 @@ import java.util.UUID;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class InputStreamConfigSource implements ConfigSource {
+
     private final InputStream config;
+
     private final String format;
+
     private final UUID id = UUID.randomUUID();
 
     /**
@@ -45,7 +47,6 @@ public final class InputStreamConfigSource implements ConfigSource {
         if (config == null) {
             throw new GestaltException("The InputStream provided was null");
         }
-
         this.format = format;
         if (format == null) {
             throw new GestaltException("The InputStream format provided was null");
@@ -54,59 +55,51 @@ public final class InputStreamConfigSource implements ConfigSource {
 
     @Override
     public boolean hasStream() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-        throw new GestaltException("Unsupported operation loadList on an StringConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public String name() {
-        return "String format: " + format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return Tags.of();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof InputStreamConfigSource)) {
-            return false;
-        }
-        InputStreamConfigSource that = (InputStreamConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

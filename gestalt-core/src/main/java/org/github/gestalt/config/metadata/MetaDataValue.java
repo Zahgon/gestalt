@@ -14,7 +14,7 @@ public abstract class MetaDataValue<T> {
     public abstract String keyValue();
 
     public T getMetadata() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract Map<String, List<MetaDataValue<?>>> rollup(Map<String, List<MetaDataValue<?>>> metadata);

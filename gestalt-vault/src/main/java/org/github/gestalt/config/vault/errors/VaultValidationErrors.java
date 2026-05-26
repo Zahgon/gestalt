@@ -2,7 +2,6 @@ package org.github.gestalt.config.vault.errors;
 
 import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.entity.ValidationLevel;
-
 import java.util.Arrays;
 
 /**
@@ -12,10 +11,13 @@ import java.util.Arrays;
  */
 public final class VaultValidationErrors {
 
-    private VaultValidationErrors() { }
+    private VaultValidationErrors() {
+    }
 
     public static class VaultModuleConfigNotSet extends ValidationError {
+
         private final String path;
+
         private final String rawSubstitution;
 
         public VaultModuleConfigNotSet(String path, String rawSubstitution) {
@@ -26,15 +28,14 @@ public final class VaultValidationErrors {
 
         @Override
         public String description() {
-            return "VaultModuleConfig has not been registered. Register by creating a VaultBuilder " +
-                "then registering the VaultBuilder.build() results with the Gestalt Builder.addModuleConfig(). " +
-                "If you wish to use the vault module with string substitution " +
-                "${" + rawSubstitution + "} on the path: " + path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class VaultSecretInvalid extends ValidationError {
+
         private final String path;
+
         private final String rawSubstitution;
 
         private final String[] parts;
@@ -48,17 +49,19 @@ public final class VaultValidationErrors {
 
         @Override
         public String description() {
-            return "Vault Secret must be in the format secretPath:SecretKey " +
-                "received ${" + rawSubstitution + "} with parts " + Arrays.toString(parts) + ", on the path: " + path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class VaultSecretDoesNotExist extends ValidationError {
-        private final String path;
-        private final String secretName;
-        private final String secretKey;
-        private final String rawValue;
 
+        private final String path;
+
+        private final String secretName;
+
+        private final String secretKey;
+
+        private final String rawValue;
 
         public VaultSecretDoesNotExist(String path, String secretName, String secretKey, String rawValue) {
             super(ValidationLevel.ERROR);
@@ -70,14 +73,16 @@ public final class VaultValidationErrors {
 
         @Override
         public String description() {
-            return "Vault " + secretName + " does not have the key " + secretKey + ", on the path: " + path +
-                " with substitution " + rawValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class ExceptionProcessingVaultSecret extends ValidationError {
+
         private final String path;
+
         private final String secret;
+
         private final String transformer;
 
         private final Exception ex;
@@ -92,10 +97,7 @@ public final class VaultValidationErrors {
 
         @Override
         public String description() {
-            return "Exception thrown while loading Vault secret: " + secret + ", on path: " + path + " in transformer: " + transformer +
-                ", with message: " + ex.getMessage();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-
-

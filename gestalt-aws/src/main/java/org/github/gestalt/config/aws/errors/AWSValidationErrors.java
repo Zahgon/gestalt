@@ -2,7 +2,6 @@ package org.github.gestalt.config.aws.errors;
 
 import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.entity.ValidationLevel;
-
 import java.util.Arrays;
 
 /**
@@ -12,10 +11,13 @@ import java.util.Arrays;
  */
 public final class AWSValidationErrors {
 
-    private AWSValidationErrors() { }
+    private AWSValidationErrors() {
+    }
 
     public static class AWSModuleConfigNotSet extends ValidationError {
+
         private final String path;
+
         private final String rawSubstitution;
 
         public AWSModuleConfigNotSet(String path, String rawSubstitution) {
@@ -26,15 +28,14 @@ public final class AWSValidationErrors {
 
         @Override
         public String description() {
-            return "AWSModuleConfig has not been registered. Register by creating a AWSBuilder " +
-                "then registering the AWSBuilder.build() results with the Gestalt Builder.addModuleConfig(). " +
-                "If you wish to use the aws module with string substitution " +
-                "${" + rawSubstitution + "} on the path: " + path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class AWSSecretInvalid extends ValidationError {
+
         private final String path;
+
         private final String rawSubstitution;
 
         private final String[] parts;
@@ -48,17 +49,19 @@ public final class AWSValidationErrors {
 
         @Override
         public String description() {
-            return "AWS Secret must be in the format secretName:SecretKey " +
-                " received ${" + rawSubstitution + "} with parts " + Arrays.toString(parts) + ", on the path: " + path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class AWSSecretDoesNotExist extends ValidationError {
-        private final String path;
-        private final String secretName;
-        private final String secretKey;
-        private final String rawValue;
 
+        private final String path;
+
+        private final String secretName;
+
+        private final String secretKey;
+
+        private final String rawValue;
 
         public AWSSecretDoesNotExist(String path, String secretName, String secretKey, String rawValue) {
             super(ValidationLevel.ERROR);
@@ -70,14 +73,16 @@ public final class AWSValidationErrors {
 
         @Override
         public String description() {
-            return "AWS Secret " + secretName + " does not have the key " + secretKey + ", on the path: " + path +
-                " with substitution " + rawValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class ExceptionProcessingAWSSecret extends ValidationError {
+
         private final String path;
+
         private final String secret;
+
         private final String transformer;
 
         private final Exception ex;
@@ -92,13 +97,14 @@ public final class AWSValidationErrors {
 
         @Override
         public String description() {
-            return "Exception thrown while loading AWS secret: " + secret + ", on path: " + path + " in transformer: " + transformer +
-                ", with message: " + ex.getMessage();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class AWSS3ClientConfigNotSet extends ValidationError {
+
         private final String path;
+
         private final String rawSubstitution;
 
         public AWSS3ClientConfigNotSet(String path, String rawSubstitution) {
@@ -109,12 +115,7 @@ public final class AWSValidationErrors {
 
         @Override
         public String description() {
-            return "AWSModuleConfig has not been registered and or the S3 Client was not set. Register by creating a AWSBuilder " +
-                "then registering the AWSBuilder.build() results with the Gestalt Builder.addModuleConfig(). " +
-                "If you wish to use the aws module with node substitution/include " +
-                rawSubstitution + " on the path: " + path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-
-

@@ -13,7 +13,6 @@ import org.github.gestalt.config.processor.config.ConfigNodeProcessorConfig;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.Pair;
 import org.github.gestalt.config.utils.StringUtils;
-
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -28,8 +27,11 @@ import java.util.stream.Collectors;
 public class IncludeConfigNodeProcessor implements ConfigNodeProcessor {
 
     private ConfigNodeFactoryService configNodeFactoryService;
+
     private String nodeImportKeyword;
+
     private SentenceLexer lexer;
+
     private Integer nodeNestedIncludeLimit;
 
     private List<Pair<Integer, ConfigNode>> buildOrderedIncludeNodes(String importKey, GResultOf<List<ConfigNode>> loadedConfigNode) {
@@ -41,70 +43,53 @@ public class IncludeConfigNodeProcessor implements ConfigNodeProcessor {
         } else {
             order = -1;
         }
-
         // create a list of pairs with the order and the configNode.
-        return loadedConfigNode.results().stream()
-            .map(it -> new Pair<>(order, it))
-            .collect(Collectors.toList());
+        return loadedConfigNode.results().stream().map(it -> new Pair<>(order, it)).collect(Collectors.toList());
     }
 
     @SuppressWarnings("Indentation")
     private Map<String, String> convertStringToParameters(String path, String paramtersString, List<ValidationError> errors) {
         return Arrays.stream(paramtersString.split(",")).map(it -> {
-                var parts = it.split("=");
-                if (parts.length != 2 || parts[0].isEmpty() || parts[1].isEmpty()) {
-                    errors.add(new ValidationError.ConfigNodeImportParameterHasWrongSize(path, paramtersString, it));
-                    return null;
-                } else {
-                    return new Pair<>(parts[0].trim(), parts[1].trim());
-                }
-            })
-            .filter(Objects::nonNull)
-            .collect(Collectors.toMap(Pair::getFirst, Pair::getSecond));
+            var parts = it.split("=");
+            if (parts.length != 2 || parts[0].isEmpty() || parts[1].isEmpty()) {
+                errors.add(new ValidationError.ConfigNodeImportParameterHasWrongSize(path, paramtersString, it));
+                return null;
+            } else {
+                return new Pair<>(parts[0].trim(), parts[1].trim());
+            }
+        }).filter(Objects::nonNull).collect(Collectors.toMap(Pair::getFirst, Pair::getSecond));
     }
 
     @Override
     public void applyConfig(ConfigNodeProcessorConfig config) {
-        this.configNodeFactoryService = config.getConfigSourceFactoryService();
-        this.nodeImportKeyword = config.getConfig().getNodeIncludeKeyword();
-        this.lexer = config.getLexer();
-        this.nodeNestedIncludeLimit = config.getConfig().getNodeNestedIncludeLimit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<ConfigNode> process(String path, ConfigNode currentNode) {
-        return process(path, currentNode, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GResultOf<ConfigNode> process(String path, ConfigNode currentNode, Integer nestedLevel) {
         if (configNodeFactoryService == null || !(currentNode instanceof MapNode)) {
             return GResultOf.result(currentNode);
         }
-
         if (nestedLevel >= nodeNestedIncludeLimit) {
             return GResultOf.resultOf(currentNode, List.of(new ValidationError.ConfigNodeImportMaxNested(path, nodeNestedIncludeLimit)));
         }
-
         MapNode mapNode = (MapNode) currentNode;
-
         // get the internal map.
         Map<String, ConfigNode> internalMap = mapNode.getMapNode();
-
         // find if any nodes start with the import keyword.
-        Map<String, ConfigNode> importingNodes = internalMap.entrySet().stream()
-            .filter(entry -> entry.getKey() != null && entry.getValue() != null && entry.getKey().startsWith(nodeImportKeyword))
-            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-
+        Map<String, ConfigNode> importingNodes = internalMap.entrySet().stream().filter(entry -> entry.getKey() != null && entry.getValue() != null && entry.getKey().startsWith(nodeImportKeyword)).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
         // if none of the current nodes match the node import keyword, then return the original node.
         if (importingNodes.isEmpty()) {
             return GResultOf.result(currentNode);
         }
-
         List<ValidationError> errors = new ArrayList<>();
         //one or more of the current nodes represents an import.
         var nodeAndOrderPair = new ArrayList<Pair<Integer, ConfigNode>>();
         Map<String, ConfigNode> originNodesNoImport = new HashMap<>(mapNode.getMapNode());
-
         // for each of the nodes we are importing
         for (Map.Entry<String, ConfigNode> includeEntries : importingNodes.entrySet()) {
             // ensure the node is a leaf node, so we can get its source parameters.
@@ -112,38 +97,28 @@ public class IncludeConfigNodeProcessor implements ConfigNodeProcessor {
                 errors.add(new ValidationError.ConfigNodeImportWrongNodeType(path, includeEntries.getValue()));
                 break;
             }
-
             LeafNode importLeafParameters = (LeafNode) includeEntries.getValue();
-
             // ensure that the node has some parameters and is not empty
             if (importLeafParameters.getValue().isEmpty() || importLeafParameters.getValue().get().isEmpty()) {
                 errors.add(new ValidationError.ConfigNodeImportNodeEmpty(path));
                 break;
             }
-
             var paramtersString = importLeafParameters.getValue().get();
             // convert the string formatted map into its pairs.
             Map<String, String> parameters = convertStringToParameters(path, paramtersString, errors);
-
             // from the parameters generate the config source.
             GResultOf<List<ConfigNode>> configNodesResult = configNodeFactoryService.build(parameters);
-
             errors.addAll(configNodesResult.getErrors());
             if (configNodesResult.hasResults()) {
                 var orderedImportNodes = buildOrderedIncludeNodes(includeEntries.getKey(), configNodesResult);
-
                 // add these new nodes to the list of all ordered nodes.
                 nodeAndOrderPair.addAll(orderedImportNodes);
-
                 // since we imported this node, remove it from the original map
                 originNodesNoImport.remove(includeEntries.getKey());
             }
-
         }
-
         // add in the original nodes
         nodeAndOrderPair.add(new Pair<>(0, new MapNode(originNodesNoImport)));
-
         // if there are no nodes to merge, return the original nodes.
         if (nodeAndOrderPair.size() <= 1) {
             return GResultOf.resultOf(new MapNode(originNodesNoImport), errors);
@@ -151,10 +126,8 @@ public class IncludeConfigNodeProcessor implements ConfigNodeProcessor {
             // if there are multiple nodes to merge.
             // Merge the imported nodes along with the original config node minus the import entries.
             ConfigNode mergedNode = mergeOrderedNodes(path, nodeAndOrderPair, errors);
-
             var nestedNodes = process(path, mergedNode, nestedLevel + 1);
             errors.addAll(nestedNodes.getErrors());
-
             if (nestedNodes.hasResults()) {
                 return GResultOf.resultOf(nestedNodes.results(), errors);
             } else {
@@ -165,19 +138,13 @@ public class IncludeConfigNodeProcessor implements ConfigNodeProcessor {
 
     private ConfigNode mergeOrderedNodes(String path, ArrayList<Pair<Integer, ConfigNode>> nodeAndOrderPair, List<ValidationError> errors) {
         // create an ordered list of nodes
-        var orderedNodesList = nodeAndOrderPair.stream()
-            .sorted(Comparator.comparingInt(Pair::getFirst))
-            .map(Pair::getSecond)
-            .collect(Collectors.toList());
-
+        var orderedNodesList = nodeAndOrderPair.stream().sorted(Comparator.comparingInt(Pair::getFirst)).map(Pair::getSecond).collect(Collectors.toList());
         // get the first node in the order.
         ConfigNode mergedNode = orderedNodesList.get(0);
-
         // if there is more than one node, merge the nodes in order, so each new node overrides and adds to the merged node.
         if (orderedNodesList.size() > 1) {
             for (ConfigNode it : orderedNodesList.subList(1, orderedNodesList.size())) {
                 GResultOf<ConfigNode> resultOfMerge = MergeNodes.mergeNodes(path, lexer, mergedNode, it);
-
                 errors.addAll(resultOfMerge.getErrors());
                 if (resultOfMerge.hasResults()) {
                     mergedNode = resultOfMerge.results();

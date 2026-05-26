@@ -2,7 +2,6 @@ package org.github.gestalt.config.node;
 
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,18 +25,6 @@ public class EqualTagsWithDefaultTagResolutionStrategy implements ConfigNodeTagR
     @Override
     @SuppressWarnings("NonApiType")
     public List<GResultOf<ConfigNode>> rootsToSearch(LinkedHashMap<Tags, ConfigNode> roots, Tags tags) {
-        List<GResultOf<ConfigNode>> rootsToSearch = new ArrayList<>();
-
-        // if the roots contain the empty tags, add the empty tags as a fallback.
-        if (roots.containsKey(Tags.of())) {
-            rootsToSearch.add(GResultOf.result(roots.get(Tags.of())));
-        }
-
-        // if the tags aren't the empty tags, and if this root contains the tags, add them to the roots to search.
-        if (!Tags.of().equals(tags) && roots.containsKey(tags)) {
-            rootsToSearch.add(GResultOf.result(roots.get(tags)));
-        }
-
-        return rootsToSearch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

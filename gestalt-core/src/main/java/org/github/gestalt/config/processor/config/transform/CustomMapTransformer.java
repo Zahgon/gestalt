@@ -3,7 +3,6 @@ package org.github.gestalt.config.processor.config.transform;
 import org.github.gestalt.config.annotations.ConfigPriority;
 import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,6 +13,7 @@ import java.util.Map;
  */
 @ConfigPriority(400)
 public final class CustomMapTransformer implements Transformer {
+
     private final Map<String, String> replacementVars;
 
     /**
@@ -34,15 +34,11 @@ public final class CustomMapTransformer implements Transformer {
 
     @Override
     public String name() {
-        return "map";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<String> process(String path, String key, String rawValue) {
-        if (replacementVars.containsKey(key)) {
-            return GResultOf.result(replacementVars.get(key));
-        } else {
-            return GResultOf.errors(new ValidationError.NoCustomPropertyFoundPostProcess(path, key));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

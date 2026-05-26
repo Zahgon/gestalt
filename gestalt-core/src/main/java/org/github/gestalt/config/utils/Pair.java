@@ -11,6 +11,7 @@ import java.util.Objects;
 public final class Pair<A, B> {
 
     private final A first;
+
     private final B second;
 
     /**
@@ -30,7 +31,7 @@ public final class Pair<A, B> {
      * @return first of the pair
      */
     public A getFirst() {
-        return first;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -39,33 +40,21 @@ public final class Pair<A, B> {
      * @return second of the pair
      */
     public B getSecond() {
-        return second;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Pair{" +
-            "first=" + first +
-            ", second=" + second +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof Pair)) {
-            return false;
-        }
-        Pair<?, ?> pair = (Pair<?, ?>) o;
-        return Objects.equals(first, pair.first) &&
-            Objects.equals(second, pair.second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

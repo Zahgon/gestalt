@@ -3,7 +3,6 @@ package org.github.gestalt.config.source;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.InputStream;
 import java.util.List;
 import java.util.UUID;
@@ -70,8 +69,8 @@ public interface ConfigSource {
      *
      * @return id
      */
-    UUID id();  //NOPMD
-
+    //NOPMD
+    UUID id();
 
     /**
      * A source can have a set of tags that apply to all nodes in the source.
@@ -88,6 +87,6 @@ public interface ConfigSource {
      * @return If the source should fail on errors
      */
     default boolean failOnErrors() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

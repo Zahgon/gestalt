@@ -12,14 +12,15 @@ import software.amazon.awssdk.services.secretsmanager.SecretsManagerClient;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class AWSBuilder {
+
     private String region;
+
     private SecretsManagerClient secretsClient;
+
     private S3Client s3Client;
 
     private AWSBuilder() {
-
     }
-
 
     /**
      * Create a builder to create the AWS config.
@@ -27,7 +28,7 @@ public final class AWSBuilder {
      * @return a builder to create the AWS config.
      */
     public static AWSBuilder builder() {
-        return new AWSBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +37,7 @@ public final class AWSBuilder {
      * @return Region to use for aws
      */
     public String getRegion() {
-        return region;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,17 +47,11 @@ public final class AWSBuilder {
      * @return the builder
      */
     public AWSBuilder setRegion(String region) {
-        this.region = region;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AWSModuleConfig build() throws GestaltConfigurationException {
-        AWSModuleConfig awsModuleConfig = new AWSModuleConfig();
-        awsModuleConfig.setRegion(region);
-        awsModuleConfig.setSecretsClient(secretsClient);
-        awsModuleConfig.setS3Client(s3Client);
-
-        return awsModuleConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +60,7 @@ public final class AWSBuilder {
      * @return SecretsManagerClient to use to communicate with AWS.
      */
     public SecretsManagerClient getSecretsClient() {
-        return secretsClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,8 +72,7 @@ public final class AWSBuilder {
      * @return the builder
      */
     public AWSBuilder setSecretsClient(SecretsManagerClient secretsClient) {
-        this.secretsClient = secretsClient;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +81,7 @@ public final class AWSBuilder {
      * @return the S3 Client.
      */
     public S3Client getS3Client() {
-        return s3Client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +91,6 @@ public final class AWSBuilder {
      * @return the builder
      */
     public AWSBuilder setS3Client(S3Client s3Client) {
-        this.s3Client = s3Client;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

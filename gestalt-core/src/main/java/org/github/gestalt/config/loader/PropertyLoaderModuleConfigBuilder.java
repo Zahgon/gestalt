@@ -2,7 +2,6 @@ package org.github.gestalt.config.loader;
 
 import org.github.gestalt.config.lexer.SentenceLexer;
 import org.github.gestalt.config.parser.ConfigParser;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,15 +11,18 @@ import java.util.List;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class PropertyLoaderModuleConfigBuilder {
+
     private ConfigParser parser;
+
     private SentenceLexer lexer;
+
     private List<String> acceptsFormats;
 
     private PropertyLoaderModuleConfigBuilder() {
     }
 
     public static PropertyLoaderModuleConfigBuilder builder() {
-        return new PropertyLoaderModuleConfigBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -31,8 +33,7 @@ public final class PropertyLoaderModuleConfigBuilder {
      * @return the builder
      */
     public PropertyLoaderModuleConfigBuilder setConfigParser(ConfigParser parser) {
-        this.parser = parser;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,8 +43,7 @@ public final class PropertyLoaderModuleConfigBuilder {
      * @return the builder
      */
     public PropertyLoaderModuleConfigBuilder setLexer(SentenceLexer lexer) {
-        this.lexer = lexer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,8 +53,7 @@ public final class PropertyLoaderModuleConfigBuilder {
      * @return the builder
      */
     public PropertyLoaderModuleConfigBuilder setAcceptsFormats(List<String> acceptsFormats) {
-        this.acceptsFormats = new ArrayList<>(acceptsFormats);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,11 +63,7 @@ public final class PropertyLoaderModuleConfigBuilder {
      * @return the builder
      */
     public PropertyLoaderModuleConfigBuilder addAcceptedFormat(String accept) {
-        if (acceptsFormats == null) {
-            acceptsFormats = new ArrayList<>();
-        }
-        acceptsFormats.add(accept);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,6 +72,6 @@ public final class PropertyLoaderModuleConfigBuilder {
      * @return the PropertyLoaderModuleConfig
      */
     public PropertyLoaderModuleConfig build() {
-        return new PropertyLoaderModuleConfig(parser, lexer, acceptsFormats);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,7 +3,6 @@ package org.github.gestalt.config.vault.config;
 import io.github.jopenlibs.vault.Vault;
 import org.github.gestalt.config.entity.GestaltModuleConfig;
 
-
 /**
  * Vault specific configuration.
  * Provides a Vault client to the Vault transformer.
@@ -20,10 +19,10 @@ public final class VaultModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "vault";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Vault getVault() {
-        return vault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

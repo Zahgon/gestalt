@@ -7,7 +7,6 @@ import org.github.gestalt.config.node.LeafNode;
 import org.github.gestalt.config.processor.config.ConfigNodeProcessorConfig;
 import org.github.gestalt.config.processor.config.RunTimeConfigNodeProcessor;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.List;
 import java.util.Objects;
 
@@ -34,7 +33,6 @@ public final class RunTimeStringSubstitutionConfigNodeProcessor implements RunTi
     private StringSubstitutionProcessor stringSubstitutionProcessor;
 
     public RunTimeStringSubstitutionConfigNodeProcessor() {
-
     }
 
     /**
@@ -48,26 +46,11 @@ public final class RunTimeStringSubstitutionConfigNodeProcessor implements RunTi
 
     @Override
     public void applyConfig(ConfigNodeProcessorConfig config) {
-        stringSubstitutionProcessor = new StringSubstitutionProcessor(config, config.getConfig().getRunTimeSubstitutionOpeningToken(),
-            config.getConfig().getRunTimeSubstitutionClosingToken());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<ConfigNode> process(String path, ConfigNode currentNode) {
-        if (!(currentNode instanceof LeafNode) ||
-            !currentNode.getMetadata().containsKey(IsRunTimeStringSubstitutionMetadata.RUN_TIME_STRING_SUBSTITUTION)) {
-            return GResultOf.result(currentNode);
-        }
-
-        var valueOptional = ((LeafNode) currentNode).getValueInternal();
-        if (valueOptional.isEmpty()) {
-            return GResultOf.result(currentNode);
-        }
-
-        if (stringSubstitutionProcessor != null) {
-            return stringSubstitutionProcessor.process(path, currentNode);
-        } else {
-            return GResultOf.result(currentNode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

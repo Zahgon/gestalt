@@ -2,7 +2,6 @@ package org.github.gestalt.config.exceptions;
 
 import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.utils.ErrorsUtil;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -68,12 +67,6 @@ public class GestaltException extends Exception {
 
     @Override
     public String getMessage() {
-        if (!exceptions.isEmpty()) {
-            return exceptions.stream()
-                .map(GestaltException::getMessage)
-                .collect(Collectors.joining(", "));
-        } else {
-            return super.getMessage();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

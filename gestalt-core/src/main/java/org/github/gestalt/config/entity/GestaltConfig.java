@@ -5,7 +5,6 @@ import org.github.gestalt.config.lexer.PathLexer;
 import org.github.gestalt.config.lexer.SentenceLexer;
 import org.github.gestalt.config.processor.config.annotation.AnnotationConfigNodeProcessor;
 import org.github.gestalt.config.processor.config.transform.StringSubstitutionProcessor;
-
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,43 +18,62 @@ public class GestaltConfig {
 
     @SuppressWarnings("rawtypes")
     private final Map<Class, GestaltModuleConfig> modulesConfig = new HashMap<>();
+
     // Treat all warnings as errors
     private boolean treatWarningsAsErrors = false;
+
     // Treat missing array index's as errors. If false it will inject null values for missing array index's.
     private boolean treatMissingArrayIndexAsError = true;
+
     // Treat missing object values as errors. If false it will leave the default values or null.
     private boolean treatMissingValuesAsErrors = true;
+
     // Treat missing discretionary values as errors
     private boolean treatMissingDiscretionaryValuesAsErrors = false;
+
     // For the proxy decoder, if we should use a cached value or call gestalt for the most recent value.
     private ProxyDecoderMode proxyDecoderMode = ProxyDecoderMode.CACHE;
+
     // Provide the log level when we log a message when a config is missing, but we provided a default, or it is Optional.
     private System.Logger.Level logLevelForMissingValuesWhenDefaultOrOptional = System.Logger.Level.DEBUG;
+
     // Java date decoder format.
     private DateTimeFormatter dateDecoderFormat = DateTimeFormatter.ISO_DATE_TIME;
+
     // Java local date time decoder format.
     private DateTimeFormatter localDateTimeFormat = DateTimeFormatter.ISO_DATE_TIME;
+
     // Java local date decoder format.
     private DateTimeFormatter localDateFormat = DateTimeFormatter.ISO_DATE_TIME;
+
     // Token that represents the opening of a string substitution.
     private String substitutionOpeningToken = "${";
+
     // Token that represents the closing of a string substitution.
     private String substitutionClosingToken = "}";
+
     // Token that represents the opening of a string substitution.
     private String runTimeSubstitutionOpeningToken = "#{";
+
     // Token that represents the closing of a string substitution.
     private String runTimeSubstitutionClosingToken = "}";
+
     // Token that represents the opening of an annotation.
     private String annotationOpeningToken = "@{";
+
     // Token that represents the closing of an annotation.
     private String annotationClosingToken = "}";
+
     // trim the white space before and after an annotation.
     private Boolean annotationTrimWhiteSpace = true;
+
     // the regex used to parse annotations.
     // Must have a named capture group annotation, and parameter, where the annotation is required and the parameter is optional.
     private String annotationRegex = AnnotationConfigNodeProcessor.DEFAULT_ANNOTATION_REGEX;
+
     // the maximum nested substitution depth.
     private int maxSubstitutionNestedDepth = 5;
+
     // the regex used to parse string substitutions.
     // Must have a named capture group transform, key, and default, where the key is required and the transform and default are optional.
     private String substitutionRegex = StringSubstitutionProcessor.DEFAULT_SUBSTITUTION_REGEX;
@@ -79,7 +97,7 @@ public class GestaltConfig {
      * @return Treat all warnings as errors
      */
     public boolean isTreatWarningsAsErrors() {
-        return treatWarningsAsErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +106,7 @@ public class GestaltConfig {
      * @param treatWarningsAsErrors Treat all warnings as errors.
      */
     public void setTreatWarningsAsErrors(boolean treatWarningsAsErrors) {
-        this.treatWarningsAsErrors = treatWarningsAsErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +115,7 @@ public class GestaltConfig {
      * @return Treat missing array index's as errors.
      */
     public boolean isTreatMissingArrayIndexAsError() {
-        return treatMissingArrayIndexAsError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +124,7 @@ public class GestaltConfig {
      * @param treatMissingArrayIndexAsError Treat missing array index's as errors.
      */
     public void setTreatMissingArrayIndexAsError(boolean treatMissingArrayIndexAsError) {
-        this.treatMissingArrayIndexAsError = treatMissingArrayIndexAsError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +133,7 @@ public class GestaltConfig {
      * @return Treat missing object values as errors
      */
     public boolean isTreatMissingValuesAsErrors() {
-        return treatMissingValuesAsErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +142,7 @@ public class GestaltConfig {
      * @param treatMissingValuesAsErrors Treat missing object values as errors
      */
     public void setTreatMissingValuesAsErrors(boolean treatMissingValuesAsErrors) {
-        this.treatMissingValuesAsErrors = treatMissingValuesAsErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +153,7 @@ public class GestaltConfig {
      * @return treatMissingDiscretionaryValuesAsErrors the settings for treating missing discretionary values as errors.
      */
     public boolean isTreatMissingDiscretionaryValuesAsErrors() {
-        return treatMissingDiscretionaryValuesAsErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +164,7 @@ public class GestaltConfig {
      * @param treatMissingDiscretionaryValuesAsErrors the settings for treating missing discretionary values as errors.
      */
     public void setTreatMissingDiscretionaryValuesAsErrors(boolean treatMissingDiscretionaryValuesAsErrors) {
-        this.treatMissingDiscretionaryValuesAsErrors = treatMissingDiscretionaryValuesAsErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +196,7 @@ public class GestaltConfig {
      * @return the proxy decoder mode
      */
     public ProxyDecoderMode getProxyDecoderMode() {
-        return proxyDecoderMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,9 +205,8 @@ public class GestaltConfig {
      * @param proxyDecoderMode if we should use a cached value or call gestalt for the most recent value.
      */
     public void setProxyDecoderMode(ProxyDecoderMode proxyDecoderMode) {
-        this.proxyDecoderMode = proxyDecoderMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Provide the log level when we log a message when a config is missing, but we provided a default, or it is Optional.
@@ -197,7 +214,7 @@ public class GestaltConfig {
      * @return Log level
      */
     public System.Logger.Level getLogLevelForMissingValuesWhenDefaultOrOptional() {
-        return logLevelForMissingValuesWhenDefaultOrOptional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,7 +223,7 @@ public class GestaltConfig {
      * @param logLevelForMissingValuesWhenDefaultOrOptional Log level
      */
     public void setLogLevelForMissingValuesWhenDefaultOrOptional(System.Logger.Level logLevelForMissingValuesWhenDefaultOrOptional) {
-        this.logLevelForMissingValuesWhenDefaultOrOptional = logLevelForMissingValuesWhenDefaultOrOptional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +232,7 @@ public class GestaltConfig {
      * @return Java date decoder format
      */
     public DateTimeFormatter getDateDecoderFormat() {
-        return dateDecoderFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +241,7 @@ public class GestaltConfig {
      * @param dateDecoderFormat Java date decoder format
      */
     public void setDateDecoderFormat(DateTimeFormatter dateDecoderFormat) {
-        this.dateDecoderFormat = dateDecoderFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,7 +250,7 @@ public class GestaltConfig {
      * @return Java local date time decoder format.
      */
     public DateTimeFormatter getLocalDateTimeFormat() {
-        return localDateTimeFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +259,7 @@ public class GestaltConfig {
      * @param localDateTimeFormat Java local date time decoder format.
      */
     public void setLocalDateTimeFormat(DateTimeFormatter localDateTimeFormat) {
-        this.localDateTimeFormat = localDateTimeFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,7 +268,7 @@ public class GestaltConfig {
      * @return Java local date decoder format.
      */
     public DateTimeFormatter getLocalDateFormat() {
-        return localDateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,7 +277,7 @@ public class GestaltConfig {
      * @param localDateFormat Java local date decoder format.
      */
     public void setLocalDateFormat(DateTimeFormatter localDateFormat) {
-        this.localDateFormat = localDateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -269,7 +286,7 @@ public class GestaltConfig {
      * @return Token that represents the opening of a string substitution.
      */
     public String getSubstitutionOpeningToken() {
-        return substitutionOpeningToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,7 +295,7 @@ public class GestaltConfig {
      * @param substitutionOpeningToken Token that represents the opening of a string substitution.
      */
     public void setSubstitutionOpeningToken(String substitutionOpeningToken) {
-        this.substitutionOpeningToken = substitutionOpeningToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,7 +304,7 @@ public class GestaltConfig {
      * @return Token that represents the closing of a string substitution.
      */
     public String getSubstitutionClosingToken() {
-        return substitutionClosingToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,7 +313,7 @@ public class GestaltConfig {
      * @param substitutionClosingToken Token that represents the closing of a string substitution.
      */
     public void setSubstitutionClosingToken(String substitutionClosingToken) {
-        this.substitutionClosingToken = substitutionClosingToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,7 +322,7 @@ public class GestaltConfig {
      * @return Token that represents the opening of a run time string substitution.
      */
     public String getRunTimeSubstitutionOpeningToken() {
-        return runTimeSubstitutionOpeningToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,7 +331,7 @@ public class GestaltConfig {
      * @param runtTimeSubstitutionOpeningToken Token that represents the opening of a  run time string substitution.
      */
     public void setRunTimeSubstitutionOpeningToken(String runtTimeSubstitutionOpeningToken) {
-        this.runTimeSubstitutionOpeningToken = runtTimeSubstitutionOpeningToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -323,7 +340,7 @@ public class GestaltConfig {
      * @return Token that represents the closing of a  run time string substitution.
      */
     public String getRunTimeSubstitutionClosingToken() {
-        return runTimeSubstitutionClosingToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -332,7 +349,7 @@ public class GestaltConfig {
      * @param runTimeSubstitutionClosingToken Token that represents the closing of a  run time string substitution.
      */
     public void setRunTimeSubstitutionClosingToken(String runTimeSubstitutionClosingToken) {
-        this.runTimeSubstitutionClosingToken = runTimeSubstitutionClosingToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,7 +358,7 @@ public class GestaltConfig {
      * @return Token that represents the opening of an annotation
      */
     public String getAnnotationOpeningToken() {
-        return annotationOpeningToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,7 +367,7 @@ public class GestaltConfig {
      * @param annotationOpeningToken token that represents the opening of an annotation.
      */
     public void setAnnotationOpeningToken(String annotationOpeningToken) {
-        this.annotationOpeningToken = annotationOpeningToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,7 +376,7 @@ public class GestaltConfig {
      * @return Token that represents the closing of an annotation.
      */
     public String getAnnotationClosingToken() {
-        return annotationClosingToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,7 +385,7 @@ public class GestaltConfig {
      * @param annotationClosingToken Token that represents the closing of an annotation.
      */
     public void setAnnotationClosingToken(String annotationClosingToken) {
-        this.annotationClosingToken = annotationClosingToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -376,8 +393,8 @@ public class GestaltConfig {
      *
      * @return trim the white space before and after an annotation.
      */
-    public Boolean getAnnotationTrimWhiteSpace() {  // NOPMD
-        return annotationTrimWhiteSpace;
+    public Boolean getAnnotationTrimWhiteSpace() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,7 +403,7 @@ public class GestaltConfig {
      * @param annotationTrimWhiteSpace trim the white space before and after an annotation.
      */
     public void setAnnotationTrimWhiteSpace(Boolean annotationTrimWhiteSpace) {
-        this.annotationTrimWhiteSpace = annotationTrimWhiteSpace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -395,7 +412,7 @@ public class GestaltConfig {
      * @return the regex for annotation processing
      */
     public String getAnnotationRegex() {
-        return annotationRegex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -404,7 +421,7 @@ public class GestaltConfig {
      * @param annotationRegex the regex for annotation processing.
      */
     public void setAnnotationRegex(String annotationRegex) {
-        this.annotationRegex = annotationRegex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,7 +431,7 @@ public class GestaltConfig {
      * @return the maximum string substitution nested depth.
      */
     public int getMaxSubstitutionNestedDepth() {
-        return maxSubstitutionNestedDepth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -424,9 +441,8 @@ public class GestaltConfig {
      * @param maxSubstitutionNestedDepth the maximum string substitution nested depth.
      */
     public void setMaxSubstitutionNestedDepth(int maxSubstitutionNestedDepth) {
-        this.maxSubstitutionNestedDepth = maxSubstitutionNestedDepth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * the regex used to parse string substitutions.
@@ -435,7 +451,7 @@ public class GestaltConfig {
      * @return the string substitution regex
      */
     public String getSubstitutionRegex() {
-        return substitutionRegex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -445,7 +461,7 @@ public class GestaltConfig {
      * @param substitutionRegex the string substitution regex
      */
     public void setSubstitutionRegex(String substitutionRegex) {
-        this.substitutionRegex = substitutionRegex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -454,7 +470,7 @@ public class GestaltConfig {
      * @return the keyword that is used to determine if a node is an import from a source
      */
     public String getNodeIncludeKeyword() {
-        return nodeIncludeKeyword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,7 +479,7 @@ public class GestaltConfig {
      * @param nodeImportKeyword the keyword that is used to determine if a node is an import from a source
      */
     public void setNodeIncludeKeyword(String nodeImportKeyword) {
-        this.nodeIncludeKeyword = nodeImportKeyword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -472,7 +488,7 @@ public class GestaltConfig {
      * @return how many nested recursions during including nodes we will check before failing
      */
     public Integer getNodeNestedIncludeLimit() {
-        return nodeNestedIncludeLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -481,7 +497,7 @@ public class GestaltConfig {
      * @param nodeNestedIncludeLimit how many nested recursions during including nodes we will check before failing
      */
     public void setNodeNestedIncludeLimit(Integer nodeNestedIncludeLimit) {
-        this.nodeNestedIncludeLimit = nodeNestedIncludeLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,7 +506,7 @@ public class GestaltConfig {
      * @return if the observations are enabled
      */
     public boolean isObservationsEnabled() {
-        return observationsEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -499,7 +515,7 @@ public class GestaltConfig {
      * @param observationsEnabled if the observations are enabled
      */
     public void setObservationsEnabled(boolean observationsEnabled) {
-        this.observationsEnabled = observationsEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -525,7 +541,7 @@ public class GestaltConfig {
      * @return {@code true} if empty strings should be treated as absent during POJO binding when the key exists; {@code false} otherwise
      */
     public boolean isTreatEmptyStringAsAbsent() {
-        return treatEmptyStringAsAbsent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -539,7 +555,7 @@ public class GestaltConfig {
      *                                 when the key exists; {@code false} to treat them as literal empty strings
      */
     public void setTreatEmptyStringAsAbsent(boolean treatEmptyStringAsAbsent) {
-        this.treatEmptyStringAsAbsent = treatEmptyStringAsAbsent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -549,7 +565,7 @@ public class GestaltConfig {
      * @return SentenceLexer the lexer
      */
     public SentenceLexer getSentenceLexer() {
-        return sentenceLexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -559,7 +575,7 @@ public class GestaltConfig {
      * @param sentenceLexer for the DecoderRegistry
      */
     public void setSentenceLexer(SentenceLexer sentenceLexer) {
-        this.sentenceLexer = sentenceLexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -568,7 +584,7 @@ public class GestaltConfig {
      * @param module configuration
      */
     public void registerModuleConfig(GestaltModuleConfig module) {
-        modulesConfig.put(module.getClass(), module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -578,7 +594,7 @@ public class GestaltConfig {
      */
     @SuppressWarnings("rawtypes")
     public void registerModuleConfig(Map<Class, GestaltModuleConfig> module) {
-        modulesConfig.putAll(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -590,6 +606,6 @@ public class GestaltConfig {
      */
     @SuppressWarnings("unchecked")
     public <T extends GestaltModuleConfig> T getModuleConfig(Class<T> klass) {
-        return (T) modulesConfig.get(klass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

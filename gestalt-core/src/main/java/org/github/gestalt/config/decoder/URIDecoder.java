@@ -5,7 +5,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.net.URI;
 import java.net.URISyntaxException;
 
@@ -18,27 +17,21 @@ public final class URIDecoder extends LeafDecoder<URI> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "URI";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return URI.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<URI> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        var value = node.getValue().orElse("");
-        try {
-            return GResultOf.result(new URI(value));
-        } catch (URISyntaxException e) {
-            return GResultOf.errors(
-                new ValidationError.ErrorDecodingException(path, node, name(), e.getLocalizedMessage(), decoderContext));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

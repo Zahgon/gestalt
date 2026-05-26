@@ -6,7 +6,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -45,39 +44,26 @@ public final class DateDecoder extends LeafDecoder<Date> {
 
     @Override
     public void applyConfig(GestaltConfig config) {
-        if (config.getDateDecoderFormat() != null && this.formatter.equals(DateTimeFormatter.ISO_DATE_TIME)) {
-            this.formatter = config.getDateDecoderFormat();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Date";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Date.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Date> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<Date> results;
-
-        String value = node.getValue().orElse("");
-        try {
-            LocalDateTime ldt = LocalDateTime.parse(value, formatter);
-            Instant instant = ldt.atZone(ZoneId.systemDefault()).toInstant();
-            results = GResultOf.result(Date.from(instant));
-        } catch (DateTimeParseException e) {
-            results = GResultOf.errors(
-                new ValidationError.ErrorDecodingException(path, node, name(), e.getMessage(), decoderContext));
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

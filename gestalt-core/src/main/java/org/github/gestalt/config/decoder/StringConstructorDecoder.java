@@ -6,7 +6,6 @@ import org.github.gestalt.config.node.LeafNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
@@ -20,25 +19,17 @@ public final class StringConstructorDecoder implements Decoder<Object> {
 
     @Override
     public Priority priority() {
-        return Priority.LOW;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "StringConstructor";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        Class<?> klass = type.getRawType();
-        Constructor<?>[] stringConstructor = klass.getConstructors();
-
-        if (!(node instanceof LeafNode)) { // NOPMD
-            return false;
-        }
-
-        return Arrays.stream(stringConstructor)
-            .anyMatch(it -> it.getParameterCount() == 1 && it.getParameters()[0].getType().equals(String.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,21 +44,6 @@ public final class StringConstructorDecoder implements Decoder<Object> {
      */
     @Override
     public GResultOf<Object> decode(String path, Tags tags, ConfigNode node, TypeCapture<?> type, DecoderContext decoderContext) {
-
-        LeafNode leafNode = (LeafNode) node;
-        var valueOptional = leafNode.getValue();
-        if (valueOptional.isEmpty()) {
-            return GResultOf.errors(new ValidationError.LeafNodesIsNullDecoding(path, type));
-        }
-
-        Class<?> klass = type.getRawType();
-
-        try {
-            Constructor<?> stringConstructor = klass.getConstructor(String.class);
-
-            return GResultOf.result(stringConstructor.newInstance(valueOptional.get()));
-        } catch (InvocationTargetException | NoSuchMethodException | InstantiationException | IllegalAccessException e) {
-            return GResultOf.errors(new ValidationError.StringConstructorNotFound(path, type));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

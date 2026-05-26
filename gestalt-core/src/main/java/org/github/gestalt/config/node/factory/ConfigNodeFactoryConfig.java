@@ -11,13 +11,16 @@ import org.github.gestalt.config.node.ConfigNodeService;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public class ConfigNodeFactoryConfig {
+
     private final ConfigLoaderService configLoaderService;
+
     private final ConfigNodeService configNodeService;
+
     private final SentenceLexer lexer;
+
     private final GestaltConfig config;
 
-    public ConfigNodeFactoryConfig(ConfigLoaderService configLoaderService, ConfigNodeService configNodeService, SentenceLexer lexer,
-                                   GestaltConfig config) {
+    public ConfigNodeFactoryConfig(ConfigLoaderService configLoaderService, ConfigNodeService configNodeService, SentenceLexer lexer, GestaltConfig config) {
         this.configLoaderService = configLoaderService;
         this.configNodeService = configNodeService;
         this.lexer = lexer;
@@ -25,18 +28,18 @@ public class ConfigNodeFactoryConfig {
     }
 
     public ConfigLoaderService getConfigLoaderService() {
-        return configLoaderService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConfigNodeService getConfigNodeService() {
-        return configNodeService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SentenceLexer getLexer() {
-        return lexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GestaltConfig getConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

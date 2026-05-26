@@ -6,7 +6,6 @@ import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.StringUtils;
-
 import java.time.Duration;
 
 /**
@@ -18,40 +17,21 @@ public final class DurationDecoder extends LeafDecoder<Duration> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Duration";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Duration.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Duration> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<Duration> results;
-
-        String value = node.getValue().orElse("");
-        if (StringUtils.isInteger(value)) {
-            try {
-                long longVal = Long.parseLong(value);
-                results = GResultOf.result(Duration.ofMillis(longVal));
-            } catch (NumberFormatException e) {
-                results = GResultOf.errors(
-                    new ValidationError.ErrorDecodingException(path, node, name(), e.getMessage(), decoderContext));
-            }
-        } else {
-            try {
-                results = GResultOf.result(Duration.parse(value));
-            } catch (Exception e) {
-                results = GResultOf.errors(
-                    new ValidationError.ErrorDecodingException(path, node, name(), e.getMessage(), decoderContext));
-            }
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

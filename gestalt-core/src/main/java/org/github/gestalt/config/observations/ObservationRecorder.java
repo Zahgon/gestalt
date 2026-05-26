@@ -24,7 +24,9 @@ public interface ObservationRecorder {
      *
      * @param config GestaltConfig to update the ObservationRecorder
      */
-    default void applyConfig(GestaltConfig config) {}
+    default void applyConfig(GestaltConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Called when we start getting a configuration.
@@ -38,7 +40,6 @@ public interface ObservationRecorder {
      * @param <T> class type we are getting.
      */
     <T> ObservationRecord startGetConfig(String path, TypeCapture<T> klass, Tags tags, boolean isOptional);
-
 
     /**
      * Called when we start a generic observation.

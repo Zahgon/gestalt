@@ -9,7 +9,9 @@ import org.github.gestalt.config.lexer.SentenceLexer;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class HoconModuleConfigBuilder {
+
     private ConfigParseOptions configParseOptions;
+
     private SentenceLexer lexer;
 
     private HoconModuleConfigBuilder() {
@@ -21,7 +23,7 @@ public final class HoconModuleConfigBuilder {
      * @return the builder
      */
     public static HoconModuleConfigBuilder builder() {
-        return new HoconModuleConfigBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -31,8 +33,7 @@ public final class HoconModuleConfigBuilder {
      * @return the builder
      */
     public HoconModuleConfigBuilder setConfigParseOptions(ConfigParseOptions configParseOptions) {
-        this.configParseOptions = configParseOptions;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,8 +45,7 @@ public final class HoconModuleConfigBuilder {
      * @return the builder
      */
     public HoconModuleConfigBuilder setLexer(SentenceLexer lexer) {
-        this.lexer = lexer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,6 +54,6 @@ public final class HoconModuleConfigBuilder {
      * @return the Hocon ModuleConfig
      */
     public HoconModuleConfig build() {
-        return new HoconModuleConfig(configParseOptions, lexer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

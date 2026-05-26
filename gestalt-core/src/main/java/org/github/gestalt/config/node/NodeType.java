@@ -6,6 +6,7 @@ package org.github.gestalt.config.node;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public enum NodeType {
+
     /**
      * Array node type.
      */
@@ -31,6 +32,6 @@ public enum NodeType {
      * @return Get the type of this node
      */
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

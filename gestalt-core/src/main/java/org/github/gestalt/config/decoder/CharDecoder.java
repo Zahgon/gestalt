@@ -5,7 +5,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,34 +17,21 @@ public final class CharDecoder extends LeafDecoder<Character> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Character";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Character.class.isAssignableFrom(type.getRawType()) || char.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Character> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        Character results = null;
-        List<ValidationError> error = new ArrayList<>();
-
-        String value = node.getValue().orElse("");
-        if (!value.isEmpty()) {
-            results = value.charAt(0);
-        }
-
-        if (value.length() != 1) {
-            error.add(new ValidationError.DecodingCharWrongSize(path, node, decoderContext));
-        }
-
-
-        return GResultOf.resultOf(results, error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,6 +18,7 @@ public interface ConfigValidator {
      * @param config Gestalt configuration
      */
     default void applyConfig(GestaltConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

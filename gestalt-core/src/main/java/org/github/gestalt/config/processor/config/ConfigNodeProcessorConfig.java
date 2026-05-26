@@ -12,10 +12,15 @@ import org.github.gestalt.config.secret.rules.SecretConcealer;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ConfigNodeProcessorConfig {
+
     private final GestaltConfig config;
+
     private final ConfigNodeService configNodeService;
+
     private final ConfigNodeFactoryService configNodeFactoryService;
+
     private final SentenceLexer lexer;
+
     private final SecretConcealer secretConcealer;
 
     /**
@@ -27,8 +32,7 @@ public final class ConfigNodeProcessorConfig {
      * @param secretConcealer          utility to conceal secrets
      * @param configNodeFactoryService the configSourceFactoryService
      */
-    public ConfigNodeProcessorConfig(GestaltConfig config, ConfigNodeService configNodeService, SentenceLexer lexer,
-                                     SecretConcealer secretConcealer, ConfigNodeFactoryService configNodeFactoryService) {
+    public ConfigNodeProcessorConfig(GestaltConfig config, ConfigNodeService configNodeService, SentenceLexer lexer, SecretConcealer secretConcealer, ConfigNodeFactoryService configNodeFactoryService) {
         this.config = config;
         this.configNodeService = configNodeService;
         this.lexer = lexer;
@@ -42,7 +46,7 @@ public final class ConfigNodeProcessorConfig {
      * @return the config node processor config
      */
     public GestaltConfig getConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +55,7 @@ public final class ConfigNodeProcessorConfig {
      * @return ConfigNodeService
      */
     public ConfigNodeService getConfigNodeService() {
-        return configNodeService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +64,7 @@ public final class ConfigNodeProcessorConfig {
      * @return SentenceLexer
      */
     public SentenceLexer getLexer() {
-        return lexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +73,7 @@ public final class ConfigNodeProcessorConfig {
      * @return the secret concealer
      */
     public SecretConcealer getSecretConcealer() {
-        return secretConcealer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,6 +82,6 @@ public final class ConfigNodeProcessorConfig {
      * @return the ConfigSourceFactoryService
      */
     public ConfigNodeFactoryService getConfigSourceFactoryService() {
-        return configNodeFactoryService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

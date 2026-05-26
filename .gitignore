@@ -14,3 +14,8 @@ build
 **/out
 
 /cloc.exe
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

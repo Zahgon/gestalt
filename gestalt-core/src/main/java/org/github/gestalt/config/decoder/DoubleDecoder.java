@@ -16,36 +16,21 @@ public final class DoubleDecoder extends LeafDecoder<Double> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Double";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Double.class.isAssignableFrom(type.getRawType()) || double.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Double> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<Double> results;
-
-        String value = node.getValue().orElse("");
-        if (StringUtils.isReal(value)) {
-            try {
-                Double longVal = Double.parseDouble(value);
-                results = GResultOf.result(longVal);
-            } catch (NumberFormatException e) {
-                results = GResultOf.errors(
-                    new ValidationError.DecodingNumberFormatException(path, node, name(), decoderContext));
-            }
-        } else {
-            results = GResultOf.errors(new ValidationError.DecodingNumberParsing(path, node, name()));
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

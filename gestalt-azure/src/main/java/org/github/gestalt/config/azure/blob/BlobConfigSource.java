@@ -1,13 +1,11 @@
 package org.github.gestalt.config.azure.blob;
 
-
 import com.azure.storage.blob.BlobClient;
 import com.azure.storage.blob.models.BlobStorageException;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSource;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.InputStream;
 import java.util.List;
 import java.util.Objects;
@@ -21,6 +19,7 @@ import java.util.UUID;
 public final class BlobConfigSource implements ConfigSource {
 
     private final BlobClient blobClient;
+
     private final UUID id = UUID.randomUUID();
 
     /**
@@ -34,33 +33,27 @@ public final class BlobConfigSource implements ConfigSource {
 
     @Override
     public boolean hasStream() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        try {
-
-            return blobClient.openInputStream();
-        } catch (BlobStorageException e) {
-            throw new GestaltException("Exception loading from blobClient, with container: " + blobClient.getContainerName() +
-                " file: " + blobClient.getBlobName() + ", with message: " + e.getMessage(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-        throw new GestaltException("Unsupported operation loadList on an S3ConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format(blobClient.getBlobName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,34 +73,26 @@ public final class BlobConfigSource implements ConfigSource {
 
     @Override
     public String name() {
-        return "BlobConfigSource, with container: " + blobClient.getContainerName() +
-            " file: " + blobClient.getBlobName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return Tags.of();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof BlobConfigSource)) {
-            return false;
-        }
-        BlobConfigSource that = (BlobConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,11 +11,12 @@ import org.github.gestalt.config.git.config.GitModuleConfig;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class GitModuleConfigBuilder {
+
     private CredentialsProvider credentials;
+
     private SshSessionFactory sshSessionFactory;
 
     private GitModuleConfigBuilder() {
-
     }
 
     /**
@@ -24,7 +25,7 @@ public final class GitModuleConfigBuilder {
      * @return a builder to create the Google config.
      */
     public static GitModuleConfigBuilder builder() {
-        return new GitModuleConfigBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -33,7 +34,7 @@ public final class GitModuleConfigBuilder {
      * @return the credentials.
      */
     public CredentialsProvider getCredentials() {
-        return credentials;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,8 +44,7 @@ public final class GitModuleConfigBuilder {
      * @return the builder
      */
     public GitModuleConfigBuilder setCredentials(CredentialsProvider credentials) {
-        this.credentials = credentials;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +53,7 @@ public final class GitModuleConfigBuilder {
      * @return the SshSessionFactory
      */
     public SshSessionFactory getSshSessionFactory() {
-        return sshSessionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,11 +63,10 @@ public final class GitModuleConfigBuilder {
      * @return the builder.
      */
     public GitModuleConfigBuilder setSshSessionFactory(SshSessionFactory sshSessionFactory) {
-        this.sshSessionFactory = sshSessionFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GitModuleConfig build() {
-        return new GitModuleConfig(credentials, sshSessionFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

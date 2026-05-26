@@ -39,12 +39,10 @@ import org.github.gestalt.config.node.factory.ConfigNodeFactoryService;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.CollectionUtils;
 import org.github.gestalt.config.utils.Pair;
-
 import java.lang.System.Logger.Level;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
-
 import static java.lang.System.Logger.Level.TRACE;
 import static java.lang.System.Logger.Level.WARNING;
 
@@ -67,52 +65,87 @@ import static java.lang.System.Logger.Level.WARNING;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public class GestaltBuilder {
+
     private static final System.Logger logger = System.getLogger(GestaltBuilder.class.getName());
+
     private final List<ConfigReloadStrategy> reloadStrategies = new ArrayList<>();
+
     private final List<CoreReloadListener> coreCoreReloadListeners = new ArrayList<>();
+
     @SuppressWarnings("rawtypes")
     private final Map<Class, GestaltModuleConfig> modules = new HashMap<>();
+
     private final List<ResultProcessor> coreResultProcessors = List.of(new ErrorResultProcessor(), new DefaultResultProcessor());
+
     private ConfigLoaderService configLoaderService = new ConfigLoaderRegistry();
+
     private DecoderService decoderService;
+
     private SentenceLexer sentenceLexer;
+
     private GestaltConfig gestaltConfig = new GestaltConfig();
+
     private ObservationService observationService;
+
     private ResultsProcessorService resultsProcessorService;
+
     private ConfigNodeProcessorService configNodeProcessorService;
+
     private ConfigNodeService configNodeService;
+
     private ConfigNodeFactoryService configNodeFactoryService;
+
     private List<ConfigSourcePackage> configSourcePackages = new ArrayList<>();
+
     private List<Decoder<?>> decoders = new ArrayList<>();
+
     private List<ConfigLoader> configLoaders = new ArrayList<>();
+
     private List<ConfigNodeProcessor> configNodeProcessors = new ArrayList<>();
+
     private List<RunTimeConfigNodeProcessor> runTimeConfigNodeProcessors = new ArrayList<>();
+
     private List<PathMapper> pathMappers = new ArrayList<>();
+
     private List<ObservationRecorder> observationRecorders = new ArrayList<>();
+
     private List<ConfigValidator> configValidators = new ArrayList<>();
+
     private List<ResultProcessor> resultProcessors = new ArrayList<>();
+
     private List<ConfigNodeFactory> configSourceFactories = new ArrayList<>();
+
     private ConfigNodeTagResolutionStrategy configNodeTagResolutionStrategy;
+
     private TagMergingStrategy tagMergingStrategy;
+
     private boolean useCacheDecorator = true;
-    private Set<String> securityMaskingRules = new HashSet<>(
-        List.of("bearer", "cookie", "credential", "id",
-            "key", "keystore", "passphrase", "password",
-            "private", "salt", "secret", "secure",
-            "ssl", "token", "truststore"));
+
+    private Set<String> securityMaskingRules = new HashSet<>(List.of("bearer", "cookie", "credential", "id", "key", "keystore", "passphrase", "password", "private", "salt", "secret", "secure", "ssl", "token", "truststore"));
+
     private String secretMask = "*****";
+
     private List<Pair<SecretChecker, Integer>> secretAccessCounts = new ArrayList<>();
+
     private SecretChecker encryptedSecrets = new RegexSecretChecker(new HashSet<>());
+
     private SecretConcealer secretConcealer;
+
     private SecretObfuscator secretObfuscator = (it) -> secretMask;
 
     private Boolean treatWarningsAsErrors = null;
+
     private Boolean treatMissingArrayIndexAsError = null;
+
     private Boolean treatMissingValuesAsErrors = null;
+
     private Boolean treatMissingDiscretionaryValuesAsErrors = null;
+
     private boolean treatEmptyStringAsAbsent = false;
+
     // If we should enable observations
     private Boolean observationsEnabled = null;
+
     // If we should enable Validation
     private boolean validationEnabled = false;
 
@@ -124,16 +157,20 @@ public class GestaltBuilder {
     private Level logLevelForMissingValuesWhenDefaultOrOptional = null;
 
     private DateTimeFormatter dateDecoderFormat = null;
+
     private DateTimeFormatter localDateTimeFormat = null;
+
     private DateTimeFormatter localDateFormat = null;
 
     // Token that represents the opening of a string substitution.
     private String substitutionOpeningToken = null;
+
     // Token that represents the closing of a string substitution.
     private String substitutionClosingToken = null;
 
     // Token that represents the opening of a string substitution.
     private String runTimeSubstitutionOpeningToken = "#{";
+
     // Token that represents the closing of a string substitution.
     private String runTimeSubstitutionClosingToken = "}";
 
@@ -165,23 +202,17 @@ public class GestaltBuilder {
     // Defines how the proxy decoder works. See the enum for details.
     private ProxyDecoderMode proxyDecoderMode = null;
 
-
     // Default set of tags to apply to all calls to get a configuration where tags are not provided.
     private Tags defaultTags = Tags.of();
-
 
     /**
      * Adds all default decoders to the builder. Uses the ServiceLoader to find all registered Decoders and adds them
      *
      * @return GestaltBuilder builder
      */
-    @SuppressWarnings({"rawtypes"})
+    @SuppressWarnings({ "rawtypes" })
     public GestaltBuilder addDefaultDecoders() {
-        List<Decoder<?>> decodersSet = new ArrayList<>();
-        ServiceLoader<Decoder> loader = ServiceLoader.load(Decoder.class);
-        loader.forEach(decodersSet::add);
-        this.decoders.addAll(decodersSet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,11 +221,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addDefaultConfigLoaders() {
-        List<ConfigLoader> configLoaderSet = new ArrayList<>();
-        ServiceLoader<ConfigLoader> loader = ServiceLoader.load(ConfigLoader.class);
-        loader.forEach(configLoaderSet::add);
-        configLoaders.addAll(configLoaderSet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,11 +230,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addDefaultPostProcessors() {
-        List<ConfigNodeProcessor> configNodeProcessorsSet = new ArrayList<>();
-        ServiceLoader<ConfigNodeProcessor> loader = ServiceLoader.load(ConfigNodeProcessor.class);
-        loader.forEach(configNodeProcessorsSet::add);
-        configNodeProcessors.addAll(configNodeProcessorsSet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,11 +239,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addDefaultRunTimeConfigNodeProcessor() {
-        List<RunTimeConfigNodeProcessor> configNodeProcessorsSet = new ArrayList<>();
-        ServiceLoader<RunTimeConfigNodeProcessor> loader = ServiceLoader.load(RunTimeConfigNodeProcessor.class);
-        loader.forEach(configNodeProcessorsSet::add);
-        runTimeConfigNodeProcessors.addAll(configNodeProcessorsSet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,12 +248,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addDefaultObservationsRecorder() {
-        List<ObservationRecorder> observationRecordersSet = new ArrayList<>();
-        ServiceLoader<ObservationRecorder> loader = ServiceLoader.load(ObservationRecorder.class);
-        loader.forEach(observationRecordersSet::add);
-
-        observationRecorders.addAll(observationRecordersSet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,14 +257,8 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addDefaultValidators() {
-        List<ConfigValidator> validatorsSet = new ArrayList<>();
-        ServiceLoader<ConfigValidator> loader = ServiceLoader.load(ConfigValidator.class);
-        loader.forEach(validatorsSet::add);
-
-        configValidators.addAll(validatorsSet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Add default Result Processors to the builder. Uses the ServiceLoader to find all registered ResultProcessor and adds them
@@ -258,12 +266,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addDefaultResultProcessor() {
-        List<ResultProcessor> resultProcessorSet = new ArrayList<>();
-        ServiceLoader<ResultProcessor> loader = ServiceLoader.load(ResultProcessor.class);
-        loader.forEach(resultProcessorSet::add);
-
-        resultProcessors.addAll(resultProcessorSet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,11 +275,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addDefaultPathMappers() {
-        List<PathMapper> pathMappersSet = new ArrayList<>();
-        ServiceLoader<PathMapper> loader = ServiceLoader.load(PathMapper.class);
-        loader.forEach(pathMappersSet::add);
-        pathMappers.addAll(pathMappersSet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,12 +284,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addDefaultConfigSourceFactory() {
-        List<ConfigNodeFactory> configSourceFactorySet = new ArrayList<>();
-        ServiceLoader<ConfigNodeFactory> loader = ServiceLoader.load(ConfigNodeFactory.class);
-        loader.forEach(configSourceFactorySet::add);
-
-        configSourceFactories.addAll(configSourceFactorySet);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,9 +308,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addSource(ConfigSourcePackage configSourcePackage) {
-        Objects.requireNonNull(configSourcePackage, "ConfigSourcePackage should not be null");
-        this.configSourcePackages.add(configSourcePackage);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -326,9 +318,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSources(List<ConfigSourcePackage> configSourcePackage) {
-        Objects.requireNonNull(configSourcePackage, "ConfigSourcePackage should not be null");
-        this.configSourcePackages = new ArrayList<>(configSourcePackage);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,11 +328,8 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addSources(List<ConfigSourcePackage> configSourcePackage) {
-        Objects.requireNonNull(configSourcePackage, "ConfigSourcePackage should not be null");
-        this.configSourcePackages.addAll(configSourcePackage);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Add a config reload strategy to the builder.
@@ -381,9 +368,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addCoreReloadListener(CoreReloadListener coreReloadListener) {
-        Objects.requireNonNull(coreReloadListener, "coreReloadListener should not be null");
-        this.coreCoreReloadListeners.add(coreReloadListener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -393,9 +378,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addCoreReloadListener(List<CoreReloadListener> coreCoreReloadListeners) {
-        Objects.requireNonNull(reloadStrategies, "reloadStrategies should not be null");
-        this.coreCoreReloadListeners.addAll(coreCoreReloadListeners);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -405,9 +388,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setConfigLoaderService(ConfigLoaderService configLoaderService) {
-        Objects.requireNonNull(configLoaderService, "ConfigLoaderRegistry should not be null");
-        this.configLoaderService = configLoaderService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,11 +400,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException if there are no config loaders.
      */
     public GestaltBuilder setConfigLoaders(List<ConfigLoader> configLoaders) throws GestaltConfigurationException {
-        if (configLoaders == null || configLoaders.isEmpty()) {
-            throw new GestaltConfigurationException("No config loader provided while setting config loaders");
-        }
-        this.configLoaders = new ArrayList<>(configLoaders);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,11 +412,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException if the config loaders are empty
      */
     public GestaltBuilder addConfigLoaders(List<ConfigLoader> configLoaders) throws GestaltConfigurationException {
-        if (configLoaders == null || configLoaders.isEmpty()) {
-            throw new GestaltConfigurationException("No config loader provided while adding config loaders");
-        }
-        this.configLoaders.addAll(configLoaders);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -450,9 +423,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addConfigLoader(ConfigLoader configLoader) {
-        Objects.requireNonNull(configLoader, "ConfigLoader should not be null");
-        this.configLoaders.add(configLoader);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,12 +434,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException exception if there are no ConfigNodeProcessor
      */
     public GestaltBuilder setConfigNodeProcessors(List<ConfigNodeProcessor> configNodeProcessors) throws GestaltConfigurationException {
-        if (configNodeProcessors == null || configNodeProcessors.isEmpty()) {
-            throw new GestaltConfigurationException("No ConfigNodeProcessor provided while setting");
-        }
-        this.configNodeProcessors = new ArrayList<>(configNodeProcessors);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,12 +445,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException no ConfigNodeProcessor provided
      */
     public GestaltBuilder addConfigNodeProcessors(List<ConfigNodeProcessor> configNodeProcessors) throws GestaltConfigurationException {
-        if (configNodeProcessors == null || configNodeProcessors.isEmpty()) {
-            throw new GestaltConfigurationException("No ConfigNodeProcessor provided while adding");
-        }
-        this.configNodeProcessors.addAll(configNodeProcessors);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,13 +455,10 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addConfigNodeProcessor(ConfigNodeProcessor configNodeProcessor) {
-        Objects.requireNonNull(configNodeProcessor, "ConfigNodeProcessor should not be null");
-        this.configNodeProcessors.add(configNodeProcessor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ---------------------------------------
-
     /**
      * Sets the list of RunTimeConfigNodeProcessor. Replaces any RunTimeConfigNodeProcessor already set.
      *
@@ -508,14 +466,8 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      * @throws GestaltConfigurationException exception if there are no ConfigNodeProcessor
      */
-    public GestaltBuilder setRunTimeConfigNodeProcessors(List<RunTimeConfigNodeProcessor> runTimeConfigNodeProcessors)
-        throws GestaltConfigurationException {
-        if (runTimeConfigNodeProcessors == null || runTimeConfigNodeProcessors.isEmpty()) {
-            throw new GestaltConfigurationException("No ConfigNodeProcessor provided while setting");
-        }
-        this.runTimeConfigNodeProcessors = new ArrayList<>(runTimeConfigNodeProcessors);
-
-        return this;
+    public GestaltBuilder setRunTimeConfigNodeProcessors(List<RunTimeConfigNodeProcessor> runTimeConfigNodeProcessors) throws GestaltConfigurationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -525,14 +477,8 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      * @throws GestaltConfigurationException no ConfigNodeProcessor provided
      */
-    public GestaltBuilder addRunTimeConfigNodeProcessors(List<RunTimeConfigNodeProcessor> runTimeConfigNodeProcessors)
-        throws GestaltConfigurationException {
-        if (runTimeConfigNodeProcessors == null || runTimeConfigNodeProcessors.isEmpty()) {
-            throw new GestaltConfigurationException("No ConfigNodeProcessor provided while adding");
-        }
-        this.runTimeConfigNodeProcessors.addAll(runTimeConfigNodeProcessors);
-
-        return this;
+    public GestaltBuilder addRunTimeConfigNodeProcessors(List<RunTimeConfigNodeProcessor> runTimeConfigNodeProcessors) throws GestaltConfigurationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -542,13 +488,10 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addRunTimeConfigNodeProcessor(RunTimeConfigNodeProcessor runTimeConfigNodeProcessor) {
-        Objects.requireNonNull(runTimeConfigNodeProcessor, "ConfigNodeProcessor should not be null");
-        this.runTimeConfigNodeProcessors.add(runTimeConfigNodeProcessor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -----------------------------------------
-
     /**
      * Sets the list of PathMappers. Replaces any PathMappers already set.
      *
@@ -557,12 +500,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException exception if there are no pathMappers
      */
     public GestaltBuilder setPathMappers(List<PathMapper> pathMappers) throws GestaltConfigurationException {
-        if (pathMappers == null || pathMappers.isEmpty()) {
-            throw new GestaltConfigurationException("No PathMappers provided while setting");
-        }
-        this.pathMappers = pathMappers;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -577,7 +515,6 @@ public class GestaltBuilder {
     @Deprecated(since = "0.25.3", forRemoval = true)
     public GestaltBuilder addPathMapper(List<PathMapper> pathMappers) throws GestaltConfigurationException {
         addPathMappers(pathMappers);
-
         return this;
     }
 
@@ -588,9 +525,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addPathMapper(PathMapper pathMapper) {
-        Objects.requireNonNull(pathMapper, "PathMapper should not be null");
-        this.pathMappers.add(pathMapper);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -601,12 +536,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException no PathMapper provided
      */
     public GestaltBuilder addPathMappers(List<PathMapper> pathMappers) throws GestaltConfigurationException {
-        if (pathMappers == null || pathMappers.isEmpty()) {
-            throw new GestaltConfigurationException("No PathMapper provided while adding");
-        }
-        this.pathMappers.addAll(pathMappers);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -616,10 +546,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setObservationsRecorders(List<ObservationRecorder> observationRecorders) {
-        Objects.requireNonNull(observationRecorders, "No ObservationRecorder provided while setting");
-        this.observationRecorders = new ArrayList<>(observationRecorders);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -629,11 +556,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addObservationsRecorders(List<ObservationRecorder> observationRecordersSet) {
-        Objects.requireNonNull(observationRecordersSet, "ObservationRecorder should not be null");
-
-        observationRecorders.addAll(observationRecordersSet);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -643,9 +566,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addObservationsRecorder(ObservationRecorder observationRecorder) {
-        Objects.requireNonNull(observationRecorder, "ObservationRecorder should not be null");
-        this.observationRecorders.add(observationRecorder);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -655,10 +576,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setValidators(List<ConfigValidator> configValidators) {
-        Objects.requireNonNull(configValidators, "No Validators provided while setting");
-        this.configValidators = new ArrayList<>(configValidators);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -668,11 +586,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addValidators(List<ConfigValidator> validatorsSet) {
-        Objects.requireNonNull(validatorsSet, "Validator should not be null");
-
-        configValidators.addAll(validatorsSet);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -682,9 +596,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addValidator(ConfigValidator configValidator) {
-        Objects.requireNonNull(configValidator, "Validator should not be null");
-        this.configValidators.add(configValidator);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -694,10 +606,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setResultProcessor(List<ResultProcessor> resultProcessors) {
-        Objects.requireNonNull(resultProcessors, "ResultProcessor should not be null");
-        this.resultProcessors = new ArrayList<>(resultProcessors);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -707,11 +616,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addResultProcessors(List<ResultProcessor> resultProcessorSet) {
-        Objects.requireNonNull(resultProcessorSet, "ResultProcessor should not be null");
-
-        resultProcessors.addAll(resultProcessorSet);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -721,9 +626,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addResultProcessor(ResultProcessor resultProcessor) {
-        Objects.requireNonNull(resultProcessor, "ResultProcessor should not be null");
-        this.resultProcessors.add(resultProcessor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -733,9 +636,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setConfigSourceFactoryService(ConfigNodeFactoryService configNodeFactoryService) {
-        Objects.requireNonNull(configNodeFactoryService, "ConfigSourceFactoryService should not be null");
-        this.configNodeFactoryService = configNodeFactoryService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -745,10 +646,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setConfigSourceFactories(List<ConfigNodeFactory> configSourceFactories) {
-        Objects.requireNonNull(configSourceFactories, "ConfigSourceFactory should not be null");
-        this.configSourceFactories = new ArrayList<>(configSourceFactories);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -758,11 +656,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addConfigSourceFactories(List<ConfigNodeFactory> configSourceFactorySet) {
-        Objects.requireNonNull(configSourceFactorySet, "ConfigSourceFactory should not be null");
-
-        configSourceFactories.addAll(configSourceFactorySet);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -772,9 +666,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addConfigSourceFactory(ConfigNodeFactory configSourceFactory) {
-        Objects.requireNonNull(configSourceFactory, "ConfigSourceFactory should not be null");
-        this.configSourceFactories.add(configSourceFactory);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,8 +676,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSecurityMask(String mask) {
-        secretMask = mask;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -796,8 +687,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder addSecurityMaskingRule(String regex) {
-        securityMaskingRules.add(regex);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -808,8 +698,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSecurityMaskingRule(Set<String> regexs) {
-        securityMaskingRules = regexs;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -822,8 +711,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder addTemporaryNodeAccessCount(String regex) {
-        secretAccessCounts.add(new Pair<>(new RegexSecretChecker(Set.of(regex)), 1));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -837,8 +725,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder addTemporaryNodeAccessCount(String regex, int accessCount) {
-        secretAccessCounts.add(new Pair<>(new RegexSecretChecker(Set.of(regex)), accessCount));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -852,8 +739,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder addTemporaryNodeAccessCount(Set<String> regexs, int accessCount) {
-        secretAccessCounts.add(new Pair<>(new RegexSecretChecker(regexs), accessCount));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -866,9 +752,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder setTemporaryNodeAccessCount(List<Pair<SecretChecker, Integer>> secretAccessCounts) {
-        Objects.requireNonNull(secretAccessCounts, "secretAccessCounts should not be null");
-        this.secretAccessCounts = secretAccessCounts;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -877,11 +761,8 @@ public class GestaltBuilder {
      * @param encryptedSecrets what secrets to encrypt
      * @return the builder
      */
-    public GestaltBuilder setEncryptedSecrets(SecretChecker encryptedSecrets
-    ) {
-        Objects.requireNonNull(encryptedSecrets, "encryptedSecrets should not be null");
-        this.encryptedSecrets = encryptedSecrets;
-        return this;
+    public GestaltBuilder setEncryptedSecrets(SecretChecker encryptedSecrets) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -891,9 +772,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder addEncryptedSecret(String regex) {
-        Objects.requireNonNull(regex, "regex should not be null");
-        encryptedSecrets.addSecret(regex);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -911,9 +790,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSentenceLexer(SentenceLexer sentenceLexer) {
-        Objects.requireNonNull(sentenceLexer, "SentenceLexer should not be null");
-        this.sentenceLexer = sentenceLexer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -923,9 +800,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setGestaltConfig(GestaltConfig gestaltConfig) {
-        Objects.requireNonNull(gestaltConfig, "GestaltConfig should not be null");
-        this.gestaltConfig = gestaltConfig;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -935,9 +810,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setConfigNodeService(ConfigNodeService configNodeService) {
-        Objects.requireNonNull(configNodeService, "ConfigNodeService should not be null");
-        this.configNodeService = configNodeService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -950,10 +823,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setObservationsService(ObservationService observationService) {
-        Objects.requireNonNull(observationService, "observationService should not be null");
-        this.observationService = observationService;
-        observationService.addObservationRecorders(observationRecorders);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -964,8 +834,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSecretConcealer(SecretConcealer secretConcealer) {
-        this.secretConcealer = secretConcealer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -975,10 +844,8 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSecretObfuscation(SecretObfuscator secretObfuscator) {
-        this.secretObfuscator = secretObfuscator;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Sets the ResultsProcessorService if you want to provide your own. Otherwise, a default is provided.
@@ -987,10 +854,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setResultsProcessorService(ResultsProcessorService resultsProcessorService) {
-        Objects.requireNonNull(resultsProcessorService, "ResultsProcessorService should not be null");
-        this.resultsProcessorService = resultsProcessorService;
-        resultsProcessorService.addResultProcessors(resultProcessors);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1000,12 +864,8 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setConfigNodeProcessorService(ConfigNodeProcessorService configNodeProcessorService) {
-        Objects.requireNonNull(configNodeProcessorService, "ConfigNodeProcessorService should not be null");
-        this.configNodeProcessorService = configNodeProcessorService;
-        configNodeProcessorService.addConfigNodeProcessors(configNodeProcessors);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Set the decoder service if you want to provide your own. Otherwise a default is provided.
@@ -1015,10 +875,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setDecoderService(DecoderService decoderService) {
-        Objects.requireNonNull(decoderService, "DecoderService should not be null");
-        this.decoderService = decoderService;
-        decoderService.addDecoders(decoders);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1030,11 +887,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException no decoders provided
      */
     public GestaltBuilder setDecoders(List<Decoder<?>> decoders) throws GestaltConfigurationException {
-        if (decoders == null || decoders.isEmpty()) {
-            throw new GestaltConfigurationException("No decoders provided while setting decoders");
-        }
-        this.decoders = decoders;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1046,11 +899,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException no decoders provided
      */
     public GestaltBuilder addDecoders(List<Decoder<?>> decoders) throws GestaltConfigurationException {
-        if (decoders == null || decoders.isEmpty()) {
-            throw new GestaltConfigurationException("No decoders provided while adding decoders");
-        }
-        this.decoders.addAll(decoders);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1062,14 +911,11 @@ public class GestaltBuilder {
      */
     @SuppressWarnings("rawtypes")
     public GestaltBuilder addDecoder(Decoder decoder) {
-        Objects.requireNonNull(decoder, "Decoder should not be null");
-        this.decoders.add(decoder);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GestaltBuilder addModuleConfig(GestaltModuleConfig extension) {
-        modules.put(extension.getClass(), extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1079,8 +925,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setTreatWarningsAsErrors(boolean warningsAsErrors) {
-        treatWarningsAsErrors = warningsAsErrors;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1089,7 +934,7 @@ public class GestaltBuilder {
      * @return warningsAsErrors
      */
     public Boolean isTreatWarningsAsErrors() {
-        return treatWarningsAsErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1099,8 +944,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setTreatMissingArrayIndexAsError(Boolean treatMissingArrayIndexAsError) {
-        this.treatMissingArrayIndexAsError = treatMissingArrayIndexAsError;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1108,10 +952,9 @@ public class GestaltBuilder {
      *
      * @return treatMissingValuesAsErrors the settings for treating missing object values as errors.
      */
-    public Boolean getTreatMissingValuesAsErrors() { // NOPMD
-        return treatMissingValuesAsErrors;
+    public Boolean getTreatMissingValuesAsErrors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * treat missing field values in an object, proxy, record or data object as errors.
@@ -1123,8 +966,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setTreatMissingValuesAsErrors(Boolean treatMissingValuesAsErrors) {
-        this.treatMissingValuesAsErrors = treatMissingValuesAsErrors;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1136,8 +978,8 @@ public class GestaltBuilder {
      *
      * @return treatMissingDiscretionaryValuesAsErrors the settings for treating missing discretionary values as errors.
      */
-    public Boolean getTreatMissingDiscretionaryValuesAsErrors() {  // NOPMD
-        return treatMissingDiscretionaryValuesAsErrors;
+    public Boolean getTreatMissingDiscretionaryValuesAsErrors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1149,8 +991,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder the builder
      */
     public GestaltBuilder setTreatMissingDiscretionaryValuesAsErrors(boolean treatMissingDiscretionaryValuesAsErrors) {
-        this.treatMissingDiscretionaryValuesAsErrors = treatMissingDiscretionaryValuesAsErrors;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1176,7 +1017,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder the builder
      */
     public boolean isTreatEmptyStringAsAbsent() {
-        return treatEmptyStringAsAbsent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1191,8 +1032,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder the builder
      */
     public GestaltBuilder setTreatEmptyStringAsAbsent(boolean treatEmptyStringAsAbsent) {
-        this.treatEmptyStringAsAbsent = treatEmptyStringAsAbsent;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1208,7 +1048,6 @@ public class GestaltBuilder {
         return this;
     }
 
-
     /**
      * Add a cache layer to gestalt.
      *
@@ -1216,8 +1055,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder useCacheDecorator(boolean useCacheDecorator) {
-        this.useCacheDecorator = useCacheDecorator;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1227,8 +1065,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setObservationsEnabled(Boolean observationsEnabled) {
-        this.observationsEnabled = observationsEnabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1238,8 +1075,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setValidationEnabled(boolean validationEnabled) {
-        this.validationEnabled = validationEnabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1252,8 +1088,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setAddCoreResultProcessors(boolean addCoreResultProcessors) {
-        this.addCoreResultProcessors = addCoreResultProcessors;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1264,8 +1099,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder setConfigNodeTagResolutionStrategy(ConfigNodeTagResolutionStrategy configNodeTagResolutionStrategy) {
-        this.configNodeTagResolutionStrategy = configNodeTagResolutionStrategy;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1276,8 +1110,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder setTagMergingStrategy(TagMergingStrategy tagMergingStrategy) {
-        this.tagMergingStrategy = tagMergingStrategy;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1287,8 +1120,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setDateDecoderFormat(DateTimeFormatter dateDecoderFormat) {
-        this.dateDecoderFormat = dateDecoderFormat;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1297,7 +1129,7 @@ public class GestaltBuilder {
      * @return Log level
      */
     public Level getLogLevelForMissingValuesWhenDefaultOrOptional() {
-        return logLevelForMissingValuesWhenDefaultOrOptional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1307,8 +1139,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setLogLevelForMissingValuesWhenDefaultOrOptional(Level logLevelForMissingValuesWhenDefaultOrOptional) {
-        this.logLevelForMissingValuesWhenDefaultOrOptional = logLevelForMissingValuesWhenDefaultOrOptional;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1318,8 +1149,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setLocalDateTimeFormat(DateTimeFormatter localDateTimeFormat) {
-        this.localDateTimeFormat = localDateTimeFormat;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1329,8 +1159,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setLocalDateFormat(DateTimeFormatter localDateFormat) {
-        this.localDateFormat = localDateFormat;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1340,8 +1169,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSubstitutionOpeningToken(String substitutionOpeningToken) {
-        this.substitutionOpeningToken = substitutionOpeningToken;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1351,8 +1179,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSubstitutionClosingToken(String substitutionClosingToken) {
-        this.substitutionClosingToken = substitutionClosingToken;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1362,8 +1189,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setRunTimeSubstitutionClosingToken(String runtTimeSubstitutionClosingToken) {
-        this.runTimeSubstitutionClosingToken = runtTimeSubstitutionClosingToken;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1373,8 +1199,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setRunTimeSubstitutionOpeningToken(String runtTimeSubstitutionOpeningToken) {
-        this.runTimeSubstitutionOpeningToken = runtTimeSubstitutionOpeningToken;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1384,8 +1209,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setAnnotationOpeningToken(String annotationOpeningToken) {
-        this.annotationOpeningToken = annotationOpeningToken;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1395,8 +1219,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setAnnotationClosingToken(String annotationClosingToken) {
-        this.annotationClosingToken = annotationClosingToken;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1406,8 +1229,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder setAnnotationRegex(String annotationRegex) {
-        this.annotationRegex = annotationRegex;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1417,8 +1239,7 @@ public class GestaltBuilder {
      * @return the builder
      */
     public GestaltBuilder setAnnotationTrimWhiteSpace(Boolean annotationTrimWhiteSpace) {
-        this.annotationTrimWhiteSpace = annotationTrimWhiteSpace;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1428,7 +1249,7 @@ public class GestaltBuilder {
      * @return the maximum string substitution nested depth.
      */
     public Integer getMaxSubstitutionNestedDepth() {
-        return maxSubstitutionNestedDepth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1439,8 +1260,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setMaxSubstitutionNestedDepth(Integer maxSubstitutionNestedDepth) {
-        this.maxSubstitutionNestedDepth = maxSubstitutionNestedDepth;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1450,7 +1270,7 @@ public class GestaltBuilder {
      * @return the string substitution regex
      */
     public String getSubstitutionRegex() {
-        return substitutionRegex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1461,8 +1281,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setSubstitutionRegex(String substitutionRegex) {
-        this.substitutionRegex = substitutionRegex;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1472,8 +1291,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setNodeIncludeKeyword(String nodeIncludeKeyword) {
-        this.nodeIncludeKeyword = nodeIncludeKeyword;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1483,8 +1301,7 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setNodeNestedIncludeLimit(Integer nodeNestedIncludeLimit) {
-        this.nodeNestedIncludeLimit = nodeNestedIncludeLimit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1493,7 +1310,7 @@ public class GestaltBuilder {
      * @return the mode the for proxy decoder
      */
     public ProxyDecoderMode getProxyDecoderMode() {
-        return proxyDecoderMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1503,10 +1320,8 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setProxyDecoderMode(ProxyDecoderMode proxyDecoderMode) {
-        this.proxyDecoderMode = proxyDecoderMode;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Get default tags to apply to all calls to get a configuration when tags are not provided.
@@ -1514,7 +1329,7 @@ public class GestaltBuilder {
      * @return default tags
      */
     public Tags getDefaultTags() {
-        return defaultTags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1524,10 +1339,8 @@ public class GestaltBuilder {
      * @return GestaltBuilder builder
      */
     public GestaltBuilder setDefaultTags(Tags defaultTags) {
-        this.defaultTags = defaultTags;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * dedupe decoders and return the deduped list.
@@ -1535,20 +1348,7 @@ public class GestaltBuilder {
      * @return deduped list of decoders.
      */
     protected List<Decoder<?>> dedupeDecoders() {
-        Map<String, List<Decoder<?>>> decoderMap = decoders
-            .stream()
-            .collect(Collectors.groupingBy(Decoder::name))
-            .entrySet()
-            .stream()
-            .filter(it -> it.getValue().size() > 1)
-            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-
-        if (!decoderMap.isEmpty()) {
-            String duplicates = String.join(", ", decoderMap.keySet());
-            logger.log(WARNING, "Found duplicate decoders {0}", duplicates);
-        }
-
-        return decoders.stream().filter(CollectionUtils.distinctBy(Decoder::name)).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1557,20 +1357,7 @@ public class GestaltBuilder {
      * @return a list of deduped config loaders.
      */
     protected List<ConfigLoader> dedupeConfigLoaders() {
-        Map<String, List<ConfigLoader>> configMap = configLoaders
-            .stream()
-            .collect(Collectors.groupingBy(ConfigLoader::name))
-            .entrySet()
-            .stream()
-            .filter(it -> it.getValue().size() > 1)
-            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-
-        if (!configMap.isEmpty()) {
-            String duplicates = String.join(", ", configMap.keySet());
-            logger.log(WARNING, "Found duplicate config loaders {0}", duplicates);
-        }
-
-        return configLoaders.stream().filter(CollectionUtils.distinctBy(ConfigLoader::name)).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1580,84 +1367,7 @@ public class GestaltBuilder {
      * @throws GestaltConfigurationException multiple validations can throw exceptions
      */
     public Gestalt build() throws GestaltConfigurationException {
-        if (configSourcePackages.isEmpty()) {
-            throw new GestaltConfigurationException("No sources provided");
-        }
-
-        if (secretConcealer == null) {
-            secretConcealer = new SecretConcealerManager(securityMaskingRules, secretObfuscator);
-        }
-
-        gestaltConfig = rebuildConfig();
-        gestaltConfig.registerModuleConfig(modules);
-
-        if (sentenceLexer == null) {
-            sentenceLexer = new PathLexer();
-        }
-
-        if (configNodeTagResolutionStrategy == null) {
-            configNodeTagResolutionStrategy = new EqualTagsWithDefaultTagResolutionStrategy();
-        }
-
-        if (configNodeProcessorService == null) {
-            // initialize the ConfigNodeProcessorManager dont provide configNodeProcessors yet, they will be added below.
-            configNodeProcessorService = new ConfigNodeProcessorManager(List.of(), List.of(), sentenceLexer);
-        }
-
-        if (configNodeService == null) {
-            configNodeService = new ConfigNodeManager(configNodeTagResolutionStrategy, configNodeProcessorService, sentenceLexer);
-        }
-
-        if (tagMergingStrategy == null) {
-            tagMergingStrategy = new TagMergingStrategyFallback();
-        }
-
-        configurePathMappers();
-        configureDecoders();
-        configureObservations();
-        configureValidation();
-        configureCoreResultProcessors();
-        configureResultProcessors();
-        configureConfigLoaders();
-        configureConfigSourceFactory();
-
-        configureTemporaryNodesModule();
-        configureEncryptedSecretsNodesModule();
-        configureConfigNodeProcessor();
-        configureRunTimeConfigNodeProcessor();
-
-        // create a new GestaltCoreReloadStrategy to listen for Gestalt Core Reloads.
-        CoreReloadListenersContainer coreReloadListenersContainer = new CoreReloadListenersContainer();
-        final GestaltCore gestaltCore = new GestaltCore(configLoaderService, configSourcePackages, decoderService, sentenceLexer,
-            gestaltConfig, configNodeService, configNodeProcessorService, coreReloadListenersContainer, secretConcealer, observationService,
-            resultsProcessorService, defaultTags, tagMergingStrategy);
-
-        // register gestaltCore with all the source reload strategies.
-        reloadStrategies.forEach(it -> it.registerListener(gestaltCore));
-
-        // register gestaltCore with all the source reload strategies.
-        configSourcePackages.stream()
-            .flatMap(it -> it.getConfigReloadStrategies().stream())
-            .forEach(it -> it.registerListener(gestaltCore));
-        // Add all listeners for the core update.
-        coreCoreReloadListeners.forEach(coreReloadListenersContainer::registerListener);
-
-        if (useCacheDecorator) {
-            // do not cache the temporary nodes
-            var nonCacheableSecrets = secretAccessCounts.stream().map(Pair::getFirst).collect(Collectors.toList());
-            // do not cache the encrypted nodes.
-            nonCacheableSecrets.add(encryptedSecrets);
-
-            GestaltCache gestaltCache = new GestaltCache(gestaltCore, defaultTags, observationService, gestaltConfig,
-                tagMergingStrategy, nonCacheableSecrets);
-
-            // Register the cache with the gestaltCoreReloadStrategy so when the core reloads
-            // we can clear the cache.
-            coreReloadListenersContainer.registerListener(gestaltCache);
-            return gestaltCache;
-        } else {
-            return gestaltCore;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void configureConfigNodeProcessor() {
@@ -1665,14 +1375,9 @@ public class GestaltBuilder {
             logger.log(TRACE, "No Config Node Processors provided, using defaults");
             addDefaultPostProcessors();
         }
-
         configNodeProcessors = configNodeProcessors.stream().filter(Objects::nonNull).collect(Collectors.toList());
-
-        ConfigNodeProcessorConfig config = new ConfigNodeProcessorConfig(gestaltConfig, configNodeService, sentenceLexer,
-            secretConcealer, configNodeFactoryService);
-
+        ConfigNodeProcessorConfig config = new ConfigNodeProcessorConfig(gestaltConfig, configNodeService, sentenceLexer, secretConcealer, configNodeFactoryService);
         configNodeProcessors.forEach(it -> it.applyConfig(config));
-
         configNodeProcessorService.addConfigNodeProcessors(configNodeProcessors);
     }
 
@@ -1681,14 +1386,9 @@ public class GestaltBuilder {
             logger.log(TRACE, "No Runtime Config Node Processors provided, using defaults");
             addDefaultRunTimeConfigNodeProcessor();
         }
-
         runTimeConfigNodeProcessors = runTimeConfigNodeProcessors.stream().filter(Objects::nonNull).collect(Collectors.toList());
-
-        ConfigNodeProcessorConfig config = new ConfigNodeProcessorConfig(gestaltConfig, configNodeService, sentenceLexer,
-            secretConcealer, configNodeFactoryService);
-
+        ConfigNodeProcessorConfig config = new ConfigNodeProcessorConfig(gestaltConfig, configNodeService, sentenceLexer, secretConcealer, configNodeFactoryService);
         runTimeConfigNodeProcessors.forEach(it -> it.applyConfig(config));
-
         configNodeProcessorService.addRuntimeConfigNodeProcessor(runTimeConfigNodeProcessors);
     }
 
@@ -1702,10 +1402,8 @@ public class GestaltBuilder {
         // and update the configLoaderRegistry
         configLoaders.addAll(configLoaderService.getConfigLoaders());
         List<ConfigLoader> dedupedConfigs = dedupeConfigLoaders();
-
         configLoaders = configLoaders.stream().filter(Objects::nonNull).collect(Collectors.toList());
         configLoaders.forEach(it -> it.applyConfig(gestaltConfig));
-
         configLoaderService.setLoaders(dedupedConfigs);
     }
 
@@ -1719,10 +1417,8 @@ public class GestaltBuilder {
             }
             configValidators = configValidators.stream().filter(Objects::nonNull).collect(Collectors.toList());
             configValidators.forEach(it -> it.applyConfig(gestaltConfig));
-
             var validationResultProcessor = new ValidationResultProcessor(configValidators, observationService);
             validationResultProcessor.applyConfig(gestaltConfig);
-
             // if the ResultsProcessorManager does not exist, create it.
             // Otherwise, get all the recorders from the ResultsProcessorManager, combine them with the ones in the builder,
             if (resultsProcessorService == null) {
@@ -1739,9 +1435,7 @@ public class GestaltBuilder {
             logger.log(WARNING, "No Core ResultProcessors added, Gestalt may not behave as expected");
             return;
         }
-
         coreResultProcessors.forEach(it -> it.applyConfig(gestaltConfig));
-
         // if the ResultsProcessorManager does not exist, create it.
         // Otherwise, get all the recorders from the ResultsProcessorManager, combine them with the ones in the builder,
         if (resultsProcessorService == null) {
@@ -1759,7 +1453,6 @@ public class GestaltBuilder {
         }
         resultProcessors = resultProcessors.stream().filter(Objects::nonNull).collect(Collectors.toList());
         resultProcessors.forEach(it -> it.applyConfig(gestaltConfig));
-
         // if the ResultsProcessorManager does not exist, create it.
         // Otherwise, get all the recorders from the ResultsProcessorManager, combine them with the ones in the builder,
         if (resultsProcessorService == null) {
@@ -1775,12 +1468,9 @@ public class GestaltBuilder {
             logger.log(TRACE, "No configSourceFactories provided, using defaults");
             addDefaultConfigSourceFactory();
         }
-        ConfigNodeFactoryConfig configNodeFactoryConfig =
-            new ConfigNodeFactoryConfig(configLoaderService, configNodeService, sentenceLexer, gestaltConfig);
-
+        ConfigNodeFactoryConfig configNodeFactoryConfig = new ConfigNodeFactoryConfig(configLoaderService, configNodeService, sentenceLexer, gestaltConfig);
         configSourceFactories = configSourceFactories.stream().filter(Objects::nonNull).collect(Collectors.toList());
         configSourceFactories.forEach(it -> it.applyConfig(configNodeFactoryConfig));
-
         // if the ConfigSourceFactoryManager does not exist, create it.
         // Otherwise, get all the factories from the ConfigSourceFactoryManager, combine them with the ones in the builder,
         if (configNodeFactoryService == null) {
@@ -1798,7 +1488,6 @@ public class GestaltBuilder {
         }
         observationRecorders = observationRecorders.stream().filter(Objects::nonNull).collect(Collectors.toList());
         observationRecorders.forEach(it -> it.applyConfig(gestaltConfig));
-
         // if the ObservationManager does not exist, create it.
         // Otherwise, get all the recorders from the ObservationManager, combine them with the ones in the builder,
         if (observationService == null) {
@@ -1826,7 +1515,6 @@ public class GestaltBuilder {
         }
         decoders = decoders.stream().filter(Objects::nonNull).collect(Collectors.toList());
         decoders.forEach(it -> it.applyConfig(gestaltConfig));
-
         // if the decoderService does not exist, create it.
         // Otherwise get all the decoders from the decoderService, combine them with the ones in the builder,
         // and update the decoderService
@@ -1858,80 +1546,30 @@ public class GestaltBuilder {
 
     private GestaltConfig rebuildConfig() {
         GestaltConfig newConfig = new GestaltConfig();
-
-        newConfig.setTreatWarningsAsErrors(Objects.requireNonNullElseGet(treatWarningsAsErrors,
-            () -> gestaltConfig.isTreatWarningsAsErrors()));
-
-        newConfig.setTreatMissingArrayIndexAsError(Objects.requireNonNullElseGet(treatMissingArrayIndexAsError,
-            () -> gestaltConfig.isTreatMissingArrayIndexAsError()));
-
-        newConfig.setTreatMissingValuesAsErrors(Objects.requireNonNullElseGet(treatMissingValuesAsErrors,
-            () -> gestaltConfig.isTreatMissingValuesAsErrors()));
-
-        newConfig.setTreatMissingDiscretionaryValuesAsErrors(Objects.requireNonNullElseGet(treatMissingDiscretionaryValuesAsErrors,
-            () -> gestaltConfig.isTreatMissingDiscretionaryValuesAsErrors()));
-
-        newConfig.setTreatEmptyStringAsAbsent(Objects.requireNonNullElseGet(treatEmptyStringAsAbsent,
-            () -> gestaltConfig.isTreatEmptyStringAsAbsent()));
-
-        newConfig.setLogLevelForMissingValuesWhenDefaultOrOptional(
-            Objects.requireNonNullElseGet(logLevelForMissingValuesWhenDefaultOrOptional,
-                () -> gestaltConfig.getLogLevelForMissingValuesWhenDefaultOrOptional()));
-
-        newConfig.setDateDecoderFormat(Objects.requireNonNullElseGet(dateDecoderFormat,
-            () -> gestaltConfig.getDateDecoderFormat()));
-
-        newConfig.setLocalDateTimeFormat(Objects.requireNonNullElseGet(localDateTimeFormat,
-            () -> gestaltConfig.getLocalDateTimeFormat()));
-
-        newConfig.setLocalDateFormat(Objects.requireNonNullElseGet(localDateFormat,
-            () -> gestaltConfig.getLocalDateFormat()));
-
-        newConfig.setSubstitutionOpeningToken(Objects.requireNonNullElseGet(substitutionOpeningToken,
-            () -> gestaltConfig.getSubstitutionOpeningToken()));
-
-        newConfig.setSubstitutionClosingToken(Objects.requireNonNullElseGet(substitutionClosingToken,
-            () -> gestaltConfig.getSubstitutionClosingToken()));
-
-        newConfig.setRunTimeSubstitutionOpeningToken(Objects.requireNonNullElseGet(runTimeSubstitutionOpeningToken,
-            () -> gestaltConfig.getRunTimeSubstitutionOpeningToken()));
-
-        newConfig.setRunTimeSubstitutionClosingToken(Objects.requireNonNullElseGet(runTimeSubstitutionClosingToken,
-            () -> gestaltConfig.getRunTimeSubstitutionClosingToken()));
-
-        newConfig.setAnnotationOpeningToken(Objects.requireNonNullElseGet(annotationOpeningToken,
-            () -> gestaltConfig.getAnnotationOpeningToken()));
-
-        newConfig.setAnnotationClosingToken(Objects.requireNonNullElseGet(annotationClosingToken,
-            () -> gestaltConfig.getAnnotationClosingToken()));
-
-        newConfig.setAnnotationTrimWhiteSpace(Objects.requireNonNullElseGet(annotationTrimWhiteSpace,
-            () -> gestaltConfig.getAnnotationTrimWhiteSpace()));
-
-        newConfig.setAnnotationRegex(Objects.requireNonNullElseGet(annotationRegex,
-            () -> gestaltConfig.getAnnotationRegex()));
-
-        newConfig.setMaxSubstitutionNestedDepth(Objects.requireNonNullElseGet(maxSubstitutionNestedDepth,
-            () -> gestaltConfig.getMaxSubstitutionNestedDepth()));
-
-        newConfig.setSubstitutionRegex(Objects.requireNonNullElseGet(substitutionRegex,
-            () -> gestaltConfig.getSubstitutionRegex()));
-
-        newConfig.setProxyDecoderMode(Objects.requireNonNullElseGet(proxyDecoderMode,
-            () -> gestaltConfig.getProxyDecoderMode()));
-
-        newConfig.setObservationsEnabled(Objects.requireNonNullElseGet(observationsEnabled,
-            () -> gestaltConfig.isObservationsEnabled()));
-
-        newConfig.setSentenceLexer(Objects.requireNonNullElseGet(sentenceLexer,
-            () -> gestaltConfig.getSentenceLexer()));
-
-        newConfig.setNodeIncludeKeyword(Objects.requireNonNullElseGet(nodeIncludeKeyword,
-            () -> gestaltConfig.getNodeIncludeKeyword()));
-
-        newConfig.setNodeNestedIncludeLimit(Objects.requireNonNullElseGet(nodeNestedIncludeLimit,
-            () -> gestaltConfig.getNodeNestedIncludeLimit()));
-
+        newConfig.setTreatWarningsAsErrors(Objects.requireNonNullElseGet(treatWarningsAsErrors, () -> gestaltConfig.isTreatWarningsAsErrors()));
+        newConfig.setTreatMissingArrayIndexAsError(Objects.requireNonNullElseGet(treatMissingArrayIndexAsError, () -> gestaltConfig.isTreatMissingArrayIndexAsError()));
+        newConfig.setTreatMissingValuesAsErrors(Objects.requireNonNullElseGet(treatMissingValuesAsErrors, () -> gestaltConfig.isTreatMissingValuesAsErrors()));
+        newConfig.setTreatMissingDiscretionaryValuesAsErrors(Objects.requireNonNullElseGet(treatMissingDiscretionaryValuesAsErrors, () -> gestaltConfig.isTreatMissingDiscretionaryValuesAsErrors()));
+        newConfig.setTreatEmptyStringAsAbsent(Objects.requireNonNullElseGet(treatEmptyStringAsAbsent, () -> gestaltConfig.isTreatEmptyStringAsAbsent()));
+        newConfig.setLogLevelForMissingValuesWhenDefaultOrOptional(Objects.requireNonNullElseGet(logLevelForMissingValuesWhenDefaultOrOptional, () -> gestaltConfig.getLogLevelForMissingValuesWhenDefaultOrOptional()));
+        newConfig.setDateDecoderFormat(Objects.requireNonNullElseGet(dateDecoderFormat, () -> gestaltConfig.getDateDecoderFormat()));
+        newConfig.setLocalDateTimeFormat(Objects.requireNonNullElseGet(localDateTimeFormat, () -> gestaltConfig.getLocalDateTimeFormat()));
+        newConfig.setLocalDateFormat(Objects.requireNonNullElseGet(localDateFormat, () -> gestaltConfig.getLocalDateFormat()));
+        newConfig.setSubstitutionOpeningToken(Objects.requireNonNullElseGet(substitutionOpeningToken, () -> gestaltConfig.getSubstitutionOpeningToken()));
+        newConfig.setSubstitutionClosingToken(Objects.requireNonNullElseGet(substitutionClosingToken, () -> gestaltConfig.getSubstitutionClosingToken()));
+        newConfig.setRunTimeSubstitutionOpeningToken(Objects.requireNonNullElseGet(runTimeSubstitutionOpeningToken, () -> gestaltConfig.getRunTimeSubstitutionOpeningToken()));
+        newConfig.setRunTimeSubstitutionClosingToken(Objects.requireNonNullElseGet(runTimeSubstitutionClosingToken, () -> gestaltConfig.getRunTimeSubstitutionClosingToken()));
+        newConfig.setAnnotationOpeningToken(Objects.requireNonNullElseGet(annotationOpeningToken, () -> gestaltConfig.getAnnotationOpeningToken()));
+        newConfig.setAnnotationClosingToken(Objects.requireNonNullElseGet(annotationClosingToken, () -> gestaltConfig.getAnnotationClosingToken()));
+        newConfig.setAnnotationTrimWhiteSpace(Objects.requireNonNullElseGet(annotationTrimWhiteSpace, () -> gestaltConfig.getAnnotationTrimWhiteSpace()));
+        newConfig.setAnnotationRegex(Objects.requireNonNullElseGet(annotationRegex, () -> gestaltConfig.getAnnotationRegex()));
+        newConfig.setMaxSubstitutionNestedDepth(Objects.requireNonNullElseGet(maxSubstitutionNestedDepth, () -> gestaltConfig.getMaxSubstitutionNestedDepth()));
+        newConfig.setSubstitutionRegex(Objects.requireNonNullElseGet(substitutionRegex, () -> gestaltConfig.getSubstitutionRegex()));
+        newConfig.setProxyDecoderMode(Objects.requireNonNullElseGet(proxyDecoderMode, () -> gestaltConfig.getProxyDecoderMode()));
+        newConfig.setObservationsEnabled(Objects.requireNonNullElseGet(observationsEnabled, () -> gestaltConfig.isObservationsEnabled()));
+        newConfig.setSentenceLexer(Objects.requireNonNullElseGet(sentenceLexer, () -> gestaltConfig.getSentenceLexer()));
+        newConfig.setNodeIncludeKeyword(Objects.requireNonNullElseGet(nodeIncludeKeyword, () -> gestaltConfig.getNodeIncludeKeyword()));
+        newConfig.setNodeNestedIncludeLimit(Objects.requireNonNullElseGet(nodeNestedIncludeLimit, () -> gestaltConfig.getNodeNestedIncludeLimit()));
         return newConfig;
     }
 }

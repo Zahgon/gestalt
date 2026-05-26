@@ -5,7 +5,6 @@ import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -32,8 +31,7 @@ public final class ResultsProcessorManager implements ResultsProcessorService {
      */
     @Override
     public void addResultProcessors(List<ResultProcessor> resultProcessorSet) {
-        this.resultProcessors.addAll(resultProcessorSet);
-        this.resultProcessors = orderedResultProcessors();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +45,6 @@ public final class ResultsProcessorManager implements ResultsProcessorService {
             var toValue = toAnnotation.length > 0 ? toAnnotation[0].value() : 1000;
             var fromAnnotation = from.getClass().getAnnotationsByType(ConfigPriority.class);
             var fromValue = fromAnnotation.length > 0 ? fromAnnotation[0].value() : 1000;
-
             return toValue - fromValue;
         }).collect(Collectors.toList());
     }
@@ -67,14 +64,7 @@ public final class ResultsProcessorManager implements ResultsProcessorService {
      * @throws GestaltException for any exceptions while processing the results, such as if there are errors in the result.
      */
     @Override
-    public <T> GResultOf<T> processResults(GResultOf<T> results, String path, boolean isOptional, T defaultVal,
-                                           TypeCapture<T> klass, Tags tags) throws GestaltException {
-
-        GResultOf<T> processedResults = results;
-        for (var resultProcessor : resultProcessors) {
-            processedResults = resultProcessor.processResults(processedResults, path, isOptional, defaultVal, klass, tags);
-        }
-
-        return processedResults;
+    public <T> GResultOf<T> processResults(GResultOf<T> results, String path, boolean isOptional, T defaultVal, TypeCapture<T> klass, Tags tags) throws GestaltException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

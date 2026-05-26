@@ -6,7 +6,6 @@ import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSourcePackage;
 import org.github.gestalt.config.source.EnvironmentConfigSource;
 import org.github.gestalt.config.source.MapConfigSource;
-
 import java.util.Objects;
 
 /**
@@ -15,8 +14,11 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2026.
  */
 public final class DotenvSourceBuilder extends SourceBuilder<DotenvSourceBuilder, MapConfigSource> {
+
     private Dotenv dotenv;
+
     private Dotenv.Filter filter;
+
     private String format = EnvironmentConfigSource.ENV_VARS;
 
     /**
@@ -31,7 +33,7 @@ public final class DotenvSourceBuilder extends SourceBuilder<DotenvSourceBuilder
      * @return the builder
      */
     public static DotenvSourceBuilder builder() {
-        return new DotenvSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,9 +43,7 @@ public final class DotenvSourceBuilder extends SourceBuilder<DotenvSourceBuilder
      * @return the builder
      */
     public DotenvSourceBuilder setDotenv(Dotenv dotenv) {
-        Objects.requireNonNull(dotenv, "dotenv");
-        this.dotenv = dotenv;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,9 +53,7 @@ public final class DotenvSourceBuilder extends SourceBuilder<DotenvSourceBuilder
      * @return the builder
      */
     public DotenvSourceBuilder setFilter(Dotenv.Filter filter) {
-        Objects.requireNonNull(filter, "filter");
-        this.filter = filter;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,13 +63,11 @@ public final class DotenvSourceBuilder extends SourceBuilder<DotenvSourceBuilder
      * @return the builder
      */
     public DotenvSourceBuilder setFormat(String format) {
-        Objects.requireNonNull(format, "format");
-        this.format = format;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new DotenvConfigSource(dotenv, filter, format));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,13 +25,12 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
 
     private StorageSharedKeyCredential storageSharedKeyCredential;
 
-
     AzureModuleConfig() {
     }
 
     @Override
     public String name() {
-        return "azure";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +39,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return Vault URI to use for Azure.
      */
     public String getKeyVaultUri() {
-        return keyVaultUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,9 +48,8 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @param keyVaultUri Vault URI to use for Azure.
      */
     public void setKeyVaultUri(String keyVaultUri) {
-        this.keyVaultUri = keyVaultUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * If the module config has the credentials.
@@ -59,7 +57,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return If the module config has the credentials.
      */
     public boolean hasCredential() {
-        return credential != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +66,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return TokenCredential for Azure Secrets
      */
     public TokenCredential getCredential() {
-        return credential;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +75,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @param credential TokenCredential for Azure Secrets
      */
     public void setCredential(TokenCredential credential) {
-        this.credential = credential;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +84,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return if the secretClient has been set
      */
     public boolean hasSecretsClient() {
-        return secretClient != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +93,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return SecretClient to use to communicate with Azure.
      */
     public SecretClient getSecretsClient() {
-        return secretClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +104,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @param secretsClient Set the SecretsManagerClient to use to communicate with Azure.
      */
     public void setSecretsClient(SecretClient secretsClient) {
-        this.secretClient = secretsClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +113,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return if the blobClient has been set
      */
     public boolean hasBlobClient() {
-        return blobClient != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +122,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return the Blob Client
      */
     public BlobClient getBlobClient() {
-        return blobClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +131,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @param blobClient the Blob Client.
      */
     public void setBlobClient(BlobClient blobClient) {
-        this.blobClient = blobClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +140,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return If the module has the storageSharedKeyCredential.
      */
     public boolean hasStorageSharedKeyCredential() {
-        return storageSharedKeyCredential != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +149,7 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @return the StorageSharedKeyCredential for blob storage
      */
     public StorageSharedKeyCredential getStorageSharedKeyCredential() {
-        return storageSharedKeyCredential;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,6 +158,6 @@ public final class AzureModuleConfig implements GestaltModuleConfig {
      * @param storageSharedKeyCredential the StorageSharedKeyCredential for blob storage.
      */
     public void setStorageSharedKeyCredential(StorageSharedKeyCredential storageSharedKeyCredential) {
-        this.storageSharedKeyCredential = storageSharedKeyCredential;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

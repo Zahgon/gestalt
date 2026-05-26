@@ -12,6 +12,7 @@ import org.github.gestalt.config.lexer.SentenceLexer;
 public class HoconModuleConfig implements GestaltModuleConfig {
 
     private final ConfigParseOptions configParseOptions;
+
     private final SentenceLexer lexer;
 
     /**
@@ -27,7 +28,7 @@ public class HoconModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "hocon";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +37,7 @@ public class HoconModuleConfig implements GestaltModuleConfig {
      * @return Config Parse Options
      */
     public ConfigParseOptions getConfigParseOptions() {
-        return configParseOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,6 +46,6 @@ public class HoconModuleConfig implements GestaltModuleConfig {
      * @return the SentenceLexer
      */
     public SentenceLexer getLexer() {
-        return lexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

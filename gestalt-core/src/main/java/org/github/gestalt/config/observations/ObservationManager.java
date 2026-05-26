@@ -3,7 +3,6 @@ package org.github.gestalt.config.observations;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -20,53 +19,37 @@ public final class ObservationManager implements ObservationService {
     private final Map<String, ObservationRecorder> observationRecorders;
 
     public ObservationManager(List<ObservationRecorder> recorder) {
-        this.observationRecorders = recorder
-            .stream()
-            .collect(Collectors.toMap(ObservationRecorder::recorderId, Function.identity()));
+        this.observationRecorders = recorder.stream().collect(Collectors.toMap(ObservationRecorder::recorderId, Function.identity()));
     }
 
     @Override
     public void addObservationRecorder(ObservationRecorder recorder) {
-        Objects.requireNonNull(recorder, "ObservationRecorder should not be null");
-        this.observationRecorders.put(recorder.recorderId(), recorder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addObservationRecorders(List<ObservationRecorder> recorder) {
-        Objects.requireNonNull(recorder, "ObservationRecorder should not be null");
-        recorder.forEach(it -> this.observationRecorders.put(it.recorderId(), it));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> ObservationMarker startGetConfig(String path, TypeCapture<T> klass, Tags tags, boolean isOptional) {
-        var records = observationRecorders.entrySet()
-            .stream()
-            .collect(Collectors.toMap(Map.Entry::getKey, it -> it.getValue().startGetConfig(path, klass, tags, isOptional)));
-
-        return new ObservationMarker(records);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void finalizeGetConfig(ObservationMarker markers, Tags tags) {
-        if (markers != null) {
-            observationRecorders.forEach((key, value) -> value.finalizeObservation(markers.getObservationRecord(key), tags));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ObservationMarker startObservation(String metric, Tags tags) {
-        var records = observationRecorders.entrySet()
-            .stream()
-            .collect(Collectors.toMap(Map.Entry::getKey, it -> it.getValue().startObservation(metric, tags)));
-
-        return new ObservationMarker(records);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void finalizeObservation(ObservationMarker markers, Tags tags) {
-        if (markers != null) {
-            observationRecorders.forEach((key, value) -> value.finalizeObservation(markers.getObservationRecord(key), tags));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,9 +61,8 @@ public final class ObservationManager implements ObservationService {
      */
     @Override
     public void recordObservation(String observation, double count, Tags tags) {
-        observationRecorders.forEach((key, value) -> value.recordObservation(observation, count, tags));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Record the observation for a result.
@@ -94,6 +76,6 @@ public final class ObservationManager implements ObservationService {
      */
     @Override
     public <T> void recordObservation(GResultOf<T> results, String path, TypeCapture<T> klass, Tags tags, boolean isOptional) {
-        observationRecorders.forEach((key, value) -> value.recordObservation(results, path, klass, tags, isOptional));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

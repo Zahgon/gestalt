@@ -28,27 +28,7 @@ public abstract class LeafDecoder<T> implements Decoder<T> {
      */
     @Override
     public GResultOf<T> decode(String path, Tags tags, ConfigNode node, TypeCapture<?> type, DecoderContext decoderContext) {
-        GResultOf<T> results;
-        if (node instanceof LeafNode) {
-            if (node.hasValue()) {
-                // When the value is an empty string and treatEmptyStringAsAbsent is enabled, return null to preserve field defaults.
-                // This allows POJO fields to retain their default values when the configuration contains an empty string
-                // where an empty string would otherwise override the default value.
-                // Without this, fields would always be set to empty string values instead of keeping their defaults.
-                if (((LeafNode) node).getValueInternal().map(String::isEmpty).orElse(false)
-                    && decoderContext.getGestaltConfig() != null
-                    && decoderContext.getGestaltConfig().isTreatEmptyStringAsAbsent()) {
-                    results = GResultOf.resultOf(null, Collections.emptyList());
-                } else {
-                    results = leafDecode(path, node, type, decoderContext);
-                }
-            } else {
-                results = GResultOf.errors(new ValidationError.DecodingLeafMissingValue(path, name()));
-            }
-        } else {
-            results = GResultOf.errors(new ValidationError.DecodingExpectedLeafNodeType(path, node, name()));
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +41,7 @@ public abstract class LeafDecoder<T> implements Decoder<T> {
      * @return GResultOf the current node with details of either success or failures.
      */
     protected GResultOf<T> leafDecode(String path, ConfigNode node, TypeCapture<?> type, DecoderContext decoderContext) {
-        return leafDecode(path, node, decoderContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

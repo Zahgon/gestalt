@@ -7,7 +7,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.node.LeafNode;
 import org.github.gestalt.config.node.NodeType;
 import org.github.gestalt.config.secret.rules.SecretConcealer;
-
 import javax.crypto.*;
 import javax.crypto.spec.GCMParameterSpec;
 import java.nio.charset.Charset;
@@ -28,16 +27,17 @@ public class EncryptedLeafNode extends LeafNode {
     private static final System.Logger logger = System.getLogger(EncryptedSecretConfigNodeProcessor.class.getName());
 
     public static final String ENCRYPTION_ALGORITHM = "AES/GCM/NoPadding";
+
     public static final int GCM_TAG_LENGTH = 16;
+
     public static final int GCM_IV_LENGTH = 12;
+
     private final SecretKey skey;
 
     private final byte[] encryptedData;
 
-    public EncryptedLeafNode(byte[] encryptedData, SecretKey skey, Map<String, List<MetaDataValue<?>>> metaData)
-        throws IllegalBlockSizeException, BadPaddingException {
+    public EncryptedLeafNode(byte[] encryptedData, SecretKey skey, Map<String, List<MetaDataValue<?>>> metaData) throws IllegalBlockSizeException, BadPaddingException {
         super("", metaData);
-
         this.skey = skey;
         this.encryptedData = encryptedData;
     }
@@ -50,46 +50,16 @@ public class EncryptedLeafNode extends LeafNode {
      */
     @Override
     public LeafNode duplicate(String value) {
-        try {
-            var secretKey = EncryptionUtils.generateKey(128);
-            var encryptedData = EncryptionUtils.encryptGcm(secretKey, value);
-
-            return new EncryptedLeafNode(encryptedData, secretKey, metadata);
-        } catch (NoSuchAlgorithmException | IllegalBlockSizeException | BadPaddingException | NoSuchPaddingException |
-                 InvalidAlgorithmParameterException | InvalidKeyException | ShortBufferException ex) {
-            logger.log(System.Logger.Level.ERROR, "Exception duplicating EncryptedLeafNode with error " + ex.getMessage() +
-                " returning normal leaf");
-
-            return new LeafNode(value, metadata);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String decryptGcm(SecretKey skey, byte[] ciphertext)
-        throws BadPaddingException, IllegalBlockSizeException /* these indicate corrupt or malicious ciphertext */
-        /* Note that AEADBadTagException may be thrown in GCM mode; this is a subclass of BadPaddingException */ {
-        /* Precond: skey is valid and GCM mode is available in the JRE;
-         * otherwise IllegalStateException will be thrown. */
-        try {
-            Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-            byte[] initVector = Arrays.copyOfRange(ciphertext, 0, GCM_IV_LENGTH);
-            GCMParameterSpec spec = new GCMParameterSpec(GCM_TAG_LENGTH * Byte.SIZE, initVector);
-            cipher.init(Cipher.DECRYPT_MODE, skey, spec);
-            byte[] plaintext = cipher.doFinal(ciphertext, GCM_IV_LENGTH, ciphertext.length - GCM_IV_LENGTH);
-            return new String(plaintext, Charset.defaultCharset());
-        } catch (NoSuchPaddingException | InvalidAlgorithmParameterException |
-                 InvalidKeyException | NoSuchAlgorithmException e) {
-            /* None of these exceptions should be possible if precond is met. */
-            throw new IllegalStateException(e.toString());
-        }
+    public static String decryptGcm(SecretKey skey, byte[] ciphertext) throws BadPaddingException, IllegalBlockSizeException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getValue() {
-        try {
-            return Optional.of(decryptGcm(skey, encryptedData));
-        } catch (IllegalBlockSizeException | BadPaddingException e) {
-            return Optional.empty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,62 +69,46 @@ public class EncryptedLeafNode extends LeafNode {
      */
     @Override
     public Optional<String> getValueInternal() {
-        return getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NodeType getNodeType() {
-        return NodeType.LEAF;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ConfigNode> getIndex(int index) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ConfigNode> getKey(String key) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof EncryptedLeafNode)) {
-            return false;
-        }
-        EncryptedLeafNode leafNode = (EncryptedLeafNode) o;
-        return Objects.equals(getValue(), leafNode.getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Arrays.hashCode(encryptedData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        // should not be used.
-        return printer("", null, new PathLexer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String printer(String path, SecretConcealer secretConcealer, SentenceLexer lexer) {
-        String nodeValue = "secret";
-
-        if (secretConcealer != null) {
-            nodeValue = secretConcealer.concealSecret(path, nodeValue, metadata);
-        }
-
-        return "EncryptedLeafNode{" +
-            "value='" + nodeValue + '\'' +
-            "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

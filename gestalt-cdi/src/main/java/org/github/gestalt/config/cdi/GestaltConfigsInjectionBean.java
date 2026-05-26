@@ -7,18 +7,18 @@ import jakarta.enterprise.inject.spi.InjectionPoint;
 import jakarta.enterprise.util.AnnotationLiteral;
 import org.github.gestalt.config.Gestalt;
 import org.github.gestalt.config.exceptions.GestaltException;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.Set;
 
-
 /**
  * Based on <a href="https://github.com/smallrye/smallrye-config/tree/3.1.1/cdi">...</a>.
  */
 public final class GestaltConfigsInjectionBean<T> implements Bean<T> {
+
     private final ConfigClassWithPrefix configClassWithPrefix;
+
     private final Set<Annotation> qualifiers;
 
     GestaltConfigsInjectionBean(final ConfigClassWithPrefix configClassWithPrefix) {
@@ -26,80 +26,63 @@ public final class GestaltConfigsInjectionBean<T> implements Bean<T> {
         this.qualifiers = Collections.singleton(InjectConfigs.Literal.of(configClassWithPrefix.getPrefix()));
     }
 
-
     @Override
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     public Class<T> getBeanClass() {
-        return (Class<T>) configClassWithPrefix.getKlass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<InjectionPoint> getInjectionPoints() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T create(final CreationalContext<T> creationalContext) {
-        String prefix = configClassWithPrefix.getPrefix();
-        if (prefix.isBlank()) {
-            prefix = configClassWithPrefix.getKlass().getAnnotation(InjectConfigs.class).prefix();
-            if (prefix.isBlank()) {
-                prefix = "";
-            }
-        }
-
-        Gestalt config = GestaltConfigProvider.getGestaltConfig();
-        try {
-            return config.getConfig(prefix, getBeanClass());
-        } catch (GestaltException e) {
-            throw new GestaltConfigException("unable to retrieve config for " + prefix, prefix, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy(final T instance, final CreationalContext<T> creationalContext) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Type> getTypes() {
-        return Collections.singleton(configClassWithPrefix.getKlass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Annotation> getQualifiers() {
-        return qualifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Annotation> getScope() {
-        return Dependent.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return this.getClass().getSimpleName() + "_" +
-            configClassWithPrefix.getKlass().getName() + "_" +
-            configClassWithPrefix.getPrefix();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Class<? extends Annotation>> getStereotypes() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAlternative() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @SuppressWarnings("UnusedNestedClass")
     private static final class InjectConfigsLiteral extends AnnotationLiteral<InjectConfigs> implements InjectConfigs {
 
         @Override
         public String prefix() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

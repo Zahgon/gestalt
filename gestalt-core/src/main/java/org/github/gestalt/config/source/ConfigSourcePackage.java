@@ -2,7 +2,6 @@ package org.github.gestalt.config.source;
 
 import org.github.gestalt.config.reload.ConfigReloadStrategy;
 import org.github.gestalt.config.tag.Tags;
-
 import java.util.List;
 import java.util.Objects;
 
@@ -12,7 +11,9 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public class ConfigSourcePackage {
+
     private final ConfigSource configSource;
+
     private final List<ConfigReloadStrategy> configReloadStrategies;
 
     private final Tags tags;
@@ -36,7 +37,7 @@ public class ConfigSourcePackage {
      * @return the config source
      */
     public ConfigSource getConfigSource() {
-        return configSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +46,7 @@ public class ConfigSourcePackage {
      * @return the configReloadStrategies
      */
     public List<ConfigReloadStrategy> getConfigReloadStrategies() {
-        return configReloadStrategies;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,26 +55,16 @@ public class ConfigSourcePackage {
      * @return the tags associated with the config source
      */
     public Tags getTags() {
-
-        // remove this once we remove the tags from the config source.
-        return tags.and(configSource.getTags());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof ConfigSourcePackage)) {
-            return false;
-        }
-
-        ConfigSourcePackage that = (ConfigSourcePackage) o;
-        return Objects.equals(configSource, that.configSource) && Objects.equals(configReloadStrategies, that.configReloadStrategies);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(configSource, configReloadStrategies);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,13 +16,16 @@ public final class MicrometerModuleConfigBuilder {
     private MeterRegistry meterRegistry = new SimpleMeterRegistry();
 
     private Boolean includePath = false;
+
     private Boolean includeClass = false;
+
     private Boolean includeOptional = false;
+
     private Boolean includeTags = false;
+
     private String prefix = "gestalt";
 
     private MicrometerModuleConfigBuilder() {
-
     }
 
     /**
@@ -31,7 +34,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return a builder to create the micrometer config.
      */
     public static MicrometerModuleConfigBuilder builder() {
-        return new MicrometerModuleConfigBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +43,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return the custom micrometer meter registry.
      */
     public MeterRegistry getMeterRegistry() {
-        return meterRegistry;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,8 +53,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return the builder.
      */
     public MicrometerModuleConfigBuilder setMeterRegistry(MeterRegistry meterRegistry) {
-        this.meterRegistry = meterRegistry;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,8 +62,8 @@ public final class MicrometerModuleConfigBuilder {
      *
      * @return if we should be including the path as a micrometer tag.
      */
-    public Boolean getIncludePath() {  // NOPMD
-        return includePath;
+    public Boolean getIncludePath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,8 +74,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return the builder
      */
     public MicrometerModuleConfigBuilder setIncludePath(Boolean includePath) {
-        this.includePath = includePath;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,8 +83,8 @@ public final class MicrometerModuleConfigBuilder {
      *
      * @return if we should be including the class as a micrometer tag.
      */
-    public Boolean getIncludeClass() { // NOPMD
-        return includeClass;
+    public Boolean getIncludeClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,8 +95,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return the builder
      */
     public MicrometerModuleConfigBuilder setIncludeClass(Boolean includeClass) {
-        this.includeClass = includeClass;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,8 +104,8 @@ public final class MicrometerModuleConfigBuilder {
      *
      * @return if we should be including if the configuration was optional
      */
-    public Boolean getIncludeOptional() { // NOPMD
-        return includeOptional;
+    public Boolean getIncludeOptional() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,8 +116,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return  the builder
      */
     public MicrometerModuleConfigBuilder setIncludeOptional(Boolean includeOptional) {
-        this.includeOptional = includeOptional;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,8 +124,8 @@ public final class MicrometerModuleConfigBuilder {
      *
      * @return if we should be including any tags provided when getting a config as a micrometer tag.
      */
-    public Boolean getIncludeTags() { // NOPMD
-        return includeTags;
+    public Boolean getIncludeTags() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,8 +135,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return the builder
      */
     public MicrometerModuleConfigBuilder setIncludeTags(Boolean includeTags) {
-        this.includeTags = includeTags;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +144,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return The prefix added to the micrometer metrics
      */
     public String getPrefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,8 +154,7 @@ public final class MicrometerModuleConfigBuilder {
      * @return The builder
      */
     public MicrometerModuleConfigBuilder setPrefix(String prefix) {
-        this.prefix = prefix;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,6 +164,6 @@ public final class MicrometerModuleConfigBuilder {
      * @return the micrometer configuration.
      */
     public MicrometerModuleConfig build() {
-        return new MicrometerModuleConfig(meterRegistry, includePath, includeClass, includeOptional, includeTags, prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

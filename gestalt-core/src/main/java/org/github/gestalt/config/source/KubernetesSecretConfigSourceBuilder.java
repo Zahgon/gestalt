@@ -2,7 +2,6 @@ package org.github.gestalt.config.source;
 
 import org.github.gestalt.config.builder.SourceBuilder;
 import org.github.gestalt.config.exceptions.GestaltException;
-
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Objects;
@@ -17,8 +16,7 @@ import java.util.Objects;
  *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
-public final class KubernetesSecretConfigSourceBuilder
-    extends SourceBuilder<KubernetesSecretConfigSourceBuilder, KubernetesSecretConfigSource> {
+public final class KubernetesSecretConfigSourceBuilder extends SourceBuilder<KubernetesSecretConfigSourceBuilder, KubernetesSecretConfigSource> {
 
     private Path path;
 
@@ -26,7 +24,6 @@ public final class KubernetesSecretConfigSourceBuilder
      * private constructor, use the builder method.
      */
     private KubernetesSecretConfigSourceBuilder() {
-
     }
 
     /**
@@ -35,7 +32,7 @@ public final class KubernetesSecretConfigSourceBuilder
      * @return the builder
      */
     public static KubernetesSecretConfigSourceBuilder builder() {
-        return new KubernetesSecretConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +41,7 @@ public final class KubernetesSecretConfigSourceBuilder
      * @return the folder to watch for the Kubernetes secrets.
      */
     public Path getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,9 +51,7 @@ public final class KubernetesSecretConfigSourceBuilder
      * @return the builder
      */
     public KubernetesSecretConfigSourceBuilder setPath(Path path) {
-        Objects.requireNonNull(path, "path must not be null when building a Kubernetes Secret config source");
-        this.path = path;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +60,7 @@ public final class KubernetesSecretConfigSourceBuilder
      * @return the folder to watch for the Kubernetes secrets.
      */
     public File getFile() {
-        return path.toFile();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,13 +70,11 @@ public final class KubernetesSecretConfigSourceBuilder
      * @return the builder
      */
     public KubernetesSecretConfigSourceBuilder setFile(File file) {
-        Objects.requireNonNull(file, "file must not be null when building a Kubernetes Secret config source");
-        this.path = file.toPath();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new KubernetesSecretConfigSource(path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

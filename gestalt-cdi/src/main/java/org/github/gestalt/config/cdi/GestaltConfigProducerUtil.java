@@ -1,6 +1,5 @@
 package org.github.gestalt.config.cdi;
 
-
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.inject.spi.AnnotatedMember;
 import jakarta.enterprise.inject.spi.AnnotatedType;
@@ -11,7 +10,6 @@ import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;
@@ -27,7 +25,7 @@ import java.util.Optional;
  * @author <a href="https://github.com/guhilling">Gunnar Hilling</a>
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025. (c) 2024.
  */
-@SuppressWarnings({"StringSplitter", "TypeParameterUnusedInFormals"})
+@SuppressWarnings({ "StringSplitter", "TypeParameterUnusedInFormals" })
 public final class GestaltConfigProducerUtil {
 
     private GestaltConfigProducerUtil() {
@@ -42,7 +40,7 @@ public final class GestaltConfigProducerUtil {
      * @return the converted configuration value.
      */
     public static <T> T getValue(InjectionPoint injectionPoint, Gestalt config) {
-        return getValue(getName(injectionPoint), getType(injectionPoint), getDefaultValue(injectionPoint), config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,30 +55,7 @@ public final class GestaltConfigProducerUtil {
      */
     @SuppressWarnings("unchecked")
     public static <T> T getValue(String name, Type type, String defaultValue, Gestalt config) {
-        try {
-            if (defaultValue == null || defaultValue.isEmpty()) {
-                return config.getConfig(name, TypeCapture.of(type));
-            } else {
-                Optional<T> optionalValue = config.getConfigOptional(name, TypeCapture.of(type));
-
-                if (optionalValue.isPresent()) {
-                    return optionalValue.get();
-                }
-
-                GResultOf<T> result = config.getDecoderService()
-                    .decodeNode(name, Tags.of(), defaultValue, TypeCapture.of(type), config.getDecoderContext());
-
-                if (result.hasResults()) {
-                    return result.results();
-                } else {
-                    throw new GestaltConfigException("Unable to find value for " + name +
-                        ", failed to get default value " + defaultValue, name);
-                }
-            }
-
-        } catch (GestaltException e) {
-            throw new GestaltConfigException("Exception getting configuration for " + name + " type " + type, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +67,7 @@ public final class GestaltConfigProducerUtil {
      * @return the converted configuration value.
      */
     public static <T> Optional<T> getOptionalValue(InjectionPoint injectionPoint, Gestalt config) {
-        return getOptionalValue(getName(injectionPoint), getType(injectionPoint), getDefaultValue(injectionPoint), config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,8 +82,7 @@ public final class GestaltConfigProducerUtil {
      */
     @SuppressWarnings("unchecked")
     public static <T> Optional<T> getOptionalValue(String name, Type type, String defaultValue, Gestalt config) {
-        TypeCapture<Optional<T>> typeCapture = TypeCapture.of(type);
-        return config.getConfigOptional(name, (TypeCapture<T>) typeCapture.getFirstParameterType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,7 +94,7 @@ public final class GestaltConfigProducerUtil {
      * @return the converted configuration value.
      */
     public static <T> T getSupplierValue(InjectionPoint injectionPoint, Gestalt config) {
-        return getSupplierValue(getName(injectionPoint), getType(injectionPoint), getDefaultValue(injectionPoint), config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,12 +109,7 @@ public final class GestaltConfigProducerUtil {
      */
     @SuppressWarnings("unchecked")
     public static <T> T getSupplierValue(String name, Type type, String defaultValue, Gestalt config) {
-        TypeCapture<T> typeCapture = TypeCapture.of(type);
-        try {
-            return config.getConfig(name, (TypeCapture<T>) typeCapture.getFirstParameterType());
-        } catch (GestaltException e) {
-            throw new GestaltConfigException("Exception getting supplier value for " + name + " type " + type, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Type getType(InjectionPoint injectionPoint) {
@@ -201,24 +170,6 @@ public final class GestaltConfigProducerUtil {
     }
 
     static String getConfigKey(InjectionPoint ip, InjectConfig configProperty) {
-        String key = configProperty.path();
-        if (!key.isBlank()) {
-            return key;
-        }
-        if (ip.getAnnotated() instanceof AnnotatedMember) {
-            AnnotatedMember<?> member = (AnnotatedMember<?>) ip.getAnnotated();
-            AnnotatedType<?> declaringType = member.getDeclaringType();
-            if (declaringType != null) {
-                String[] parts = declaringType.getJavaClass().getCanonicalName().split("\\.");
-                StringBuilder sb = new StringBuilder(parts[0]);
-                for (int i = 1; i < parts.length; i++) {
-                    sb.append('.').append(parts[i]);
-                }
-                sb.append('.').append(member.getJavaMember().getName());
-                return sb.toString();
-            }
-        }
-        throw new GestaltConfigException("No Configuration Property Name");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

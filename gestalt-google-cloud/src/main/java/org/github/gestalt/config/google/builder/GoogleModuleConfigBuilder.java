@@ -10,11 +10,12 @@ import org.github.gestalt.config.google.config.GoogleModuleConfig;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class GoogleModuleConfigBuilder {
+
     private String projectId;
+
     private Storage storage;
 
     private GoogleModuleConfigBuilder() {
-
     }
 
     /**
@@ -23,7 +24,7 @@ public final class GoogleModuleConfigBuilder {
      * @return a builder to create the Google config.
      */
     public static GoogleModuleConfigBuilder builder() {
-        return new GoogleModuleConfigBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -32,7 +33,7 @@ public final class GoogleModuleConfigBuilder {
      * @return project Id to use for Google
      */
     public String getProjectId() {
-        return projectId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,8 +43,7 @@ public final class GoogleModuleConfigBuilder {
      * @return the builder
      */
     public GoogleModuleConfigBuilder setProjectId(String projectId) {
-        this.projectId = projectId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +52,7 @@ public final class GoogleModuleConfigBuilder {
      * @return the storage client.
      */
     public Storage getStorage() {
-        return storage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,11 +62,10 @@ public final class GoogleModuleConfigBuilder {
      * @return the builder
      */
     public GoogleModuleConfigBuilder setStorage(Storage storage) {
-        this.storage = storage;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GoogleModuleConfig build() {
-        return new GoogleModuleConfig(projectId, storage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

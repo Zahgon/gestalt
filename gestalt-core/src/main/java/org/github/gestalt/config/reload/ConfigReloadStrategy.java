@@ -3,7 +3,6 @@ package org.github.gestalt.config.reload;
 import org.github.gestalt.config.exceptions.GestaltConfigurationException;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSourcePackage;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +13,8 @@ import java.util.List;
  *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
-public abstract class ConfigReloadStrategy {    ///NOPMD
+public abstract class ///NOPMD
+ConfigReloadStrategy {
 
     private static final System.Logger logger = System.getLogger(ConfigReloadStrategy.class.getName());
 
@@ -35,7 +35,6 @@ public abstract class ConfigReloadStrategy {    ///NOPMD
      * Protected constructor for the ConfigReloadStrategy. So end users cant create this class, only inherit it.
      */
     protected ConfigReloadStrategy() {
-
     }
 
     /**
@@ -53,7 +52,7 @@ public abstract class ConfigReloadStrategy {    ///NOPMD
      * @return the source this reload strategy should apply to.
      */
     public ConfigSourcePackage getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +65,7 @@ public abstract class ConfigReloadStrategy {    ///NOPMD
      * @throws GestaltConfigurationException if there are any errors applying the source
      */
     public void setSource(ConfigSourcePackage source) throws GestaltConfigurationException {
-        this.source = source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +74,7 @@ public abstract class ConfigReloadStrategy {    ///NOPMD
      * @param listener a config reload listener.
      */
     public void registerListener(ConfigReloadListener listener) {
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +83,7 @@ public abstract class ConfigReloadStrategy {    ///NOPMD
      * @param listener a config reload listener.
      */
     public void removeListener(ConfigReloadListener listener) {
-        listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,22 +92,6 @@ public abstract class ConfigReloadStrategy {    ///NOPMD
      * @throws GestaltException any exceptions
      */
     protected void reload() throws GestaltException {
-        List<GestaltException> exceptions = new ArrayList<>();
-        if (source == null) {
-            logger.log(System.Logger.Level.WARNING, "Attempting to reload a source but no source provided");
-            return;
-        }
-
-        for (ConfigReloadListener it : listeners) {
-            try {
-                it.reload(source);
-            } catch (GestaltException e) {
-                exceptions.add(e);
-            }
-        }
-
-        if (!exceptions.isEmpty()) {
-            throw new GestaltException(exceptions);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

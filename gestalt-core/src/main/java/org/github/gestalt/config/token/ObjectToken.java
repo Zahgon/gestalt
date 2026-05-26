@@ -8,6 +8,7 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ObjectToken extends Token {
+
     private final String name;
 
     /**
@@ -25,23 +26,16 @@ public final class ObjectToken extends Token {
      * @return the name of the Object Token
      */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof ObjectToken)) {
-            return false;
-        }
-        ObjectToken that = (ObjectToken) o;
-        return Objects.equals(name, that.name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

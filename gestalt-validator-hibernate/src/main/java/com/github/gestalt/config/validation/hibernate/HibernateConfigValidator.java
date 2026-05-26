@@ -11,7 +11,6 @@ import org.github.gestalt.config.processor.result.validation.ConfigValidator;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -34,36 +33,18 @@ public final class HibernateConfigValidator implements ConfigValidator {
 
     @Override
     public void applyConfig(GestaltConfig config) {
-        HibernateModuleConfig moduleConfig = config.getModuleConfig(HibernateModuleConfig.class);
-        if (moduleConfig == null) {
-            logger.log(System.Logger.Level.WARNING, "Hibernate Validator will be set to the defaults and use a " +
-                "Validation.buildDefaultValidatorFactory() to build a Validator, please register a HibernateModuleConfig with " +
-                "gestalt builder to customize the validation.");
-
-            ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
-            validator = factory.getValidator();
-        } else {
-
-            validator = moduleConfig.getValidator();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> GResultOf<T> validator(T obj, String path, TypeCapture<T> klass, Tags tags) {
-        Set<ConstraintViolation<T>> constraintViolations = validator.validate(obj);
-
-        if (constraintViolations.isEmpty()) {
-            return GResultOf.result(obj);
-        } else {
-            return GResultOf.errors(constraintViolations.stream()
-                .map(ConstraintViolation::getMessage)
-                .map(it -> new HibernateValidatorError(path, it))
-                .collect(Collectors.toList()));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class HibernateValidatorError extends ValidationError {
+
         private final String path;
+
         private final String error;
 
         public HibernateValidatorError(String path, String error) {
@@ -74,7 +55,7 @@ public final class HibernateConfigValidator implements ConfigValidator {
 
         @Override
         public String description() {
-            return "Hibernate Validator, on path: " + path + ", error: " + error;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

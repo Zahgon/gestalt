@@ -3,7 +3,6 @@ package org.github.gestalt.config.security.temporary;
 import org.github.gestalt.config.secret.rules.RegexSecretChecker;
 import org.github.gestalt.config.secret.rules.SecretChecker;
 import org.github.gestalt.config.utils.Pair;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -18,6 +17,7 @@ import java.util.Set;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class TemporarySecretModuleBuilder {
+
     private List<Pair<SecretChecker, Integer>> secretCounts = new ArrayList<>();
 
     private TemporarySecretModuleBuilder() {
@@ -29,7 +29,7 @@ public final class TemporarySecretModuleBuilder {
      * @return new builder
      */
     public static TemporarySecretModuleBuilder builder() {
-        return new TemporarySecretModuleBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,10 +42,7 @@ public final class TemporarySecretModuleBuilder {
      * @return the builder
      */
     public TemporarySecretModuleBuilder setSecretCounts(List<Pair<SecretChecker, Integer>> secretCounts) {
-        Objects.requireNonNull(secretCounts);
-
-        this.secretCounts = secretCounts;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,8 +55,7 @@ public final class TemporarySecretModuleBuilder {
      * @return the builder
      */
     public TemporarySecretModuleBuilder addSecretCounts(List<Pair<SecretChecker, Integer>> secretCounts) {
-        this.secretCounts.addAll(secretCounts);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,8 +68,7 @@ public final class TemporarySecretModuleBuilder {
      * @return the builder
      */
     public TemporarySecretModuleBuilder addSecret(String regex) {
-        secretCounts.add(new Pair<>(new RegexSecretChecker(Set.of(regex)), 1));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,8 +82,7 @@ public final class TemporarySecretModuleBuilder {
      * @return the builder
      */
     public TemporarySecretModuleBuilder addSecretWithCount(String secretRegex, Integer accessCount) {
-        secretCounts.add(new Pair<>(new RegexSecretChecker(Set.of(secretRegex)), accessCount));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,11 +96,10 @@ public final class TemporarySecretModuleBuilder {
      * @return the builder
      */
     public TemporarySecretModuleBuilder addSecretWithCount(SecretChecker secretChecker, Integer count) {
-        secretCounts.add(new Pair<>(secretChecker, count));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TemporarySecretModule build() {
-        return new TemporarySecretModule(secretCounts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

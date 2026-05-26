@@ -12,6 +12,7 @@ import org.github.gestalt.config.lexer.SentenceLexer;
 public class YamlModuleConfig implements GestaltModuleConfig {
 
     private final ObjectMapper objectMapper;
+
     private final SentenceLexer lexer;
 
     /**
@@ -27,7 +28,7 @@ public class YamlModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "yaml";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +37,7 @@ public class YamlModuleConfig implements GestaltModuleConfig {
      * @return object mapper
      */
     public ObjectMapper getObjectMapper() {
-        return objectMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,6 +46,6 @@ public class YamlModuleConfig implements GestaltModuleConfig {
      * @return the SentenceLexer
      */
     public SentenceLexer getLexer() {
-        return lexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,7 +2,6 @@ package org.github.gestalt.config.source;
 
 import org.github.gestalt.config.builder.SourceBuilder;
 import org.github.gestalt.config.exceptions.GestaltException;
-
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Objects;
@@ -22,7 +21,6 @@ public final class FileConfigSourceBuilder extends SourceBuilder<FileConfigSourc
      * private constructor, use the builder method.
      */
     private FileConfigSourceBuilder() {
-
     }
 
     /**
@@ -31,7 +29,7 @@ public final class FileConfigSourceBuilder extends SourceBuilder<FileConfigSourc
      * @return the builder
      */
     public static FileConfigSourceBuilder builder() {
-        return new FileConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +38,7 @@ public final class FileConfigSourceBuilder extends SourceBuilder<FileConfigSourc
      * @return the path for the config source
      */
     public Path getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,9 +48,7 @@ public final class FileConfigSourceBuilder extends SourceBuilder<FileConfigSourc
      * @return the builder
      */
     public FileConfigSourceBuilder setPath(Path path) {
-        Objects.requireNonNull(path, "path must not be null when building a file config source");
-        this.path = path;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +57,7 @@ public final class FileConfigSourceBuilder extends SourceBuilder<FileConfigSourc
      * @return the file for the config source.
      */
     public File getFile() {
-        return path.toFile();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,13 +67,11 @@ public final class FileConfigSourceBuilder extends SourceBuilder<FileConfigSourc
      * @return the builder
      */
     public FileConfigSourceBuilder setFile(File file) {
-        Objects.requireNonNull(file, "file must not be null when building a file config source");
-        this.path = file.toPath();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new FileConfigSource(path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

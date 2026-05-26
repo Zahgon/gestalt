@@ -1,6 +1,5 @@
 package org.github.gestalt.config.git;
 
-
 import org.eclipse.jgit.api.CloneCommand;
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.errors.GitAPIException;
@@ -12,7 +11,6 @@ import org.github.gestalt.config.source.ConfigSource;
 import org.github.gestalt.config.source.ConfigSourcePackage;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -32,9 +30,13 @@ import java.util.stream.Stream;
 public final class GitConfigSource implements ConfigSource {
 
     private final UUID id = UUID.randomUUID();
+
     private final Path localRepoDirectory;
+
     private final String configFilePath;
+
     private final Tags tags;
+
     private Git clonedRepo;
 
     /**
@@ -49,8 +51,7 @@ public final class GitConfigSource implements ConfigSource {
      *     The easiest way is to use the apache mina-sshd SshdSessionFactoryBuilder.
      * @throws GestaltException if there is a badly configured git repo
      */
-    public GitConfigSource(String repoURI, Path localRepoDirectory, String configFilePath, String branch, CredentialsProvider credentials,
-                           SshSessionFactory sshSessionFactory) throws GestaltException {
+    public GitConfigSource(String repoURI, Path localRepoDirectory, String configFilePath, String branch, CredentialsProvider credentials, SshSessionFactory sshSessionFactory) throws GestaltException {
         this(repoURI, localRepoDirectory, configFilePath, branch, credentials, sshSessionFactory, Tags.of());
     }
 
@@ -69,8 +70,7 @@ public final class GitConfigSource implements ConfigSource {
      * @deprecated Tags should be added via the builder. Storage of the tags have been moved to {@link ConfigSourcePackage#getTags()}.
      */
     @Deprecated(since = "0.26.0", forRemoval = true)
-    public GitConfigSource(String repoURI, Path localRepoDirectory, String configFilePath, String branch, CredentialsProvider credentials,
-                           SshSessionFactory sshSessionFactory, Tags tags) throws GestaltException {
+    public GitConfigSource(String repoURI, Path localRepoDirectory, String configFilePath, String branch, CredentialsProvider credentials, SshSessionFactory sshSessionFactory, Tags tags) throws GestaltException {
         if (repoURI == null) {
             throw new GestaltException("Must provide a git repo URI");
         }
@@ -80,28 +80,20 @@ public final class GitConfigSource implements ConfigSource {
         if (configFilePath == null) {
             throw new GestaltException("Must provide a path to the configuration file");
         }
-
         this.localRepoDirectory = localRepoDirectory;
         this.configFilePath = configFilePath;
         this.tags = tags;
-
         initializeGitRepo(repoURI, localRepoDirectory, branch, credentials, sshSessionFactory);
     }
 
-    private void initializeGitRepo(String repoURI, Path localRepoDirectory, String branch, CredentialsProvider credentials,
-                                   SshSessionFactory sshSessionFactory) throws GestaltException {
+    private void initializeGitRepo(String repoURI, Path localRepoDirectory, String branch, CredentialsProvider credentials, SshSessionFactory sshSessionFactory) throws GestaltException {
         try {
             if (Files.exists(localRepoDirectory) && Files.exists(localRepoDirectory.resolve(".git"))) {
                 clonedRepo = Git.open(localRepoDirectory.toFile());
             } else {
                 deleteLocalDirectory(localRepoDirectory);
-
                 Files.createDirectories(localRepoDirectory);
-                CloneCommand builder = Git.cloneRepository()
-                                          .setURI(repoURI)
-                                          .setBranch(branch)
-                                          .setDirectory(localRepoDirectory.toFile());
-
+                CloneCommand builder = Git.cloneRepository().setURI(repoURI).setBranch(branch).setDirectory(localRepoDirectory.toFile());
                 if (credentials != null) {
                     builder.setCredentialsProvider(credentials);
                 } else if (sshSessionFactory != null) {
@@ -111,10 +103,8 @@ public final class GitConfigSource implements ConfigSource {
                         }
                     });
                 }
-
                 clonedRepo = builder.call();
             }
-
             pullLatest(credentials, sshSessionFactory);
         } catch (IOException | GitAPIException e) {
             throw new GestaltException("unable to clone git repo to local machine with error " + e.getMessage(), e);
@@ -123,9 +113,7 @@ public final class GitConfigSource implements ConfigSource {
 
     private void deleteLocalDirectory(Path dir) throws IOException {
         try (Stream<Path> pathStream = Files.walk(dir)) {
-            pathStream.sorted(Comparator.reverseOrder())
-                      .map(Path::toFile)
-                      .forEach(File::delete);
+            pathStream.sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(File::delete);
         }
     }
 
@@ -135,45 +123,32 @@ public final class GitConfigSource implements ConfigSource {
         if (sshSessionFactory != null) {
             SshSessionFactory.setInstance(sshSessionFactory);
         }
-
         clonedRepo.pull().setCredentialsProvider(credentials).call();
     }
 
     @Override
     public boolean hasStream() {
-        Path configFile = localRepoDirectory.resolve(configFilePath);
-        return Files.exists(configFile);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        Path configFile = localRepoDirectory.resolve(configFilePath);
-        if (!Files.exists(configFile)) {
-            throw new GestaltException("unable to find config file at " + configFile.toAbsolutePath());
-        }
-
-        try {
-            return Files.newInputStream(configFile);
-        } catch (IOException e) {
-            throw new GestaltException("Exception while trying to read file " + configFile.toAbsolutePath() +
-                " with error " + e.getMessage(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-        throw new GestaltException("Unsupported operation loadList on an GitConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format(configFilePath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,33 +168,26 @@ public final class GitConfigSource implements ConfigSource {
 
     @Override
     public String name() {
-        return "Git Config Source key: " + configFilePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof GitConfigSource)) {
-            return false;
-        }
-        GitConfigSource that = (GitConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -4,7 +4,6 @@ import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
 import org.github.gestalt.config.utils.SystemWrapper;
-
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -26,6 +25,7 @@ public final class SystemPropertiesConfigSource implements ConfigSource {
      * Format for the SystemPropertiesConfigSource.
      */
     public static final String SYSTEM_PROPERTIES = "systemProperties";
+
     private final UUID id = UUID.randomUUID();
 
     private final boolean failOnErrors;
@@ -78,30 +78,22 @@ public final class SystemPropertiesConfigSource implements ConfigSource {
 
     @Override
     public boolean failOnErrors() {
-        return failOnErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasStream() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        Properties properties = SystemWrapper.getProperties();
-
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        try {
-            properties.store(output, null);
-            return new ByteArrayInputStream(output.toByteArray());
-        } catch (IOException e) {
-            throw new GestaltException("Exception while converting system properties to a InputStream", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,49 +103,36 @@ public final class SystemPropertiesConfigSource implements ConfigSource {
      */
     @Override
     public List<Pair<String, String>> loadList() {
-        Properties properties = SystemWrapper.getProperties();
-
-        return properties.entrySet()
-            .stream()
-            .map(prop -> new Pair<>((String) prop.getKey(), (String) prop.getValue()))
-            .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return SYSTEM_PROPERTIES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return SYSTEM_PROPERTIES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof SystemPropertiesConfigSource)) {
-            return false;
-        }
-        SystemPropertiesConfigSource that = (SystemPropertiesConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

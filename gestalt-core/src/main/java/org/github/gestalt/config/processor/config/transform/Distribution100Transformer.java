@@ -2,7 +2,6 @@ package org.github.gestalt.config.processor.config.transform;
 
 import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -37,7 +36,6 @@ public final class Distribution100Transformer implements Transformer {
     private GResultOf<List<Threshold>> parseConfig(String path, String config) {
         String[] parts = config.split(",");
         int numDefaults = 0;
-
         List<ValidationError> errors = new ArrayList<>();
         List<Threshold> thresholds = new ArrayList<>();
         for (String part : parts) {
@@ -54,35 +52,18 @@ public final class Distribution100Transformer implements Transformer {
                 }
             }
         }
-
         thresholds.sort(Comparator.comparingInt(a -> a.limit));
-
         return GResultOf.resultOf(thresholds, errors);
     }
 
     @Override
     public String name() {
-        return "dist100";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<String> process(String path, String key, String rawValue) {
-
-        if (key == null) {
-            return GResultOf.errors(new ValidationError.InvalidStringSubstitutionPostProcess(path, key, name()));
-        }
-
-        // Parse the configuration
-        GResultOf<List<Threshold>> thresholds = parseConfig(path, key);
-        List<ValidationError> errors = new ArrayList<>(thresholds.getErrors());
-
-        int randomInt = random.nextInt(100) + 1;
-
-        GResultOf<String> outcome = determineOutcome(path, key, randomInt, thresholds.results());
-
-        // add any thresholds errors to the outcome.
-        errors.addAll(outcome.getErrors());
-        return GResultOf.resultOf(outcome.results(), errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GResultOf<String> determineOutcome(String path, String key, int number, List<Threshold> thresholds) {
@@ -91,7 +72,6 @@ public final class Distribution100Transformer implements Transformer {
                 return GResultOf.result(threshold.value);
             }
         }
-
         // should not get here because there should always be a default.
         // but added for safety
         return GResultOf.errors(new ValidationError.Dist100NoValueDetermined(path, key, number));
@@ -99,7 +79,9 @@ public final class Distribution100Transformer implements Transformer {
 
     // Helper class to store thresholds
     static class Threshold {
+
         int limit;
+
         String value;
 
         Threshold(int limit, String value) {

@@ -3,7 +3,6 @@ package org.github.gestalt.config.source;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +25,9 @@ public final class MapConfigSource implements ConfigSource {
      * Format for the MapConfigSource.
      */
     public static final String MAP_CONFIG = "mapConfig";
+
     private final Map<String, String> customConfig;
+
     private final UUID id = UUID.randomUUID();
 
     private final Tags tags;
@@ -54,20 +55,19 @@ public final class MapConfigSource implements ConfigSource {
         this.tags = tags;
     }
 
-
     @Override
     public boolean hasStream() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        throw new GestaltException("Unsupported operation load stream on an CustomConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,46 +77,36 @@ public final class MapConfigSource implements ConfigSource {
      */
     @Override
     public List<Pair<String, String>> loadList() {
-        return customConfig.entrySet()
-            .stream()
-            .map(envVar -> new Pair<>(envVar.getKey(), envVar.getValue()))
-            .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return MAP_CONFIG;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return MAP_CONFIG;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof MapConfigSource)) {
-            return false;
-        }
-        MapConfigSource that = (MapConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

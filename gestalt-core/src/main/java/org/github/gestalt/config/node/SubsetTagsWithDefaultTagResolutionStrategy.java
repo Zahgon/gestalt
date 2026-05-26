@@ -2,7 +2,6 @@ package org.github.gestalt.config.node;
 
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -24,14 +23,6 @@ public class SubsetTagsWithDefaultTagResolutionStrategy implements ConfigNodeTag
     @Override
     @SuppressWarnings("NonApiType")
     public List<GResultOf<ConfigNode>> rootsToSearch(LinkedHashMap<Tags, ConfigNode> roots, Tags tags) {
-        List<GResultOf<ConfigNode>> rootsToSearch = new ArrayList<>();
-
-        for (var entry : roots.entrySet()) {
-            if (Tags.of().equals(entry.getKey()) || entry.getKey().isSubsetOf(tags)) {
-                rootsToSearch.add(GResultOf.result(entry.getValue()));
-            }
-        }
-
-        return rootsToSearch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,7 +5,6 @@ import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.reload.CoreReloadListener;
 import org.github.gestalt.config.tag.Tags;
-
 import java.util.Optional;
 
 /**
@@ -21,10 +20,13 @@ public class ConfigContainer<T> implements CoreReloadListener {
 
     // Path used to get the config on reload.
     protected final String path;
+
     // Tags used to get the config on reload.
     protected final Tags tags;
+
     // Decoder Context hold gestalt to get the config on reload.
     protected final DecoderContext decoderContext;
+
     // Type of the Configuration value.
     protected final TypeCapture<ConfigContainer<T>> klass;
 
@@ -40,32 +42,24 @@ public class ConfigContainer<T> implements CoreReloadListener {
         this.decoderContext = decoderContext;
         this.klass = klass;
         this.value = Optional.ofNullable(value);
-
         configContainerType = (TypeCapture<T>) klass.getFirstParameterType();
-
         decoderContext.getGestalt().registerListener(this);
     }
 
     public boolean isPresent() {
-        return value.isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T orElseThrow() throws GestaltException {
-        return value.orElseThrow(() -> new GestaltException("No results for config path: " + path + ", tags: " + tags +
-            ", and class: " + klass.getName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<T> getOptional() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void reload() {
-        value = decoderContext.getGestalt().getConfigOptional(path, configContainerType, tags);
-
-        if (value.isEmpty()) {
-            logger.log(System.Logger.Level.WARNING, "On Reload, no results for config path: " + path + ", tags: " + tags +
-                ", and class: " + klass.getName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,7 +3,6 @@ package org.github.gestalt.config.node.factory;
 import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -27,31 +26,11 @@ public class ConfigNodeFactoryManager implements ConfigNodeFactoryService {
 
     @Override
     public void addConfigSourceFactories(List<ConfigNodeFactory> configSourceFactories) {
-        this.configSourceFactories.addAll(configSourceFactories);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<List<ConfigNode>> build(Map<String, String> parameters) {
-        var source = parameters.entrySet().stream()
-            .filter(entry -> SOURCE.equalsIgnoreCase(entry.getKey()))
-            .findFirst();
-
-        if (source.isEmpty()) {
-            return GResultOf.errors(new ValidationError.ConfigSourceFactoryNoSource(parameters));
-        }
-
-        String sourceName = source.get().getValue();
-        Optional<ConfigNodeFactory> factory = configSourceFactories.stream().filter(it -> it.supportsType(sourceName)).findFirst();
-
-        if (factory.isEmpty()) {
-            return GResultOf.errors(new ValidationError.ConfigSourceFactoryNotFound(sourceName));
-        }
-
-        // Build a map without the source, to pass into the factory.
-        var factoryParameters = parameters.entrySet().stream()
-            .filter(entry -> !SOURCE.equalsIgnoreCase(entry.getKey()))
-            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-
-        return factory.get().build(factoryParameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

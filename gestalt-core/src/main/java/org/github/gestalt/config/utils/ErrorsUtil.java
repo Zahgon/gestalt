@@ -3,7 +3,6 @@ package org.github.gestalt.config.utils;
 import org.github.gestalt.config.entity.GestaltConfig;
 import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.entity.ValidationLevel;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,8 +12,8 @@ import java.util.stream.Collectors;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ErrorsUtil {
-    private ErrorsUtil() {
 
+    private ErrorsUtil() {
     }
 
     /**
@@ -25,7 +24,7 @@ public final class ErrorsUtil {
      * @return string of the error
      */
     public static String buildErrorMessage(String message, List<ValidationError> errors) {
-        return message + "\n - " + buildErrorMessage(errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -35,8 +34,7 @@ public final class ErrorsUtil {
      * @return string of the error
      */
     public static String buildErrorMessage(List<ValidationError> errors) {
-        return errors.stream()
-            .map(error -> "level: " + error.level() + ", message: " + error.description()).collect(Collectors.joining("\n - "));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,11 +46,7 @@ public final class ErrorsUtil {
      * @return if we should fails on the results.
      */
     public static <T> boolean checkErrorsShouldFail(GResultOf<T> results, GestaltConfig gestaltConfig) {
-        if (results.hasErrors()) {
-            return !results.getErrors().stream().allMatch(it -> ignoreError(it, gestaltConfig)) || !results.hasResults();
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,17 +57,6 @@ public final class ErrorsUtil {
      * @return if we should fail on this error.
      */
     public static boolean ignoreError(ValidationError error, GestaltConfig gestaltConfig) {
-        if (error.level().equals(ValidationLevel.WARN) && gestaltConfig.isTreatWarningsAsErrors()) {
-            return false;
-        } else if (error instanceof ValidationError.ArrayMissingIndex && !gestaltConfig.isTreatMissingArrayIndexAsError()) {
-            return true;
-        } else if (error.hasNoResults() && !gestaltConfig.isTreatMissingValuesAsErrors()) {
-            return true;
-        } else if (error.level().equals(ValidationLevel.MISSING_OPTIONAL_VALUE) &&
-            !gestaltConfig.isTreatMissingDiscretionaryValuesAsErrors()) {
-            return true;
-        }
-
-        return error.level() == ValidationLevel.WARN || error.level() == ValidationLevel.DEBUG;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

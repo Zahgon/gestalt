@@ -6,19 +6,26 @@ package org.github.gestalt.config.lexer;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class PathLexerBuilder {
+
     private String normalizedDelimiter = ".";
+
     private String normalizedArrayOpenTag = "[";
+
     private String normalizedArrayCloseTag = "]";
+
     private String normalizedMapTag = "=";
+
     private String delimiter = ".";
+
     private SentenceNormalizer sentenceNormalizer = new LowerCaseSentenceNormalizer();
+
     private String pathPatternRegex = PathLexer.DEFAULT_EVALUATOR;
 
     private PathLexerBuilder() {
     }
 
     public static PathLexerBuilder builder() {
-        return new PathLexerBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -29,8 +36,7 @@ public final class PathLexerBuilder {
      * @return the builder
      */
     public PathLexerBuilder setNormalizedDelimiter(String normalizedDelimiter) {
-        this.normalizedDelimiter = normalizedDelimiter;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,8 +46,7 @@ public final class PathLexerBuilder {
      * @return the builder
      */
     public PathLexerBuilder setNormalizedArrayOpenTag(String normalizedArrayOpenTag) {
-        this.normalizedArrayOpenTag = normalizedArrayOpenTag;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,8 +56,7 @@ public final class PathLexerBuilder {
      * @return the builder
      */
     public PathLexerBuilder setNormalizedArrayCloseTag(String normalizedArrayCloseTag) {
-        this.normalizedArrayCloseTag = normalizedArrayCloseTag;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,8 +66,7 @@ public final class PathLexerBuilder {
      * @return the builder
      */
     public PathLexerBuilder setNormalizedMapTag(String normalizedMapTag) {
-        this.normalizedMapTag = normalizedMapTag;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,8 +76,7 @@ public final class PathLexerBuilder {
      * @return the builder
      */
     public PathLexerBuilder setDelimiter(String delimiter) {
-        this.delimiter = delimiter;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,8 +86,7 @@ public final class PathLexerBuilder {
      * @return the builder
      */
     public PathLexerBuilder setSentenceNormalizer(SentenceNormalizer sentenceNormalizer) {
-        this.sentenceNormalizer = sentenceNormalizer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,8 +99,7 @@ public final class PathLexerBuilder {
      * @return the builder
      */
     public PathLexerBuilder setPathPatternRegex(String pathPatternRegex) {
-        this.pathPatternRegex = pathPatternRegex;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +108,6 @@ public final class PathLexerBuilder {
      * @return the path lexer
      */
     public PathLexer build() {
-        return new PathLexer(normalizedDelimiter, delimiter, pathPatternRegex, sentenceNormalizer,
-            normalizedArrayOpenTag, normalizedArrayCloseTag, normalizedMapTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

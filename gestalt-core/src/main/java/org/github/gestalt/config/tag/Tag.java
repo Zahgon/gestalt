@@ -8,13 +8,14 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class Tag {
+
     private final String key;
+
     private final String value;
 
     private Tag(String key, String value) {
         Objects.requireNonNull(key);
         Objects.requireNonNull(value);
-
         this.key = key;
         this.value = value;
     }
@@ -26,9 +27,8 @@ public final class Tag {
      * @param value the value of the tag
      * @return the new tag
      */
-    public static Tag of(String key, String value) {        //NOPMD
-
-        return new Tag(key, value);
+    public static Tag of(String key, String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +38,7 @@ public final class Tag {
      * @return tags with the profile
      */
     public static Tag profile(String value) {
-        return of("profile", value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +48,7 @@ public final class Tag {
      * @return tags with the environment
      */
     public static Tag environment(String value) {
-        return of("environment", value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +57,7 @@ public final class Tag {
      * @return the key
      */
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,31 +66,21 @@ public final class Tag {
      * @return the value
      */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof Tag)) {
-            return false;
-        }
-        Tag tag = (Tag) o;
-        return key.equals(tag.key) && value.equals(tag.value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Tag{" +
-            "key='" + key + '\'' +
-            ", value='" + value + '\'' +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

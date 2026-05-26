@@ -12,7 +12,9 @@ import org.github.gestalt.config.observations.ObservationRecord;
 public final class MicrometerObservationRecord implements ObservationRecord {
 
     private final String metric;
+
     private final Tags tags;
+
     private final Timer.Sample sample;
 
     public MicrometerObservationRecord(String metric, Timer.Sample sample, Tags tags) {
@@ -23,14 +25,14 @@ public final class MicrometerObservationRecord implements ObservationRecord {
 
     @Override
     public String metric() {
-        return metric;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Timer.Sample getSample() {
-        return sample;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.github.gestalt.config.cdi;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -21,7 +20,6 @@ import jakarta.enterprise.context.Dependent;
 import jakarta.enterprise.inject.Produces;
 import jakarta.enterprise.inject.spi.InjectionPoint;
 import org.github.gestalt.config.Gestalt;
-
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
@@ -39,126 +37,111 @@ import java.util.function.Supplier;
  */
 @ApplicationScoped
 public class GestaltConfigProducer {
+
     public static boolean isClassHandledByConfigProducer(Type requiredType) {
-        return requiredType == String.class ||
-            requiredType == Boolean.class ||
-            requiredType == Boolean.TYPE ||
-            requiredType == Integer.class ||
-            requiredType == Integer.TYPE ||
-            requiredType == Long.class ||
-            requiredType == Long.TYPE ||
-            requiredType == Float.class ||
-            requiredType == Float.TYPE ||
-            requiredType == Double.class ||
-            requiredType == Double.TYPE ||
-            requiredType == Short.class ||
-            requiredType == Short.TYPE ||
-            requiredType == Byte.class ||
-            requiredType == Byte.TYPE ||
-            requiredType == Character.class ||
-            requiredType == Character.TYPE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Produces
     protected Gestalt getConfig() {
-        return GestaltConfigProvider.getGestaltConfig();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected String produceStringConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected Long getLongValue(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected Integer getIntegerValue(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected Float produceFloatConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected Double produceDoubleConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected Boolean produceBooleanConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected Short produceShortConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected Byte produceByteConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected Character produceCharacterConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected <T> Optional<T> produceOptionalConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getOptionalValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected <T> Supplier<T> produceSupplierConfigProperty(InjectionPoint ip) {
-        return () -> GestaltConfigProducerUtil.getSupplierValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected <T> Set<T> producesSetConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected <T> List<T> producesListConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dependent
     @Produces
     @InjectConfig
     protected <K, V> Map<K, V> producesMapConfigProperty(InjectionPoint ip) {
-        return GestaltConfigProducerUtil.getValue(ip, getConfig());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

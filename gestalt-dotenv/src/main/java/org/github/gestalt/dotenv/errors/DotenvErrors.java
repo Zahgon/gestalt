@@ -18,7 +18,9 @@ final public class DotenvErrors {
      * While trying to get a configuration, was unable to find a value.
      */
     public static class NoDotenvPropertyFoundPostProcess extends ValidationError {
+
         private final String path;
+
         private final String property;
 
         public NoDotenvPropertyFoundPostProcess(String path, String property) {
@@ -29,12 +31,14 @@ final public class DotenvErrors {
 
         @Override
         public String description() {
-            return "No Dotenv Property found for: " + property + ", on path: " + path + " during post process";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class DotenvNotConfiguredPostProcess extends ValidationError {
+
         private final String path;
+
         private final String property;
 
         public DotenvNotConfiguredPostProcess(String path, String property) {
@@ -45,8 +49,7 @@ final public class DotenvErrors {
 
         @Override
         public String description() {
-            return "Dotenv was not configured and added as a Gestalt Module with Gestalt.addModuleConfig for " +
-                "Property found for: " + property + ", on path: " + path + " during post process";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

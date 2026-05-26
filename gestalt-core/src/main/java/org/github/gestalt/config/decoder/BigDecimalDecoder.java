@@ -6,7 +6,6 @@ import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.StringUtils;
-
 import java.math.BigDecimal;
 
 /**
@@ -18,37 +17,21 @@ public final class BigDecimalDecoder extends LeafDecoder<BigDecimal> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "BigDecimal";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return BigDecimal.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<BigDecimal> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<BigDecimal> results;
-
-        String value = node.getValue().orElse("");
-        if (StringUtils.isReal(value)) {
-            try {
-                double doubleValue = Double.parseDouble(value);
-                BigDecimal bigDecimal = BigDecimal.valueOf(doubleValue);
-                results = GResultOf.result(bigDecimal);
-            } catch (NumberFormatException e) {
-                results = GResultOf.errors(
-                    new ValidationError.DecodingNumberFormatException(path, node, name(), decoderContext));
-            }
-        } else {
-            results = GResultOf.errors(new ValidationError.DecodingNumberParsing(path, node, name()));
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

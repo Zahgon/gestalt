@@ -27,5 +27,6 @@ public interface BaseConfigNodeProcessor {
      * @param config GestaltConfig to update the Processor
      */
     default void applyConfig(ConfigNodeProcessorConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

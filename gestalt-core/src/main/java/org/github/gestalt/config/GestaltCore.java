@@ -35,9 +35,7 @@ import org.github.gestalt.config.utils.ClassUtils;
 import org.github.gestalt.config.utils.ErrorsUtil;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.Pair;
-
 import java.util.*;
-
 import static java.lang.System.Logger.Level.DEBUG;
 import static java.lang.System.Logger.Level.WARNING;
 import static org.github.gestalt.config.utils.ErrorsUtil.checkErrorsShouldFail;
@@ -48,15 +46,23 @@ import static org.github.gestalt.config.utils.ErrorsUtil.checkErrorsShouldFail;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public class GestaltCore implements Gestalt, ConfigReloadListener {
+
     private static final System.Logger logger = System.getLogger(GestaltCore.class.getName());
 
     private final ConfigLoaderService configLoaderService;
+
     private final List<ConfigSourcePackage> sourcePackages;
+
     private final DecoderService decoderService;
+
     private final SentenceLexer sentenceLexer;
+
     private final GestaltConfig gestaltConfig;
+
     private final ConfigNodeService configNodeService;
+
     private final ConfigNodeProcessorService configNodeProcessorService;
+
     private final CoreReloadListenersContainer coreReloadListenersContainer;
 
     private final SecretConcealer secretConcealer;
@@ -90,17 +96,7 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
      * @param defaultTags             Default set of tags to apply to all calls to get a configuration where tags are not provided.
      * @param tagMergingStrategy      Strategy for how to merge tags
      */
-    public GestaltCore(ConfigLoaderService configLoaderService, List<ConfigSourcePackage> configSourcePackages,
-                       DecoderService decoderService,
-                       SentenceLexer sentenceLexer,
-                       GestaltConfig gestaltConfig,
-                       ConfigNodeService configNodeService,
-                       ConfigNodeProcessorService configNodeProcessorService,
-                       CoreReloadListenersContainer reloadStrategy,
-                       SecretConcealer secretConcealer,
-                       ObservationService observationService,
-                       ResultsProcessorService resultsProcessorService,
-                       Tags defaultTags, TagMergingStrategy tagMergingStrategy) {
+    public GestaltCore(ConfigLoaderService configLoaderService, List<ConfigSourcePackage> configSourcePackages, DecoderService decoderService, SentenceLexer sentenceLexer, GestaltConfig gestaltConfig, ConfigNodeService configNodeService, ConfigNodeProcessorService configNodeProcessorService, CoreReloadListenersContainer reloadStrategy, SecretConcealer secretConcealer, ObservationService observationService, ResultsProcessorService resultsProcessorService, Tags defaultTags, TagMergingStrategy tagMergingStrategy) {
         this.configLoaderService = configLoaderService;
         this.sourcePackages = configSourcePackages;
         this.decoderService = decoderService;
@@ -118,21 +114,21 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
     }
 
     List<ValidationError> getLoadErrors() {
-        return loadErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DecoderService getDecoderService() {
-        return decoderService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DecoderContext getDecoderContext() {
-        return decoderContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GestaltConfig getGestaltConfig() {
-        return gestaltConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +138,7 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
      */
     @Override
     public void registerListener(CoreReloadListener listener) {
-        coreReloadListenersContainer.registerListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,20 +148,12 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
      */
     @Override
     public void removeListener(CoreReloadListener listener) {
-        coreReloadListenersContainer.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void loadConfigs() throws GestaltException {
-        if (sourcePackages == null || sourcePackages.isEmpty()) {
-            throw new GestaltException("No sources provided, unable to load any configs");
-        }
-
-        for (ConfigSourcePackage sourcePackage : sourcePackages) {
-            addConfigSourcePackageInternal(sourcePackage);
-        }
-
-        postProcessConfigs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,12 +167,9 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
         if (sourcePackage == null) {
             throw new GestaltException("No ConfigSourcePackage provided, unable to load config");
         }
-
         ConfigSource source = sourcePackage.getConfigSource();
         ConfigLoader configLoader = configLoaderService.getLoader(source.format());
-
         GResultOf<List<ConfigNodeContainer>> newNode = configLoader.loadSource(sourcePackage);
-
         validateLoadResultsForErrors(newNode, source);
         if (newNode.hasResults()) {
             for (ConfigNodeContainer node : newNode.results()) {
@@ -206,30 +191,7 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
      */
     @Override
     public void addConfigSourcePackage(ConfigSourcePackage sourcePackage) throws GestaltException {
-        if (sourcePackage == null) {
-            throw new GestaltException("No ConfigSourcePackage provided, unable to load config");
-        }
-
-        ObservationMarker reloadMarker = null;
-        try {
-            if (gestaltConfig.isObservationsEnabled() && observationService != null) {
-                reloadMarker = observationService.startObservation("addSource",
-                    Tags.of(Tags.of("source", sourcePackage.getConfigSource().name()), sourcePackage.getTags()));
-            }
-
-            addConfigSourcePackageInternal(sourcePackage);
-
-            postProcessConfigs();
-            coreReloadListenersContainer.reload();
-            if (gestaltConfig.isObservationsEnabled() && observationService != null) {
-                observationService.finalizeObservation(reloadMarker, Tags.of());
-            }
-        } catch (Exception ex) {
-            if (gestaltConfig.isObservationsEnabled() && observationService != null) {
-                observationService.finalizeObservation(reloadMarker, Tags.of("exception", ex.getClass().getCanonicalName()));
-            }
-            throw ex;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,86 +203,23 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
      */
     @Override
     public void reload(ConfigSourcePackage reloadSourcePackage) throws GestaltException {
-
-        ObservationMarker reloadMarker = null;
-        try {
-            if (gestaltConfig.isObservationsEnabled() && observationService != null) {
-                reloadMarker = observationService.startObservation("reload",
-                    Tags.of(Tags.of("source", reloadSourcePackage.getConfigSource().name()), reloadSourcePackage.getTags()));
-            }
-
-            if (reloadSourcePackage == null) {
-                throw new GestaltException("No sources provided, unable to reload any configs");
-            }
-
-            if (sourcePackages == null || sourcePackages.isEmpty()) {
-                throw new GestaltException("No sources provided, unable to reload any configs");
-            }
-
-            var sourcePackageOpt = sourcePackages.stream().filter(it -> it.equals(reloadSourcePackage)).findFirst();
-            if (sourcePackageOpt.isEmpty()) {
-                throw new GestaltException("Can not reload a source that was not registered.");
-            }
-
-            var reloadSource = sourcePackageOpt.get().getConfigSource();
-
-            ConfigLoader configLoader = configLoaderService.getLoader(reloadSourcePackage.getConfigSource().format());
-            var reloadNodes = configLoader.loadSource(sourcePackageOpt.get());
-            validateLoadResultsForErrors(reloadNodes, reloadSource);
-
-            reloadNodes.throwIfNoResults(() -> new GestaltException("no results found reloading source " + reloadSource.name()));
-
-            for (ConfigNodeContainer reloadNode : reloadNodes.results()) {
-                GResultOf<ConfigNode> mergedNode = configNodeService.reloadNode(reloadNode);
-                validateLoadResultsForErrors(mergedNode, reloadSource);
-
-                mergedNode.throwIfNoResults(() -> new GestaltException("no results found merging source " + reloadSource.name()));
-
-                postProcessConfigs();
-            }
-
-            coreReloadListenersContainer.reload();
-            if (gestaltConfig.isObservationsEnabled() && observationService != null) {
-                observationService.finalizeObservation(reloadMarker, Tags.of());
-            }
-        } catch (Exception ex) {
-            if (gestaltConfig.isObservationsEnabled() && observationService != null) {
-                observationService.finalizeObservation(reloadMarker, Tags.of("exception", ex.getClass().getCanonicalName()));
-            }
-            throw ex;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void postProcessConfigs() throws GestaltException {
-        GResultOf<Boolean> results = configNodeService.processConfigNodes();
-
-        if (checkErrorsShouldFail(results, gestaltConfig)) {
-            throw new GestaltException("Failed post processing config nodes with errors ",
-                results.getErrors());
-
-        } else if (results.hasErrors() && logger.isLoggable(DEBUG)) {
-            String errorMsg = ErrorsUtil.buildErrorMessage("Failed post processing config nodes with errors ",
-                results.getErrors());
-            logger.log(DEBUG, errorMsg);
-        }
-
-        loadErrors.addAll(results.getErrors());
-
-        results.throwIfNoResults(() -> new GestaltException("no results found post processing the config nodes"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void validateLoadResultsForErrors(GResultOf<?> results, ConfigSource source)
-        throws GestaltConfigurationException {
-        if ((gestaltConfig.isTreatWarningsAsErrors() && results.hasErrors()) || // NOPMD
-            (results.hasErrors(ValidationLevel.ERROR) && source.failOnErrors())) {  // NOPMD
+    private void validateLoadResultsForErrors(GResultOf<?> results, ConfigSource source) throws GestaltConfigurationException {
+        if (// NOPMD
+        (gestaltConfig.isTreatWarningsAsErrors() && results.hasErrors()) || (results.hasErrors(ValidationLevel.ERROR) && source.failOnErrors())) {
+            // NOPMD
             throw new GestaltConfigurationException("Failed to load configs from source: " + source.name(), results.getErrors());
         }
-
         if (results.hasErrors(ValidationLevel.WARN) && logger.isLoggable(WARNING)) {
             String errorMsg = ErrorsUtil.buildErrorMessage(results.getErrors());
             logger.log(WARNING, errorMsg);
         }
-
         results.throwIfNoResults(() -> new GestaltConfigurationException("No results found for node"));
     }
 
@@ -335,106 +234,66 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
             }
             combinedPath.append(configPrefix.prefix());
         }
-
         return combinedPath.toString();
     }
 
     @Override
     public <T> T getConfig(String path, Class<T> klass) throws GestaltException {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-
-        return getConfigCommon(path, TypeCapture.of(klass), null).results();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getConfig(String path, Class<T> klass, Tags tags) throws GestaltException {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigCommon(path, TypeCapture.of(klass), tags).results();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getConfig(String path, TypeCapture<T> klass) throws GestaltException {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-
-        return getConfigCommon(path, klass, null).results();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getConfig(String path, TypeCapture<T> klass, Tags tags) throws GestaltException {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigCommon(path, klass, tags).results();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> GResultOf<T> getConfigResult(String path, TypeCapture<T> klass, Tags tags) throws GestaltException {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigCommon(path, klass, tags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> GResultOf<T> getConfigCommon(String path, TypeCapture<T> klass, Tags tags) throws GestaltException {
-
         // fail on errors if this is not an optional type.
         // get the default value used if this is an optional type
         // most likely an optional.empty()
         Pair<Boolean, T> isOptionalAndDefault = ClassUtils.isOptionalAndDefault(klass.getRawType());
-
         Tags resolvedTags = tagMergingStrategy.mergeTags(tags, defaultTags);
         return getConfigurationInternal(path, !isOptionalAndDefault.getFirst(), isOptionalAndDefault.getSecond(), klass, resolvedTags);
     }
 
     @Override
     public <T> T getConfig(String path, T defaultVal, Class<T> klass) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-
-        return getConfigCommon(path, defaultVal, TypeCapture.of(klass), null).results();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getConfig(String path, T defaultVal, Class<T> klass, Tags tags) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigCommon(path, defaultVal, TypeCapture.of(klass), null).results();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getConfig(String path, T defaultVal, TypeCapture<T> klass) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-
-        return getConfigCommon(path, defaultVal, klass, null).results();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getConfig(String path, T defaultVal, TypeCapture<T> klass, Tags tags) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigCommon(path, defaultVal, klass, tags).results();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> GResultOf<T> getConfigResult(String path, T defaultVal, TypeCapture<T> klass, Tags tags) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigCommon(path, defaultVal, klass, tags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> GResultOf<T> getConfigCommon(String path, T defaultVal, TypeCapture<T> klass, Tags tags) {
@@ -444,51 +303,32 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
         } catch (GestaltException e) {
             logger.log(WARNING, e.getMessage());
         }
-
         return GResultOf.result(defaultVal);
     }
 
     @Override
     public <T> Optional<T> getConfigOptional(String path, Class<T> klass) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-
-        return getConfigOptionalCommon(path, TypeCapture.of(klass), defaultTags).map(GResultOf::results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Optional<T> getConfigOptional(String path, Class<T> klass, Tags tags) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigOptionalCommon(path, TypeCapture.of(klass), tags).map(GResultOf::results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Optional<T> getConfigOptional(String path, TypeCapture<T> klass) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-
-        return getConfigOptionalCommon(path, klass, defaultTags).map(GResultOf::results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Optional<T> getConfigOptional(String path, TypeCapture<T> klass, Tags tags) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigOptionalCommon(path, klass, tags).map(GResultOf::results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Optional<GResultOf<T>> getConfigOptionalResult(String path, TypeCapture<T> klass, Tags tags) {
-        Objects.requireNonNull(path);
-        Objects.requireNonNull(klass);
-        Objects.requireNonNull(tags);
-
-        return getConfigOptionalCommon(path, klass, tags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> Optional<GResultOf<T>> getConfigOptionalCommon(String path, TypeCapture<T> klass, Tags tags) {
@@ -499,13 +339,10 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
         } catch (GestaltException e) {
             logger.log(WARNING, e.getMessage());
         }
-
         return Optional.empty();
     }
 
-    private <T> GResultOf<T> getConfigurationInternal(String path, boolean failOnErrors, T defaultVal, TypeCapture<T> klass, Tags tags)
-        throws GestaltException {
-
+    private <T> GResultOf<T> getConfigurationInternal(String path, boolean failOnErrors, T defaultVal, TypeCapture<T> klass, Tags tags) throws GestaltException {
         ObservationMarker getConfigMarker = null;
         boolean defaultReturned = false;
         Exception exceptionThrown = null;
@@ -513,18 +350,14 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
             if (gestaltConfig.isObservationsEnabled() && observationService != null) {
                 getConfigMarker = observationService.startGetConfig(path, klass, tags, failOnErrors);
             }
-
             String combinedPath = buildPathWithConfigPrefix(klass, path);
             GResultOf<List<Token>> tokens = sentenceLexer.scan(combinedPath);
             if (tokens.hasErrors()) {
                 throw new GestaltException("Unable to parse path: " + combinedPath, tokens.getErrors());
             } else {
                 GResultOf<T> results = getAndDecodeConfig(combinedPath, tokens.results(), klass, tags);
-
                 getConfigObservations(results, combinedPath, klass, tags, failOnErrors);
-
                 var processedResults = resultsProcessorService.processResults(results, path, !failOnErrors, defaultVal, klass, tags);
-
                 defaultReturned = processedResults.isDefault();
                 return processedResults;
             }
@@ -542,7 +375,6 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
             if (defaultReturned) {
                 tagSet.add(Tag.of("default", "true"));
             }
-
             if (exceptionThrown != null) {
                 tagSet.add(Tag.of("exception", exceptionThrown.getClass().getCanonicalName()));
             }
@@ -552,16 +384,12 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
 
     private <T> GResultOf<T> getAndDecodeConfig(String path, List<Token> tokens, TypeCapture<T> klass, Tags tags) {
         GResultOf<ConfigNode> node = configNodeService.navigateToNode(path, tokens, tags);
-
         if (!node.hasErrors() || node.hasErrors(ValidationLevel.MISSING_VALUE)) {
-
             List<ValidationError> errors = new ArrayList<>();
             // apply any run time config node processors to the found node.
             GResultOf<ConfigNode> processedResult = configNodeProcessorService.runTimeProcessConfigNodes(path, node.results());
             errors.addAll(processedResult.getErrors());
-
             ConfigNode processedNode = processedResult.results();
-
             // if we have no errors or the error is from a missing value, lets try and decode the node.
             // for missing values some decoders like optional decoders will handle the errors.
             GResultOf<T> decodedResults = decoderService.decodeNode(path, tags, processedNode, klass, decoderContext);
@@ -576,7 +404,6 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
             } else {
                 metadata = Map.of();
             }
-
             // if we don't have a result and we received missing node errors.
             // return the errors from the call to navigate to node.
             // So we don't get too many "duplicate" errors
@@ -588,38 +415,30 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
                 errors.addAll(node.getErrorsNotLevel(ValidationLevel.MISSING_VALUE));
                 errors.addAll(decodedResults.getErrors());
             }
-
             return GResultOf.resultOf(decodedResults.results(), errors, metadata);
         } else {
-
             // if we have errors other than the missing values,
             // return the errors and do not attempt to decode.
             return GResultOf.errors(node.getErrors());
         }
     }
 
-    private <T> void getConfigObservations(GResultOf<T> results, String path, TypeCapture<T> klass, Tags tags, boolean isOptional)
-        throws GestaltException {
+    private <T> void getConfigObservations(GResultOf<T> results, String path, TypeCapture<T> klass, Tags tags, boolean isOptional) throws GestaltException {
         if (gestaltConfig.isObservationsEnabled() && observationService != null) {
-
             // record all the details of the request.
             observationService.recordObservation(results, path, klass, tags, isOptional);
-
             int missing = results.getErrors(ValidationLevel.MISSING_VALUE).size();
             if (missing != 0) {
                 observationService.recordObservation("get.config.missing", missing, Tags.of("optional", "false"));
             }
-
             int missingOptional = results.getErrors(ValidationLevel.MISSING_OPTIONAL_VALUE).size();
             if (missingOptional != 0) {
                 observationService.recordObservation("get.config.missing", missingOptional, Tags.of("optional", "true"));
             }
-
             int errors = results.getErrors(ValidationLevel.ERROR).size();
             if (errors != 0) {
                 observationService.recordObservation("get.config.error", errors, Tags.of());
             }
-
             int warnings = results.getErrors(ValidationLevel.WARN).size();
             if (warnings != 0) {
                 observationService.recordObservation("get.config.warning", warnings, Tags.of());
@@ -635,7 +454,7 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
      */
     @Override
     public String debugPrint(Tags tags) {
-        return configNodeService.debugPrintRoot(tags, secretConcealer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -645,6 +464,6 @@ public class GestaltCore implements Gestalt, ConfigReloadListener {
      */
     @Override
     public String debugPrint() {
-        return configNodeService.debugPrintRoot(secretConcealer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

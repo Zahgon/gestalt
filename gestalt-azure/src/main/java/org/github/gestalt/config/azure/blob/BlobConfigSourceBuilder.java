@@ -6,7 +6,6 @@ import com.azure.storage.common.StorageSharedKeyCredential;
 import org.github.gestalt.config.builder.SourceBuilder;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSourcePackage;
-
 import java.util.Objects;
 
 /**
@@ -19,16 +18,19 @@ import java.util.Objects;
 public final class BlobConfigSourceBuilder extends SourceBuilder<BlobConfigSourceBuilder, BlobConfigSource> {
 
     private BlobClient blobClient;
+
     private StorageSharedKeyCredential credential;
+
     private String endpoint;
+
     private String containerName;
+
     private String blobName;
 
     /**
      * private constructor, use the builder method.
      */
     private BlobConfigSourceBuilder() {
-
     }
 
     /**
@@ -37,7 +39,7 @@ public final class BlobConfigSourceBuilder extends SourceBuilder<BlobConfigSourc
      * @return the builder
      */
     public static BlobConfigSourceBuilder builder() {
-        return new BlobConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,8 +49,7 @@ public final class BlobConfigSourceBuilder extends SourceBuilder<BlobConfigSourc
      * @return the builder
      */
     public BlobConfigSourceBuilder setBlobClient(BlobClient blobClient) {
-        this.blobClient = blobClient;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,8 +59,7 @@ public final class BlobConfigSourceBuilder extends SourceBuilder<BlobConfigSourc
      * @return the builder
      */
     public BlobConfigSourceBuilder setCredential(StorageSharedKeyCredential credential) {
-        this.credential = credential;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,8 +69,7 @@ public final class BlobConfigSourceBuilder extends SourceBuilder<BlobConfigSourc
      * @return the builder
      */
     public BlobConfigSourceBuilder setEndpoint(String endpoint) {
-        this.endpoint = endpoint;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,8 +79,7 @@ public final class BlobConfigSourceBuilder extends SourceBuilder<BlobConfigSourc
      * @return the builder
      */
     public BlobConfigSourceBuilder setContainerName(String containerName) {
-        this.containerName = containerName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,8 +89,7 @@ public final class BlobConfigSourceBuilder extends SourceBuilder<BlobConfigSourc
      * @return the builder
      */
     public BlobConfigSourceBuilder setBlobName(String blobName) {
-        this.blobName = blobName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,23 +100,6 @@ public final class BlobConfigSourceBuilder extends SourceBuilder<BlobConfigSourc
      */
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        if (blobClient == null) {
-            Objects.requireNonNull(endpoint, "Must provided either a BlobClient or a valid endpoint");
-            Objects.requireNonNull(blobName, "Must provided either a BlobClient or a valid blobName");
-            Objects.requireNonNull(containerName, "Must provided either a BlobClient or a valid containerName");
-
-            BlobClientBuilder blobClientBuilder = new BlobClientBuilder()
-                .endpoint(endpoint)
-                .blobName(blobName)
-                .containerName(containerName);
-
-            if (credential != null) {
-                blobClientBuilder.credential(credential);
-            }
-
-            return buildPackage(new BlobConfigSource(blobClientBuilder.buildClient()));
-        } else {
-            return buildPackage(new BlobConfigSource(blobClient));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

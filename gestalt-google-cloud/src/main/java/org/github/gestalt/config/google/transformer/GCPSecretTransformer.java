@@ -22,42 +22,16 @@ public final class GCPSecretTransformer implements Transformer {
 
     @Override
     public String name() {
-        return "gcpSecret";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void applyConfig(ConfigNodeProcessorConfig config) {
-        GoogleModuleConfig moduleConfig = config.getConfig().getModuleConfig(GoogleModuleConfig.class);
-
-        // get the project id from the module config, or use the default
-        if (moduleConfig != null) {
-            String configProjectId = moduleConfig.getProjectId();
-            if (configProjectId != null) {
-                projectId = configProjectId;
-            } else {
-                projectId = ServiceOptions.getDefaultProjectId();
-            }
-        } else {
-            projectId = ServiceOptions.getDefaultProjectId();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<String> process(String path, String key, String rawValue) {
-        if (key != null) {
-            try (SecretManagerServiceClient client = SecretManagerServiceClient.create()) {
-                SecretVersionName secretVersionName = SecretVersionName.of(projectId, key, "latest");
-
-                AccessSecretVersionResponse response = client.accessSecretVersion(secretVersionName);
-
-                String secret = response.getPayload().getData().toStringUtf8();
-
-                return GResultOf.result(secret);
-            } catch (Exception ex) {
-                return GResultOf.errors(new ExceptionProcessingGCPSecret(path, key, name(), ex));
-            }
-        } else {
-            return GResultOf.errors(new ValidationError.InvalidStringSubstitutionPostProcess(path, rawValue, name()));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

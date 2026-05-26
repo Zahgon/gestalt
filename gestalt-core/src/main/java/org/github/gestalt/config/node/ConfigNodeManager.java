@@ -15,13 +15,10 @@ import org.github.gestalt.config.token.Token;
 import org.github.gestalt.config.utils.CollectionUtils;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.PathUtil;
-
 import java.util.*;
 import java.util.concurrent.locks.StampedLock;
 import java.util.stream.Collectors;
-
 import static org.github.gestalt.config.utils.GResultOf.resultOf;
-
 
 /**
  * Holds and manages config nodes.
@@ -29,20 +26,24 @@ import static org.github.gestalt.config.utils.GResultOf.resultOf;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ConfigNodeManager implements ConfigNodeService {
+
     private final List<ConfigNodeContainer> configNodes = new ArrayList<>();
+
     // We store the node roots by tags. The default will be an empty Tags.
     private final LinkedHashMap<Tags, ConfigNode> roots = new LinkedHashMap<>();
+
     // lock to ensure we are thread safe.
     private final StampedLock lock = new StampedLock();
+
     private final ConfigNodeTagResolutionStrategy configNodeTagResolutionStrategy;
+
     // Sentence Lexer used to build a normalized path.
     private final SentenceLexer lexer;
 
     private final ConfigNodeProcessorService configNodeProcessorService;
 
     public ConfigNodeManager() {
-        this(new EqualTagsWithDefaultTagResolutionStrategy(),
-            new ConfigNodeProcessorManager(List.of(), List.of(), new PathLexer()), new PathLexer());
+        this(new EqualTagsWithDefaultTagResolutionStrategy(), new ConfigNodeProcessorManager(List.of(), List.of(), new PathLexer()), new PathLexer());
     }
 
     /**
@@ -52,9 +53,7 @@ public final class ConfigNodeManager implements ConfigNodeService {
      * @param configNodeProcessorService processor applied to the nodes after building the tree.
      * @param lexer                        sentence Lexer to build a normalized path.
      */
-    public ConfigNodeManager(ConfigNodeTagResolutionStrategy configNodeTagResolutionStrategy,
-                             ConfigNodeProcessorService configNodeProcessorService,
-                             SentenceLexer lexer) {
+    public ConfigNodeManager(ConfigNodeTagResolutionStrategy configNodeTagResolutionStrategy, ConfigNodeProcessorService configNodeProcessorService, SentenceLexer lexer) {
         this.configNodeTagResolutionStrategy = configNodeTagResolutionStrategy;
         this.configNodeProcessorService = configNodeProcessorService;
         this.lexer = lexer;
@@ -62,154 +61,18 @@ public final class ConfigNodeManager implements ConfigNodeService {
 
     @Override
     public GResultOf<ConfigNode> addNode(ConfigNodeContainer newNode) throws GestaltException {
-        if (newNode == null) {
-            throw new GestaltException("No node provided");
-        }
-        List<ValidationError> errors = new ArrayList<>();
-        long stamp = lock.writeLock();
-        try {
-            configNodes.add(newNode);
-
-            // If the root is empty or the root doesn't contain the tags, add it to the root without merging with existing node.
-            if (roots.isEmpty() || !roots.containsKey(newNode.getTags())) {
-                roots.put(newNode.getTags(), newNode.getConfigNode());
-            } else {
-                // If there is already a config node in the root, merge the nodes together then save them.
-                ConfigNode rootForTokens = roots.get(newNode.getTags());
-                GResultOf<ConfigNode> mergedNode = MergeNodes.mergeNodes("", lexer, rootForTokens, newNode.getConfigNode());
-
-                if (mergedNode.hasResults()) {
-                    roots.put(newNode.getTags(), mergedNode.results());
-                }
-
-                errors.addAll(mergedNode.getErrors());
-            }
-
-            errors.addAll(validateNode(roots.get(newNode.getTags())));
-            errors = errors.stream().filter(CollectionUtils.distinctBy(ValidationError::description)).collect(Collectors.toList());
-
-
-            return resultOf(roots.get(newNode.getTags()), errors);
-        } finally {
-            lock.unlockWrite(stamp);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("ModifyCollectionInEnhancedForLoop")
     public GResultOf<Boolean> processConfigNodes() throws GestaltException {
-        long stamp = lock.readLock();
-        try {
-            boolean ppSuccessful = true;
-            List<ValidationError> errors = new ArrayList<>();
-
-            for (Map.Entry<Tags, ConfigNode> entry : roots.entrySet()) {
-                Tags tags = entry.getKey();
-                ConfigNode root = entry.getValue();
-                GResultOf<ConfigNode> results = configNodeProcessorService.processConfigNodes("", root);
-
-                // If we have results we want to update the root to the new post processed config tree.
-                errors.addAll(results.getErrors());
-                if (results.hasResults()) {
-                    boolean tryUpgradeSuccess = false;
-                    long ws = 0;
-                    try {
-                        while (!tryUpgradeSuccess) {
-                            ws = lock.tryConvertToWriteLock(stamp);
-                            if (ws != 0L) {
-                                stamp = ws;
-                                tryUpgradeSuccess = true;
-                                roots.put(tags, results.results());
-                            } else {
-                                lock.unlockRead(stamp);
-                                stamp = lock.writeLock();
-                            }
-                        }
-                    } finally {
-                        if (ws != 0L) {
-                            // downgrade lock to a read lock
-                            long readStamp = lock.tryConvertToReadLock(stamp);
-                            if (readStamp != 0L) {
-                                stamp = readStamp; // Successfully downgraded
-                            } else {
-                                // If conversion failed, release write lock and acquire read lock
-                                lock.unlockWrite(stamp);
-                                stamp = lock.readLock();
-                            }
-                        }
-                    }
-                } else {
-                    ppSuccessful = false;
-                    errors.add(new ValidationError.NodePostProcessingNoResults());
-                }
-            }
-
-            return resultOf(ppSuccessful, errors);
-        } finally {
-            lock.unlock(stamp);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<ConfigNode> reloadNode(ConfigNodeContainer reloadNode) throws GestaltException {
-        ConfigNode newRoot = null;
-        List<ValidationError> errors = new ArrayList<>();
-
-        if (reloadNode == null) {
-            throw new GestaltException("Null value provided for Node to be reloaded");
-        }
-
-        long stamp = lock.readLock();
-        try {
-            int index = 0;
-            for (ConfigNodeContainer nodePair : configNodes) {
-
-                ConfigNode currentNode = nodePair.getConfigNode();
-                if (nodePair.getSource().equals(reloadNode.getSource())) {
-                    configNodes.set(index, reloadNode);
-                    currentNode = reloadNode.getConfigNode();
-                }
-
-                // only merge with other nodes of the same tags.
-                if (!nodePair.matchesTags(reloadNode.getTags())) {
-                    continue;
-                }
-
-                if (newRoot == null) {
-                    newRoot = currentNode;
-                } else {
-                    GResultOf<ConfigNode> mergedNode = MergeNodes.mergeNodes("", lexer, newRoot, currentNode);
-
-                    errors.addAll(mergedNode.getErrors());
-                    if (mergedNode.hasResults()) {
-                        newRoot = mergedNode.results();
-                    } else {
-                        errors.add(new ValidationError.NoResultsFoundForNode("", "reload node"));
-                    }
-                }
-                index++;
-            }
-
-            errors.addAll(validateNode(newRoot));
-            errors = errors.stream().filter(CollectionUtils.distinctBy(ValidationError::description)).collect(Collectors.toList());
-
-            boolean tryUpgradeSuccess = false;
-            while (!tryUpgradeSuccess) {
-                long ws = lock.tryConvertToWriteLock(stamp);
-                if (ws != 0L) {
-                    stamp = ws;
-                    tryUpgradeSuccess = true;
-                    roots.put(reloadNode.getTags(), newRoot);
-                } else {
-                    lock.unlockRead(stamp);
-                    stamp = lock.writeLock();
-                }
-            }
-
-            return resultOf(newRoot, errors);
-        } finally {
-            lock.unlock(stamp);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<ValidationError> validateNode(ConfigNode node) {
@@ -231,7 +94,6 @@ public final class ConfigNodeManager implements ConfigNodeService {
     private List<ValidationError> validateArrayNode(String path, ArrayNode node) {
         int size = node.size();
         List<ValidationError> errors = new ArrayList<>();
-
         for (int i = 0; i < size; i++) {
             var valueOptional = node.getIndex(i);
             if (valueOptional.isEmpty()) {
@@ -246,7 +108,6 @@ public final class ConfigNodeManager implements ConfigNodeService {
 
     private List<ValidationError> validateMapNode(String path, MapNode node) {
         List<ValidationError> errors = new ArrayList<>();
-
         node.getMapNode().forEach((key, value) -> {
             if (key == null) {
                 errors.add(new ValidationError.EmptyNodeNameProvided(path));
@@ -257,7 +118,6 @@ public final class ConfigNodeManager implements ConfigNodeService {
                 errors.addAll(validateNode(nextPath, value));
             }
         });
-
         return errors;
     }
 
@@ -268,29 +128,16 @@ public final class ConfigNodeManager implements ConfigNodeService {
         } else if (node.getValue().isEmpty()) {
             errors.add(new ValidationError.LeafNodesHaveNoValues(path));
         }
-
         return errors;
     }
 
     @Override
     public GResultOf<ConfigNode> navigateToNode(String path, List<Token> tokens, Tags tags) {
-        long stamp = lock.tryOptimisticRead();
-        GResultOf<ConfigNode> value = navigateToNodeInternal(path, tokens, tags);
-
-        if (!lock.validate(stamp)) {
-            stamp = lock.readLock();
-            try {
-                return navigateToNodeInternal(path, tokens, tags);
-            } finally {
-                lock.unlockRead(stamp);
-            }
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GResultOf<ConfigNode> navigateToNodeInternal(String path, List<Token> tokens, Tags tags) {
         List<GResultOf<ConfigNode>> rootNodes = configNodeTagResolutionStrategy.rootsToSearch(roots, tags);
-
         // if there is only one root node.
         if (rootNodes.isEmpty()) {
             return GResultOf.errors(new ValidationError.NoResultsFoundForNode(path, MapNode.class, "navigating to node"));
@@ -302,137 +149,57 @@ public final class ConfigNodeManager implements ConfigNodeService {
                 return rootNodes.get(0);
             }
         }
-
         GResultOf<ConfigNode> firstNode = navigateToPathForNode(path, tokens, rootNodes.get(0).results());
-
-        return rootNodes.subList(1, rootNodes.size()).stream()
-            .reduce(firstNode, (partial, element) -> {
-                if (element.hasResults()) {
-                    var currentNode = navigateToPathForNode(path, tokens, element.results());
-
-                    if (currentNode.hasResults() && partial != null && partial.hasResults()) {
-                        return MergeNodes.mergeNodes(path, lexer, partial.results(), currentNode.results());
-                    } else if (partial != null && partial.hasResults()) {
-                        return partial;
-                    } else if (currentNode.hasResults()) {
-                        return currentNode;
-                    }
+        return rootNodes.subList(1, rootNodes.size()).stream().reduce(firstNode, (partial, element) -> {
+            if (element.hasResults()) {
+                var currentNode = navigateToPathForNode(path, tokens, element.results());
+                if (currentNode.hasResults() && partial != null && partial.hasResults()) {
+                    return MergeNodes.mergeNodes(path, lexer, partial.results(), currentNode.results());
+                } else if (partial != null && partial.hasResults()) {
+                    return partial;
+                } else if (currentNode.hasResults()) {
+                    return currentNode;
                 }
-                return partial;
-            });
+            }
+            return partial;
+        });
     }
-
 
     private GResultOf<ConfigNode> navigateToPathForNode(String path, List<Token> tokens, ConfigNode currentNode) {
         List<ValidationError> errors = new ArrayList<>();
-
         ConfigNode nextNode = currentNode;
-
         for (Token token : tokens) {
             GResultOf<ConfigNode> result = navigateToNextNode(path, token, nextNode);
-
             // if there are errors, add them to the error list and do not add the merge results
             if (result.hasErrors()) {
                 return GResultOf.errors(result.getErrors());
             }
-
             if (result.hasResults()) {
                 nextNode = result.results();
             } else {
                 errors.add(new ValidationError.NoResultsFoundForNode(path, MapNode.class, "navigating to node"));
             }
         }
-
         return resultOf(nextNode, errors);
     }
 
     @Override
     public GResultOf<ConfigNode> navigateToNextNode(String path, Token token, ConfigNode currentNode) {
-
-        ConfigNode node = currentNode;
-
-        if (node == null) {
-            return GResultOf.errors(new ValidationError.NullNodeForPath(path));
-        } else if (token == null) {
-            return GResultOf.errors(new ValidationError.NullTokenForPath(path));
-        } else if (token instanceof ArrayToken) {
-            if (node instanceof ArrayNode) {
-                Optional<ConfigNode> nextNode = node.getIndex(((ArrayToken) token).getIndex());
-                if (nextNode.isPresent()) {
-                    node = nextNode.get();
-                } else {
-                    return GResultOf.errors(new ValidationError.NoResultsFoundForNode(path, token.getClass(), "navigating to next node"));
-                }
-            } else {
-                return GResultOf.errors(
-                    new ValidationError.MismatchedObjectNodeForPath(path, ArrayNode.class, node.getClass()));
-            }
-        } else if (token instanceof ObjectToken) {
-            if (node instanceof MapNode) {
-                Optional<ConfigNode> nextNode = node.getKey(((ObjectToken) token).getName());
-                if (nextNode.isPresent()) {
-                    node = nextNode.get();
-                } else {
-                    return GResultOf.errors(new ValidationError.NoResultsFoundForNode(path, token.getClass(), "navigating to next node"));
-                }
-            } else {
-                return GResultOf.errors(new ValidationError.MismatchedObjectNodeForPath(path, MapNode.class, node.getClass()));
-            }
-        } else {
-            return GResultOf.errors(new ValidationError.UnsupportedTokenType(path, token));
-        }
-
-        return GResultOf.result(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<ConfigNode> navigateToNextNode(String path, List<Token> tokens, final ConfigNode currentNode) {
-        if (currentNode == null) {
-            return GResultOf.errors(new ValidationError.NullNodeForPath(path));
-        } else if (tokens == null) {
-            return GResultOf.errors(new ValidationError.NullTokenForPath(path));
-        } else {
-            ConfigNode node = currentNode;
-            List<ValidationError> errors = new ArrayList<>();
-
-            for (Token token : tokens) {
-                GResultOf<ConfigNode> result = navigateToNextNode(path, token, node);
-
-                // if there are errors, add them to the error list abd do not add the merge results
-                if (result.hasErrors()) {
-                    return GResultOf.errors(result.getErrors());
-                }
-
-                if (result.hasResults()) {
-                    node = result.results();
-                } else {
-                    errors.add(new ValidationError.NoResultsFoundForNode(path, MapNode.class, "navigating to node"));
-                }
-            }
-            return resultOf(node, errors);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String debugPrintRoot(Tags tags, SecretConcealer secretConcealer) {
-        long stamp = lock.readLock();
-        try {
-            return roots.get(tags).printer("", secretConcealer, lexer);
-        } finally {
-            lock.unlockRead(stamp);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String debugPrintRoot(SecretConcealer secretConcealer) {
-        long stamp = lock.readLock();
-        try {
-            return roots.entrySet()
-                .stream()
-                .map((it) -> "tags: " + it.getKey() + " = " + it.getValue().printer("", secretConcealer, lexer))
-                .collect(Collectors.joining("\n"));
-        } finally {
-            lock.unlockRead(stamp);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

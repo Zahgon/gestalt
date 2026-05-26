@@ -9,8 +9,11 @@ import org.github.gestalt.config.entity.ValidationLevel;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ExceptionProcessingGCPSecret extends ValidationError {
+
     private final String path;
+
     private final String secret;
+
     private final String transformer;
 
     private final Exception ex;
@@ -25,8 +28,6 @@ public final class ExceptionProcessingGCPSecret extends ValidationError {
 
     @Override
     public String description() {
-        return "Exception thrown while loading GCP secret: " + secret + ", on path: " + path + " in transformer: " + transformer +
-            ", with message: " + ex.getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

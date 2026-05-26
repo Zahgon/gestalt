@@ -11,7 +11,9 @@ import java.util.Objects;
 public final class Triple<A, B, C> {
 
     private final A first;
+
     private final B second;
+
     private final C third;
 
     /**
@@ -33,7 +35,7 @@ public final class Triple<A, B, C> {
      * @return first of the Triple
      */
     public A getFirst() {
-        return first;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +44,7 @@ public final class Triple<A, B, C> {
      * @return second of the Triple
      */
     public B getSecond() {
-        return second;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,43 +53,21 @@ public final class Triple<A, B, C> {
      * @return third of the Triple
      */
     public C getThird() {
-        return third;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Pair{" +
-            "first=" + first +
-            ", second=" + second +
-            ", third=" + third +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof Triple)) {
-            return false;
-        }
-
-        Triple<?, ?, ?> triple = (Triple<?, ?, ?>) o;
-
-        if (!Objects.equals(first, triple.first)) {
-            return false;
-        }
-        if (!Objects.equals(second, triple.second)) {  // NOPMD
-            return false;
-        }
-        return Objects.equals(third, triple.third);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = first != null ? first.hashCode() : 0;
-        result = 31 * result + (second != null ? second.hashCode() : 0);
-        result = 31 * result + (third != null ? third.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

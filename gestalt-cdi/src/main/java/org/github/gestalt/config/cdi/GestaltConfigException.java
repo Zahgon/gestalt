@@ -1,6 +1,7 @@
 package org.github.gestalt.config.cdi;
 
 public final class GestaltConfigException extends RuntimeException {
+
     private final String configPropertyName;
 
     public GestaltConfigException(String message) {
@@ -24,7 +25,6 @@ public final class GestaltConfigException extends RuntimeException {
     }
 
     public String getConfigPropertyName() {
-        return configPropertyName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

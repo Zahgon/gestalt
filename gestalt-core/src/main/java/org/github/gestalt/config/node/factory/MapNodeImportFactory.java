@@ -8,7 +8,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.source.ConfigSourcePackage;
 import org.github.gestalt.config.source.MapConfigSourceBuilder;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.List;
 import java.util.Map;
 
@@ -27,6 +26,7 @@ import java.util.Map;
 public class MapNodeImportFactory implements ConfigNodeFactory {
 
     private final String source;
+
     private final Map<String, String> configMap;
 
     private ConfigLoaderService configLoaderService;
@@ -38,22 +38,16 @@ public class MapNodeImportFactory implements ConfigNodeFactory {
 
     @Override
     public void applyConfig(ConfigNodeFactoryConfig config) {
-        this.configLoaderService = config.getConfigLoaderService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Boolean supportsType(String type) {
-        return type.equals(source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<List<ConfigNode>> build(Map<String, String> parameters) {
-        try {
-            ConfigSourcePackage mapConfigSource = MapConfigSourceBuilder.builder().setCustomConfig(configMap).build();
-            return ConfigLoaderUtils.convertSourceToNodes(mapConfigSource.getConfigSource(), configLoaderService);
-
-        } catch (GestaltException e) {
-            return GResultOf.errors(new ValidationError.ConfigNodeImportException(e));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

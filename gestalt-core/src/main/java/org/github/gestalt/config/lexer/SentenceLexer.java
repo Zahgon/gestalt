@@ -4,7 +4,6 @@ import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.token.Token;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.PathUtil;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -84,35 +83,6 @@ public abstract class SentenceLexer {
      * @return list of token
      */
     public GResultOf<List<Token>> scan(String sentence) {
-
-        if (sentence == null) {
-            return GResultOf.errors(new ValidationError.EmptyPath());
-        }
-
-        if (sentence.isEmpty()) {
-            return GResultOf.result(List.of());
-        }
-
-        List<String> tokenList = tokenizer(sentence);
-        tokenList = tokenList.stream().map(this::normalizeSentence).collect(Collectors.toList());
-
-        var dotPath = PathUtil.pathForKey(this, "", tokenList);
-
-        List<GResultOf<List<Token>>> tokenWithValidations = tokenList
-            .stream()
-            .map(word -> evaluator(word, dotPath))
-            .collect(Collectors.toList());
-
-        List<Token> tokens = tokenWithValidations.stream().filter(GResultOf::hasResults)
-            .map(GResultOf::results)
-            .flatMap(List::stream)
-            .collect(Collectors.toList());
-
-        List<ValidationError> validations = tokenWithValidations.stream().filter(GResultOf::hasErrors)
-            .map(GResultOf::getErrors)
-            .flatMap(List::stream)
-            .collect(Collectors.toList());
-
-        return GResultOf.resultOf(tokens, validations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

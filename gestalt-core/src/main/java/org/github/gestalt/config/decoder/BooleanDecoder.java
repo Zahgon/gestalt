@@ -14,22 +14,21 @@ public final class BooleanDecoder extends LeafDecoder<Boolean> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Boolean";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Boolean.class.isAssignableFrom(type.getRawType()) || boolean.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Boolean> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        String value = node.getValue().orElse("");
-        return GResultOf.result(Boolean.parseBoolean(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

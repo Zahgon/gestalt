@@ -12,6 +12,7 @@ import org.github.gestalt.config.entity.GestaltModuleConfig;
 public final class GoogleModuleConfig implements GestaltModuleConfig {
 
     private String projectId;
+
     private Storage storage;
 
     public GoogleModuleConfig() {
@@ -28,7 +29,7 @@ public final class GoogleModuleConfig implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "google";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +38,7 @@ public final class GoogleModuleConfig implements GestaltModuleConfig {
      * @return ProjectId to use for Google
      */
     public String getProjectId() {
-        return projectId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +47,7 @@ public final class GoogleModuleConfig implements GestaltModuleConfig {
      * @param projectId projectId to use for Google
      */
     public void setProjectId(String projectId) {
-        this.projectId = projectId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +56,7 @@ public final class GoogleModuleConfig implements GestaltModuleConfig {
      * @return If the storage client has been set.
      */
     public boolean hasStorage() {
-        return storage != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +65,7 @@ public final class GoogleModuleConfig implements GestaltModuleConfig {
      * @return the storage client.
      */
     public Storage getStorage() {
-        return storage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +74,6 @@ public final class GoogleModuleConfig implements GestaltModuleConfig {
      * @param storage the storage client
      */
     public void setStorage(Storage storage) {
-        this.storage = storage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

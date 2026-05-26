@@ -6,7 +6,6 @@ import org.github.gestalt.config.node.LeafNode;
 import org.github.gestalt.config.processor.config.ConfigNodeProcessor;
 import org.github.gestalt.config.processor.config.ConfigNodeProcessorConfig;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.List;
 import java.util.Objects;
 
@@ -30,9 +29,7 @@ public final class LoadtimeStringSubstitutionConfigNodeProcessor implements Conf
     private StringSubstitutionProcessor stringSubstitutionProcessor;
 
     public LoadtimeStringSubstitutionConfigNodeProcessor() {
-
     }
-
 
     /**
      * Creates a TransformerPostProcessor with a list of transformers.
@@ -45,21 +42,11 @@ public final class LoadtimeStringSubstitutionConfigNodeProcessor implements Conf
 
     @Override
     public void applyConfig(ConfigNodeProcessorConfig config) {
-        stringSubstitutionProcessor = new StringSubstitutionProcessor(config, config.getConfig().getSubstitutionOpeningToken(),
-            config.getConfig().getSubstitutionClosingToken());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GResultOf<ConfigNode> process(String path, ConfigNode currentNode) {
-        var valueOptional = currentNode.getValue();
-        if (!(currentNode instanceof LeafNode) || valueOptional.isEmpty()) {
-            return GResultOf.result(currentNode);
-        }
-
-        if (stringSubstitutionProcessor != null) {
-            return stringSubstitutionProcessor.process(path, currentNode);
-        } else {
-            return GResultOf.result(currentNode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

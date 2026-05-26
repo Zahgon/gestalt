@@ -2,7 +2,6 @@ package org.github.gestalt.config.node.factory;
 
 import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.util.List;
 import java.util.Map;
 
@@ -14,7 +13,7 @@ import java.util.Map;
 public interface ConfigNodeFactory {
 
     default void applyConfig(ConfigNodeFactoryConfig config) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

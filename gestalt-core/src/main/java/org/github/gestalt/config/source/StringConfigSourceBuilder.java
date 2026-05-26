@@ -25,14 +25,15 @@ import org.github.gestalt.config.exceptions.GestaltException;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class StringConfigSourceBuilder extends SourceBuilder<StringConfigSourceBuilder, StringConfigSource> {
+
     private String config;
+
     private String format;
 
     /**
      * private constructor, use the builder method.
      */
     private StringConfigSourceBuilder() {
-
     }
 
     /**
@@ -41,7 +42,7 @@ public final class StringConfigSourceBuilder extends SourceBuilder<StringConfigS
      * @return the builder
      */
     public static StringConfigSourceBuilder builder() {
-        return new StringConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +51,7 @@ public final class StringConfigSourceBuilder extends SourceBuilder<StringConfigS
      * @return the string based config source
      */
     public String getConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,8 +61,7 @@ public final class StringConfigSourceBuilder extends SourceBuilder<StringConfigS
      * @return the builder
      */
     public StringConfigSourceBuilder setConfig(String config) {
-        this.config = config;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +70,7 @@ public final class StringConfigSourceBuilder extends SourceBuilder<StringConfigS
      * @return the format the String Based Config source represents.
      */
     public String getFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,12 +80,11 @@ public final class StringConfigSourceBuilder extends SourceBuilder<StringConfigS
      * @return the builder
      */
     public StringConfigSourceBuilder setFormat(String format) {
-        this.format = format;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new StringConfigSource(config, format));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

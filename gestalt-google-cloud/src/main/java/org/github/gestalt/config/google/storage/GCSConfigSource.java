@@ -5,7 +5,6 @@ import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSource;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.Pair;
-
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.util.List;
@@ -20,8 +19,11 @@ import java.util.UUID;
 public final class GCSConfigSource implements ConfigSource {
 
     private final Storage storage;
+
     private final String objectName;
+
     private final String bucketName;
+
     private final UUID id = UUID.randomUUID();
 
     private final Tags tags;
@@ -47,19 +49,15 @@ public final class GCSConfigSource implements ConfigSource {
      * @throws GestaltException any exceptions thrown
      */
     public GCSConfigSource(Storage storage, String bucketName, String objectName, Tags tags) throws GestaltException {
-
         if (bucketName == null) {
             throw new GestaltException("Google Cloud Storage bucketName can not be null");
         }
-
         if (objectName == null) {
             throw new GestaltException("Google Cloud Storage objectName can not be null");
         }
-
         if (storage == null) {
             throw new GestaltException("Google cloud storage service null");
         }
-
         this.storage = storage;
         this.objectName = objectName;
         this.bucketName = bucketName;
@@ -68,36 +66,27 @@ public final class GCSConfigSource implements ConfigSource {
 
     @Override
     public boolean hasStream() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream loadStream() throws GestaltException {
-        try {
-            Blob blob = storage.get(BlobId.of(bucketName, objectName));
-
-            byte[] objectBytes = blob.getContent();
-            return new ByteArrayInputStream(objectBytes);
-
-        } catch (StorageException e) {
-            throw new GestaltException("Exception loading Google Cloud Storage object: " + objectName + ", bucket: " + bucketName +
-                ", with error:" + e.getMessage(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Pair<String, String>> loadList() throws GestaltException {
-        throw new GestaltException("Unsupported operation loadList on an GCSConfigSource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String format() {
-        return format(objectName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,33 +106,26 @@ public final class GCSConfigSource implements ConfigSource {
 
     @Override
     public String name() {
-        return "Google Cloud Storage Object: " + objectName + ", bucket: " + bucketName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public UUID id() {  //NOPMD
-        return id;
+    public UUID id() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof GCSConfigSource)) {
-            return false;
-        }
-        GCSConfigSource that = (GCSConfigSource) o;
-        return Objects.equals(id, that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

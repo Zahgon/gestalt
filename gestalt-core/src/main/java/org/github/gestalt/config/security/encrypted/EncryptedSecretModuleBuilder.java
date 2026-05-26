@@ -2,7 +2,6 @@ package org.github.gestalt.config.security.encrypted;
 
 import org.github.gestalt.config.secret.rules.RegexSecretChecker;
 import org.github.gestalt.config.secret.rules.SecretChecker;
-
 import java.util.HashSet;
 import java.util.Objects;
 
@@ -15,6 +14,7 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class EncryptedSecretModuleBuilder {
+
     private SecretChecker encryptedSecret = new RegexSecretChecker(new HashSet<>());
 
     private EncryptedSecretModuleBuilder() {
@@ -26,7 +26,7 @@ public final class EncryptedSecretModuleBuilder {
      * @return new builder
      */
     public static EncryptedSecretModuleBuilder builder() {
-        return new EncryptedSecretModuleBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -39,12 +39,8 @@ public final class EncryptedSecretModuleBuilder {
      * @return the builder
      */
     public EncryptedSecretModuleBuilder setEncryptedSecret(SecretChecker encryptedSecret) {
-        Objects.requireNonNull(encryptedSecret);
-
-        this.encryptedSecret = encryptedSecret;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Set a single temporary node access rule. If a path matches the regex, it will be limited to the 1 access.
@@ -56,11 +52,10 @@ public final class EncryptedSecretModuleBuilder {
      * @return the builder
      */
     public EncryptedSecretModuleBuilder addSecret(String regex) {
-        encryptedSecret.addSecret(regex);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EncryptedSecretModule build() {
-        return new EncryptedSecretModule(encryptedSecret);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,14 +3,14 @@ package org.github.gestalt.config.cdi;
 import jakarta.enterprise.util.AnnotationLiteral;
 import jakarta.enterprise.util.Nonbinding;
 import jakarta.inject.Qualifier;
-
 import java.lang.annotation.*;
 
-@Target({ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER, ElementType.TYPE})
+@Target({ ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER, ElementType.TYPE })
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
 @Qualifier
 public @interface InjectConfigs {
+
     @Nonbinding
     String prefix() default "";
 
@@ -22,13 +22,13 @@ public @interface InjectConfigs {
             this.prefix = prefix;
         }
 
-        public static Literal of(String prefix) {  //NOPMD
-            return new Literal(prefix);
+        public static Literal of(String prefix) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String prefix() {
-            return this.prefix;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

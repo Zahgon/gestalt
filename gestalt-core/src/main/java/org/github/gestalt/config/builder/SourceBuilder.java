@@ -6,7 +6,6 @@ import org.github.gestalt.config.source.ConfigSource;
 import org.github.gestalt.config.source.ConfigSourcePackage;
 import org.github.gestalt.config.tag.Tag;
 import org.github.gestalt.config.tag.Tags;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -16,9 +15,15 @@ import java.util.Objects;
  *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
-public abstract class SourceBuilder<SELF extends SourceBuilder<SELF, T>, T extends ConfigSource> { //NOPMD
+public abstract class //NOPMD
+SourceBuilder<//NOPMD
+SELF extends SourceBuilder<SELF, T>, //NOPMD
+T extends ConfigSource> {
+
     protected final List<ConfigReloadStrategy> configReloadStrategies = new ArrayList<>();
+
     protected ConfigSource source;
+
     protected Tags tags = Tags.of();
 
     /**
@@ -27,7 +32,7 @@ public abstract class SourceBuilder<SELF extends SourceBuilder<SELF, T>, T exten
      * @return the tags for the builder
      */
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,9 +42,7 @@ public abstract class SourceBuilder<SELF extends SourceBuilder<SELF, T>, T exten
      * @return the builder
      */
     public SELF setTags(Tags tags) {
-        Objects.requireNonNull(tags, "tags must not be null");
-        this.tags = tags;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,11 +52,7 @@ public abstract class SourceBuilder<SELF extends SourceBuilder<SELF, T>, T exten
      * @return the builder
      */
     public SELF addTag(Tag tag) {
-        Objects.requireNonNull(tag, "tag must not be null");
-
-        tags = tags.and(tag);
-
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,11 +62,7 @@ public abstract class SourceBuilder<SELF extends SourceBuilder<SELF, T>, T exten
      * @return the builder
      */
     public SELF addTags(Tags tagsParam) {
-        Objects.requireNonNull(tagsParam, "tag must not be null");
-
-        tags = tags.and(tagsParam);
-
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +71,7 @@ public abstract class SourceBuilder<SELF extends SourceBuilder<SELF, T>, T exten
      * @return list of ConfigReloadStrategyBuilder for the builder.
      */
     public List<ConfigReloadStrategy> getConfigReloadStrategies() {
-        return configReloadStrategies;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,9 +81,7 @@ public abstract class SourceBuilder<SELF extends SourceBuilder<SELF, T>, T exten
      * @return the builder
      */
     public SELF addConfigReloadStrategy(ConfigReloadStrategy configReloadStrategy) {
-        Objects.requireNonNull(configReloadStrategy, "Config reloads strategy builder must not be null");
-        configReloadStrategies.add(configReloadStrategy);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,21 +93,11 @@ public abstract class SourceBuilder<SELF extends SourceBuilder<SELF, T>, T exten
     public abstract ConfigSourcePackage build() throws GestaltException;
 
     protected ConfigSourcePackage buildPackage(ConfigSource source) throws GestaltException {
-
-        // for now to maintain backwards compatibility add all config source tags to the builder tags
-        var combinedTags = tags.and(source.getTags());
-
-        var configSourcePackage = new ConfigSourcePackage(source, configReloadStrategies, Tags.of(combinedTags));
-
-        for (var reloadStrategy : configReloadStrategies) {
-            reloadStrategy.setSource(configSourcePackage);
-        }
-
-        return configSourcePackage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     protected final SELF self() {
-        return (SELF) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

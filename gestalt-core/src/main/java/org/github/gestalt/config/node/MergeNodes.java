@@ -4,9 +4,7 @@ import org.github.gestalt.config.entity.ValidationError;
 import org.github.gestalt.config.lexer.SentenceLexer;
 import org.github.gestalt.config.utils.GResultOf;
 import org.github.gestalt.config.utils.PathUtil;
-
 import java.util.*;
-
 import static org.github.gestalt.config.utils.GResultOf.resultOf;
 
 /**
@@ -20,7 +18,6 @@ public final class MergeNodes {
      * Utility class has no constructor.
      */
     private MergeNodes() {
-
     }
 
     /**
@@ -33,20 +30,7 @@ public final class MergeNodes {
      * @return the merged nodes.
      */
     public static GResultOf<ConfigNode> mergeNodes(String path, SentenceLexer lexer, ConfigNode node1, ConfigNode node2) {
-        if (node1.getClass() != node2.getClass()) {
-            return GResultOf.errors(
-                new ValidationError.UnableToMergeDifferentNodes(node1.getClass(), node2.getClass()));
-        } else {
-            if (node1 instanceof ArrayNode) {
-                return mergeArrayNodes(path, lexer, (ArrayNode) node1, (ArrayNode) node2);
-            } else if (node1 instanceof MapNode) {
-                return mergeMapNodes(path, lexer, (MapNode) node1, (MapNode) node2);
-            } else if (node1 instanceof LeafNode) {
-                return mergeLeafNodes(path, (LeafNode) node1, (LeafNode) node2);
-            } else {
-                return GResultOf.errors(new ValidationError.UnknownNodeType(path, node1.getClass().getName()));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static GResultOf<ConfigNode> mergeArrayNodes(String path, SentenceLexer lexer, ArrayNode arrayNode1, ArrayNode arrayNode2) {
@@ -54,7 +38,6 @@ public final class MergeNodes {
         int maxSize = Math.max(arrayNode1.size(), arrayNode2.size());
         ConfigNode[] values = new ConfigNode[maxSize];
         List<ValidationError> errors = new ArrayList<>();
-
         // loop though the array to the max size.
         // for each index check if exists in both, then merge the nodes.
         // if it only exists in one or the other, add which ever it exists in.
@@ -65,7 +48,6 @@ public final class MergeNodes {
             if (array1AtIndex.isPresent() && array2AtIndex.isPresent()) {
                 String nextPath = PathUtil.pathForIndex(lexer, path, i);
                 GResultOf<ConfigNode> result = mergeNodes(nextPath, lexer, array1AtIndex.get(), array2AtIndex.get());
-
                 // if there are errors, add them to the error list abd do not add the merge results
                 errors.addAll(result.getErrors());
                 if (result.hasResults()) {
@@ -81,7 +63,6 @@ public final class MergeNodes {
                 errors.add(new ValidationError.ArrayMissingIndex(i, path));
             }
         }
-
         ArrayNode results = new ArrayNode(Arrays.asList(values));
         return resultOf(results, errors);
     }
@@ -89,7 +70,6 @@ public final class MergeNodes {
     private static GResultOf<ConfigNode> mergeMapNodes(String path, SentenceLexer lexer, MapNode mapNode1, MapNode mapNode2) {
         Map<String, ConfigNode> mergedNode = new HashMap<>();
         List<ValidationError> errors = new ArrayList<>();
-
         // First we check all the nodes in mapNode1.
         // If the node also exists in mapNode2, it exists in both. So we need to merge them.
         // if it only exists in mapNode1 then we can add it to the merged Node, as it is not in mapNode2.
@@ -102,7 +82,6 @@ public final class MergeNodes {
             } else if (mapNode2.getKey(key).isPresent()) {
                 String nextPath = PathUtil.pathForKey(lexer, path, key);
                 GResultOf<ConfigNode> result = mergeNodes(nextPath, lexer, entry.getValue(), mapNode2.getKey(key).get());
-
                 // if there are errors, add them to the error list abd do not add the merge results
                 errors.addAll(result.getErrors());
                 if (result.hasResults()) {
@@ -114,7 +93,6 @@ public final class MergeNodes {
                 mergedNode.putIfAbsent(key, entry.getValue());
             }
         }
-
         // Do a pass on mapNode2 and add any nodes that were not a intersection with mapNode1.
         // this is simply adding all nodes in mapNode2 using putIfAbsent, so they will only be added if they were missing.
         for (Map.Entry<String, ConfigNode> entry : mapNode2.getMapNode().entrySet()) {
@@ -127,7 +105,6 @@ public final class MergeNodes {
                 mergedNode.putIfAbsent(entry.getKey(), entry.getValue());
             }
         }
-
         return resultOf(new MapNode(mergedNode), errors);
     }
 

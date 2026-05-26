@@ -16,7 +16,6 @@
  *
  * Copied from https://github.com/apache/commons-lang/blob/master/src/main/java/org/apache/commons/lang3/ClassUtils.java
  */
-
 package org.github.gestalt.config.utils;
 
 import java.lang.reflect.Array;
@@ -43,11 +42,11 @@ public final class ClassUtils {
      * Maps primitive {@link Class}es to their corresponding wrapper {@link Class}.
      */
     private static final Map<Class<?>, Class<?>> primitiveWrapperMap = new HashMap<>();
+
     /**
      * Maps wrapper {@link Class}es to their corresponding primitive types.
      */
     private static final Map<Class<?>, Class<?>> wrapperPrimitiveMap = new HashMap<>();
-
 
     static {
         primitiveWrapperMap.put(Boolean.TYPE, Boolean.class);
@@ -116,7 +115,7 @@ public final class ClassUtils {
      * @return {@code true} if assignment possible
      */
     public static boolean isAssignable(final Class<?> cls, final Class<?> toClass) {
-        return isAssignable(cls, toClass, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,62 +149,7 @@ public final class ClassUtils {
      * @return {@code true} if assignment possible
      */
     public static boolean isAssignable(Class<?> cls, final Class<?> toClass, final boolean autoboxing) {
-        if (toClass == null) {
-            return false;
-        }
-        // have to check for null, as isAssignableFrom doesn't
-        if (cls == null) {
-            return !toClass.isPrimitive();
-        }
-        // autoboxing:
-        if (autoboxing) {
-            if (cls.isPrimitive() && !toClass.isPrimitive()) {
-                cls = primitiveToWrapper(cls);  //NOPMD
-                if (cls == null) {
-                    return false;
-                }
-            }
-            if (toClass.isPrimitive() && !cls.isPrimitive()) {
-                cls = wrapperToPrimitive(cls);
-                if (cls == null) {
-                    return false;
-                }
-            }
-        }
-        if (cls.equals(toClass)) {
-            return true;
-        }
-        if (cls.isPrimitive()) {
-            if (!toClass.isPrimitive()) {
-                return false;
-            }
-            if (Integer.TYPE.equals(cls)) {
-                return Long.TYPE.equals(toClass) || Float.TYPE.equals(toClass) || Double.TYPE.equals(toClass);
-            }
-            if (Long.TYPE.equals(cls)) {
-                return Float.TYPE.equals(toClass) || Double.TYPE.equals(toClass);
-            }
-            if (Boolean.TYPE.equals(cls)) {
-                return false;
-            }
-            if (Double.TYPE.equals(cls)) {
-                return false;
-            }
-            if (Float.TYPE.equals(cls)) {
-                return Double.TYPE.equals(toClass);
-            }
-            if (Character.TYPE.equals(cls) || Short.TYPE.equals(cls)) {
-                return Integer.TYPE.equals(toClass) || Long.TYPE.equals(toClass) || Float.TYPE.equals(toClass) ||
-                    Double.TYPE.equals(toClass);
-            }
-            if (Byte.TYPE.equals(cls)) {
-                return Short.TYPE.equals(toClass) || Integer.TYPE.equals(toClass) || Long.TYPE.equals(toClass) ||
-                    Float.TYPE.equals(toClass) || Double.TYPE.equals(toClass);
-            }
-            // should never get here
-            return false;
-        }
-        return toClass.isAssignableFrom(cls);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,11 +164,7 @@ public final class ClassUtils {
      * @since 2.1
      */
     public static Class<?> primitiveToWrapper(final Class<?> cls) {
-        Class<?> convertedClass = cls;
-        if (cls != null && cls.isPrimitive()) {
-            convertedClass = primitiveWrapperMap.get(cls);
-        }
-        return convertedClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +182,7 @@ public final class ClassUtils {
      * @since 2.4
      */
     public static Class<?> wrapperToPrimitive(final Class<?> cls) {
-        return wrapperPrimitiveMap.get(cls);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,10 +195,7 @@ public final class ClassUtils {
      * @since 3.1
      */
     public static boolean isPrimitiveOrWrapper(final Class<?> type) {
-        if (type == null) {
-            return false;
-        }
-        return type.isPrimitive() || isPrimitiveWrapper(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,27 +208,16 @@ public final class ClassUtils {
      * @since 3.1
      */
     public static boolean isPrimitiveWrapper(final Class<?> type) {
-        return wrapperPrimitiveMap.containsKey(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public static <T> Pair<Boolean, T> isOptionalAndDefault(final Class<?> type) {
-        if (Optional.class.isAssignableFrom(type)) {
-            return new Pair<>(true, (T) Optional.empty());
-        } else if (OptionalInt.class.isAssignableFrom(type)) {
-            return new Pair<>(true, (T) OptionalInt.empty());
-        } else if (OptionalLong.class.isAssignableFrom(type)) {
-            return new Pair<>(true, (T) OptionalLong.empty());
-        } else if (OptionalDouble.class.isAssignableFrom(type)) {
-            return new Pair<>(true, (T) OptionalDouble.empty());
-        } else {
-            return new Pair<>(false, null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public static <T> T getDefaultValue(Class<T> clazz) {
-        return (T) Array.get(Array.newInstance(clazz, 1), 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

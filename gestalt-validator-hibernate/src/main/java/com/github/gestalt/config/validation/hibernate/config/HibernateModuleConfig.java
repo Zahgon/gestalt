@@ -3,13 +3,12 @@ package com.github.gestalt.config.validation.hibernate.config;
 import jakarta.validation.Validator;
 import org.github.gestalt.config.entity.GestaltModuleConfig;
 
-
 /**
  * Module config for Hibernate. Provides a jakarta Validator to validate objects.
  *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
-public final class HibernateModuleConfig  implements GestaltModuleConfig {
+public final class HibernateModuleConfig implements GestaltModuleConfig {
 
     private final Validator validator;
 
@@ -24,7 +23,7 @@ public final class HibernateModuleConfig  implements GestaltModuleConfig {
 
     @Override
     public String name() {
-        return "hibernate-validator";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -33,6 +32,6 @@ public final class HibernateModuleConfig  implements GestaltModuleConfig {
      * @return jakarta Validator
      */
     public Validator getValidator() {
-        return validator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

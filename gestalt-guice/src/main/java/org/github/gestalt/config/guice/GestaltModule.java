@@ -11,6 +11,7 @@ import org.github.gestalt.config.Gestalt;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class GestaltModule extends AbstractModule {
+
     private final Gestalt gestalt;
 
     public GestaltModule(Gestalt gestalt) {
@@ -19,7 +20,6 @@ public final class GestaltModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bindListener(Matchers.any(), new GestaltConfigTypeListener(gestalt));
-        bind(Gestalt.class).toInstance(gestalt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,7 +7,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.node.LeafNode;
 import org.github.gestalt.config.node.NodeType;
 import org.github.gestalt.config.secret.rules.SecretConcealer;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -22,7 +21,9 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public class TemporaryLeafNode extends LeafNode {
+
     private final AtomicInteger accessCount;
+
     private LeafNode decoratedNode;
 
     public TemporaryLeafNode(LeafNode decoratedNode, int accessCount, Map<String, List<MetaDataValue<?>>> metadata) {
@@ -33,75 +34,51 @@ public class TemporaryLeafNode extends LeafNode {
 
     @Override
     public LeafNode duplicate(String value) {
-        return new TemporaryLeafNode(new LeafNode(value, metadata), accessCount.get(), metadata);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getValue() {
-        if (accessCount.get() > 0 && accessCount.getAndDecrement() > 0) {
-            return decoratedNode.getValue();
-        } else {
-            decoratedNode = new LeafNode("", this.metadata);
-            return Optional.empty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NodeType getNodeType() {
-        return NodeType.LEAF;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ConfigNode> getIndex(int index) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ConfigNode> getKey(String key) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof TemporaryLeafNode)) {
-            return false;
-        }
-        TemporaryLeafNode leafNode = (TemporaryLeafNode) o;
-        return Objects.equals(decoratedNode.getValue(), leafNode.getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(decoratedNode.getValue(), accessCount);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        // should not be used.
-        return printer("", null, new PathLexer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String printer(String path, SecretConcealer secretConcealer, SentenceLexer lexer) {
-        String nodeValue;
-        Map<String, List<MetaDataValue<?>>> nodeMetadata;
-
-        nodeValue = decoratedNode.getValue().orElse("");
-        nodeMetadata = decoratedNode.getMetadata();
-
-        if (secretConcealer != null) {
-            nodeValue = secretConcealer.concealSecret(path, nodeValue, nodeMetadata);
-        }
-        return "TemporaryLeafNode{" +
-            "value='" + nodeValue + '\'' +
-            "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

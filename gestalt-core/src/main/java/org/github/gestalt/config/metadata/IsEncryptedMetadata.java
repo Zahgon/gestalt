@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 public class IsEncryptedMetadata extends MetaDataValue<Boolean> {
+
     public static String ENCRYPTED = "encrypted";
 
     public IsEncryptedMetadata(Boolean value) {
@@ -12,12 +13,12 @@ public class IsEncryptedMetadata extends MetaDataValue<Boolean> {
 
     @Override
     public String keyValue() {
-        return ENCRYPTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // We do not want to rollup the IsSecretMetadata to the calling metadata
     @Override
     public Map<String, List<MetaDataValue<?>>> rollup(Map<String, List<MetaDataValue<?>>> metadata) {
-        return metadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

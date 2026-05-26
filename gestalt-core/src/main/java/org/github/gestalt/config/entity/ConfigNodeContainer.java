@@ -3,7 +3,6 @@ package org.github.gestalt.config.entity;
 import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.source.ConfigSource;
 import org.github.gestalt.config.tag.Tags;
-
 import java.util.Objects;
 
 /**
@@ -12,8 +11,11 @@ import java.util.Objects;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class ConfigNodeContainer {
+
     private final ConfigNode configNode;
+
     private final ConfigSource source;
+
     private final Tags tags;
 
     /**
@@ -35,7 +37,7 @@ public final class ConfigNodeContainer {
      * @return config node
      */
     public ConfigNode getConfigNode() {
-        return configNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +46,7 @@ public final class ConfigNodeContainer {
      * @return unique ID for the config node related to the source
      */
     public ConfigSource getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +55,7 @@ public final class ConfigNodeContainer {
      * @return Tags
      */
     public Tags getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,23 +65,16 @@ public final class ConfigNodeContainer {
      * @return true if the tags for the Config Node match the input
      */
     public boolean matchesTags(Tags match) {
-        return tags.equals(match);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof ConfigNodeContainer)) {
-            return false;
-        }
-        ConfigNodeContainer that = (ConfigNodeContainer) o;
-        return Objects.equals(configNode, that.configNode) && Objects.equals(source, that.source) && Objects.equals(tags, that.tags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(configNode, source, tags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,7 +5,6 @@ import org.eclipse.jgit.transport.SshSessionFactory;
 import org.github.gestalt.config.builder.SourceBuilder;
 import org.github.gestalt.config.exceptions.GestaltException;
 import org.github.gestalt.config.source.ConfigSourcePackage;
-
 import java.nio.file.Path;
 
 /**
@@ -14,18 +13,23 @@ import java.nio.file.Path;
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceBuilder, GitConfigSource> {
+
     private String repoURI;
+
     private Path localRepoDirectory;
+
     private String configFilePath;
+
     private String branch;
+
     private CredentialsProvider credentials;
+
     private SshSessionFactory sshSessionFactory;
 
     /**
      * private constructor, use the builder method.
      */
     private GitConfigSourceBuilder() {
-
     }
 
     /**
@@ -34,7 +38,7 @@ public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceB
      * @return the builder
      */
     public static GitConfigSourceBuilder builder() {
-        return new GitConfigSourceBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,8 +48,7 @@ public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceB
      * @return the builder
      */
     public GitConfigSourceBuilder setRepoURI(String repoURI) {
-        this.repoURI = repoURI;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,8 +58,7 @@ public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceB
      * @return the builder
      */
     public GitConfigSourceBuilder setLocalRepoDirectory(Path localRepoDirectory) {
-        this.localRepoDirectory = localRepoDirectory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,8 +68,7 @@ public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceB
      * @return the builder
      */
     public GitConfigSourceBuilder setConfigFilePath(String configFilePath) {
-        this.configFilePath = configFilePath;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,8 +78,7 @@ public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceB
      * @return the builder
      */
     public GitConfigSourceBuilder setBranch(String branch) {
-        this.branch = branch;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,8 +88,7 @@ public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceB
      * @return the builder
      */
     public GitConfigSourceBuilder setCredentials(CredentialsProvider credentials) {
-        this.credentials = credentials;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,10 +99,8 @@ public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceB
      * @return the builder
      */
     public GitConfigSourceBuilder setSshSessionFactory(SshSessionFactory sshSessionFactory) {
-        this.sshSessionFactory = sshSessionFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Builds the GitConfigSource, The GitConfigSource will try and download the repo to the provided folder.
@@ -114,6 +111,6 @@ public final class GitConfigSourceBuilder extends SourceBuilder<GitConfigSourceB
      */
     @Override
     public ConfigSourcePackage build() throws GestaltException {
-        return buildPackage(new GitConfigSource(repoURI, localRepoDirectory, configFilePath, branch, credentials, sshSessionFactory));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

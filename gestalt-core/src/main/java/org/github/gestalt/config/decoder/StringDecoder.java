@@ -14,21 +14,21 @@ public final class StringDecoder extends LeafDecoder<String> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "String";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return String.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<String> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        return GResultOf.result(node.getValue().orElse(""));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

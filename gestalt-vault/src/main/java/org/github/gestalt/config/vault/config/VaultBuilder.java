@@ -9,18 +9,16 @@ import io.github.jopenlibs.vault.VaultConfig;
  * You can either provide the VaultConfig and the builder will create the client,
  * or you can provide a Vault client yourself.
  *
- *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class VaultBuilder {
+
     private VaultConfig vaultConfig;
 
     private Vault vault;
 
     private VaultBuilder() {
-
     }
-
 
     /**
      * Create a builder to create the Vault config.
@@ -28,37 +26,26 @@ public final class VaultBuilder {
      * @return a builder to create the Vault config.
      */
     public static VaultBuilder builder() {
-        return new VaultBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VaultConfig getVaultConfig() {
-        return vaultConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VaultBuilder setVaultConfig(VaultConfig vaultConfig) {
-        this.vaultConfig = vaultConfig;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Vault getVault() {
-        return vault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VaultBuilder setVault(Vault vault) {
-        this.vault = vault;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VaultModuleConfig build() throws GestaltConfigurationException {
-        if (vaultConfig == null && vault == null) {
-            throw new GestaltConfigurationException("VaultModuleConfig was built but one of the vaultConfig " +
-                "or the vault client must be provided");
-        }
-
-        if (vault == null) {
-            vault = Vault.create(vaultConfig);
-        }
-
-        return new VaultModuleConfig(vault);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

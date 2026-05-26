@@ -5,7 +5,6 @@ import org.github.gestalt.config.node.ConfigNode;
 import org.github.gestalt.config.reflect.TypeCapture;
 import org.github.gestalt.config.tag.Tags;
 import org.github.gestalt.config.utils.GResultOf;
-
 import java.nio.charset.Charset;
 
 /**
@@ -17,33 +16,21 @@ public final class ByteDecoder extends LeafDecoder<Byte> {
 
     @Override
     public Priority priority() {
-        return Priority.MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return "Byte";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDecode(String path, Tags tags, ConfigNode node, TypeCapture<?> type) {
-        return Byte.class.isAssignableFrom(type.getRawType()) || byte.class.isAssignableFrom(type.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected GResultOf<Byte> leafDecode(String path, ConfigNode node, DecoderContext decoderContext) {
-        GResultOf<Byte> results;
-
-        String value = node.getValue().orElse("");
-        if (value.length() == 1) {
-            results = GResultOf.result(value.getBytes(Charset.defaultCharset())[0]);
-        } else if (value.length() > 1) {
-            results = GResultOf.resultOf(value.getBytes(Charset.defaultCharset())[0],
-                new ValidationError.DecodingByteTooLong(path, node, decoderContext));
-        } else {
-            results = GResultOf.errors(new ValidationError.DecodingEmptyByte(path, node, decoderContext));
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
